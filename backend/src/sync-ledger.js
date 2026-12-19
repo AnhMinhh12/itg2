@@ -179,7 +179,7 @@ try {
 
     let phRecs = []
     try {
-      phRecs = sqlite.prepare(`SELECT DISTINCT trim(stt_rec) AS s FROM ${q(phMeta.name)} WHERE stt_rec IS NOT NULL AND trim(stt_rec) <> '' LIMIT 200`).all().map((r) => r.s)
+      phRecs = sqlite.prepare(`SELECT DISTINCT trim(stt_rec) AS s FROM ${q(phMeta.name)} WHERE stt_rec IS NOT NULL AND trim(stt_rec) <> '' ORDER BY rowid DESC LIMIT 200`).all().map((r) => r.s)
     } catch {
       continue
     }

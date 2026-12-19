@@ -210,36 +210,32 @@ export function WarehouseStatus() {
       <div className="flex-1 p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className={selectedBin ? 'lg:col-span-7 space-y-3' : 'lg:col-span-12 space-y-3'}>
           {warehouseModel.grouped.map(([aisle, bins]) => (
-            <div key={aisle} className="bg-white border border-[#cfd6dc]">
-              <div className="px-3 py-1.5 bg-[#eef3f8] border-b border-[#cfd6dc] flex items-center justify-between text-[12.5px]">
-                <span className="font-semibold text-[#005e9c]">Khu vực / Dãy kệ: {aisle}</span>
-                <span className="text-[#666]">{bins.length} ô kệ</span>
+            <div key={aisle} className="bg-white border-2 border-[#00529B]">
+              <div className="px-3 py-1.5 bg-[#eef3f8] border-b border-[#00529B]/40 flex items-center justify-between text-[12.5px]">
+                <span className="font-semibold text-[#00529B]">Khu vực / Dãy kệ: {aisle}</span>
+                <span className="text-[#555]">{bins.length} ô kệ</span>
               </div>
-              <div className="p-3 flex flex-wrap gap-2">
+              <div className="p-3.5 flex flex-wrap gap-2.5">
                 {bins.map((bin) => {
                   const isSelected = selectedBin?.code === bin.code
                   const bgCode = bin.qcDefect
                     ? 'bg-[#fdecea] text-[#b02a37]'
-                    : bin.pct >= 85
-                      ? 'bg-[#ffd8a8] text-[#7c3f00]'
-                      : bin.totalQty > 0
-                        ? 'bg-[#d3f9d8] text-[#146c2e]'
-                        : 'bg-[#f8f9fa] text-[#555]'
+                    : 'bg-[#F5C97B] text-[#00529B]'
                   return (
                     <button
                       key={bin.code}
                       type="button"
                       onClick={() => setSelectedBin(bin)}
                       title={`${bin.code} — Tồn: ${bin.totalQty.toLocaleString('vi-VN')} (${bin.items.length} lô)`}
-                      className={`border flex items-stretch text-[11.5px] h-[34px] cursor-pointer transition-all ${
-                        isSelected ? 'border-2 border-[#005e9c] ring-2 ring-[#005e9c]/25' : 'border-[#005e9c]/70 hover:border-[#005e9c]'
+                      className={`border flex items-stretch text-[11.5px] h-[32px] cursor-pointer transition-all ${
+                        isSelected ? 'border-2 border-[#00529B] ring-2 ring-[#00529B]/25' : 'border-[#00529B] hover:shadow-sm'
                       }`}
                     >
-                      <span className={`${bgCode} min-w-[84px] px-2 inline-flex items-center justify-center font-mono font-semibold`}>
+                      <span className={`${bgCode} min-w-[82px] px-2 inline-flex items-center justify-center font-mono font-semibold`}>
                         {bin.code}
                       </span>
-                      <span className="bg-white border-l border-[#005e9c]/50 min-w-[44px] px-1.5 inline-flex items-center justify-center text-[#333] font-medium">
-                        {bin.pct==null ? (bin.totalQty>0?'Có hàng':'Trống') : bin.pct+'%'}
+                      <span className="bg-[#fffef5] border-l border-[#00529B] min-w-[44px] px-1.5 inline-flex items-center justify-center text-[#9c7a00] font-semibold">
+                        {bin.pct==null ? (bin.totalQty>0?'Có hàng':'0%') : bin.pct+'%'}
                       </span>
                     </button>
                   )

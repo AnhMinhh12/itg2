@@ -375,13 +375,18 @@ export function IoTHubView({ onOpenSwitcher }) {
     if (!top.length) return null
     return {
       tooltip: { trigger: 'axis' },
-      grid: { left: 48, right: 18, top: 24, bottom: 42 },
+      grid: { left: 72, right: 20, top: 38, bottom: 52 },
       xAxis: {
         type: 'category',
         data: top.map((d) => d.machineCode),
-        axisLabel: { rotate: 25, fontSize: 11 },
+        axisLabel: { rotate: 28, fontSize: 11 },
       },
-      yAxis: { type: 'value', name: 'Sản lượng (PCS)', nameTextStyle: { fontSize: 11 } },
+      yAxis: {
+        type: 'value',
+        name: 'Sản lượng (PCS)',
+        nameGap: 14,
+        nameTextStyle: { fontSize: 11, align: 'left' },
+      },
       series: [
         {
           name: 'Sản lượng Realtime',
@@ -462,7 +467,7 @@ export function IoTHubView({ onOpenSwitcher }) {
             <div className="text-[13px] font-semibold text-[#005e9c] mb-1">
               Top 15 máy có sản lượng đếm PLC cao nhất (iot_data_production_realtime)
             </div>
-            <EChart option={chartOption} height={210} />
+            <EChart option={chartOption} style={{ height: 270 }} />
           </div>
         )}
 

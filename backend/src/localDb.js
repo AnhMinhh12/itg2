@@ -148,11 +148,12 @@ function translateCaption(form, fieldname, fallback) {
   const f = String(form || '').trim().toLowerCase()
   const n = String(fieldname || '').trim().toLowerCase()
   const fb = String(fallback || '').trim()
-  if (f && lm.has(`${f}::${n}`)) return lm.get(`${f}::${n}`)
-  if (f && lm.has(`${f}::${n}_lbl`)) return lm.get(`${f}::${n}_lbl`)
-  if (fb && fb.toLowerCase() !== n && fb.length > 1) return fb
-  if (lm.has(`*::${n}`)) return lm.get(`*::${n}`)
-  return fb || fieldname
+  const clean = (txt) => (n === 't_tien2' && txt === 'Đến tổng tiền' ? 'Tổng tiền' : txt)
+  if (f && lm.has(`${f}::${n}`)) return clean(lm.get(`${f}::${n}`))
+  if (f && lm.has(`${f}::${n}_lbl`)) return clean(lm.get(`${f}::${n}_lbl`))
+  if (fb && fb.toLowerCase() !== n && fb.length > 1) return clean(fb)
+  if (lm.has(`*::${n}`)) return clean(lm.get(`*::${n}`))
+  return clean(fb || fieldname)
 }
 
 function getCommands() {
@@ -381,10 +382,11 @@ export function populateGridLabels(meta, rows) {
   const khoMap = colKeys.has('ten_kho') ? lookupMap('dmkho', 'ma_kho', 'ten_kho', rows.filter(r => !r.ten_kho && r.ma_kho).map(r => String(r.ma_kho).trim())) : null
   const loiMap = colKeys.has('ten_loi') ? lookupMap('dmloi', 'ma_loi', 'ten_loi', rows.filter(r => !r.ten_loi && r.ma_loi).map(r => String(r.ma_loi).trim())) : null
 
+  const fallbackStatusNames = { '0': 'Lập chứng từ', '1': 'Chờ duyệt', '2': 'Duyệt', '12': 'Duyệt', '13': 'Duyệt', '3': 'Hoàn thành', '4': 'Đóng / Hủy' }
   for (const row of rows) {
     const matches = statuses.filter(item => String(item.status) === String(row.status))
     const match = matches.find(item => String(item.loai_gd) === String(row.ma_gd))
-    row.statusname ??= match?.statusname ?? (matches.length === 1 ? matches[0].statusname : row.status)
+    row.statusname ??= match?.statusname ?? matches[0]?.statusname ?? fallbackStatusNames[String(row.status)] ?? row.status
     row.ten_gd ??= transactions.find(item => String(item.ma_gd) === String(row.ma_gd))?.ten_gd
     if (khMap && !row.ten_kh && row.ma_kh) row.ten_kh = khMap.get(String(row.ma_kh).trim()) ?? ''
     if (vtMap && !row.ten_vt && row.ma_vt) row.ten_vt = vtMap.get(String(row.ma_vt).trim()) ?? ''
