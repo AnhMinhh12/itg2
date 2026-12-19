@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --erp-blue: #005e9c;
+  --erp-blue-hover: #004c7e;
+  --erp-green-hover: #2e8b57;
+  --erp-text: #393939;
+  --erp-breadcrumb-bg: #e6e8eb;
+  --erp-tab-bg: #f6f7f9;
+  --gf-bg: #f7f8fa;
+  --gf-card-bg: #ffffff;
+  --gf-border: #dce1e6;
+  --gf-border-strong: #c7d0d9;
+  --gf-text: #464c54;
+  --gf-muted: #7b8087;
+  --gf-var-blue: #33a2e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--erp-text);
+  background-color: #ffffff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--erp-text);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #acd8af;
+  color: #111;
+}
+
+/* Offset for fixed navbar (45) + breadcrumb (43) + tab bar (47) + gap (12) */
+.dashboard-anchor {
+  scroll-margin-top: 148px;
+}
+
+/* Subtle Grafana-like card shadow/border */
+.gf-panel {
+  background: var(--gf-card-bg);
+  border: 1px solid var(--gf-border);
+  border-radius: 3px;
+  position: relative;
+}
+
+/* Horizontal tab bar styling mimicking 3SERP sticky nav */
+.erp-tab-bar {
+  position: fixed;
+  top: 88px;
+  left: 0;
+  right: 0;
+  height: 47px;
+  z-index: 1025;
+  background-color: var(--erp-tab-bg);
+  border-bottom: 1px solid #e1e4e8;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: stretch;
+}
+
+.erp-tab-link {
+  display: inline-flex;
+  align-items: center;
+  height: 45px;
+  padding: 0 15px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #010101;
+  text-decoration: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  flex-shrink: 0;
+  transition: color 0.12s ease, background-color 0.12s ease;
+  cursor: pointer;
+}
+
+.erp-tab-link:hover {
+  color: var(--erp-blue);
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.erp-tab-link.active {
+  color: var(--erp-blue);
+  background-color: #ffffff;
+  border-bottom: 2px solid var(--erp-blue);
+  font-weight: 600;
+}
+
+/* Panel block header hover (matches 3SERP Ace/OneUI) */
+.erp-block-title {
+  color: var(--erp-blue);
+  transition: color 0.12s ease;
+}
+
+.erp-block-title:hover {
+  color: #1f8a4c;
+}
+
+/* Grafana red error corner triangle */
+.gf-error-triangle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 24px 24px 0 0;
+  border-color: #e02f44 transparent transparent transparent;
+  z-index: 5;
+}
+
+.gf-error-triangle::after {
+  content: "!";
+  position: absolute;
+  top: -23px;
+  left: 5px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Compact custom scrollbar for Grafana tables */
+.gf-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.gf-scroll::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+
+.gf-scroll::-webkit-scrollbar-thumb {
+  background: #c1c7cd;
+  border-radius: 4px;
+}
+
+.gf-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9aa2a9;
+}

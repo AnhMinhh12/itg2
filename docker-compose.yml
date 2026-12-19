@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:12-alpine
+    container_name: itg2-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: 3serp_local
+      POSTGRES_USER: itg_local
+      POSTGRES_PASSWORD: itg_local_dev
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - itg2_pgdata:/var/lib/postgresql/data
+
+volumes:
+  itg2_pgdata:

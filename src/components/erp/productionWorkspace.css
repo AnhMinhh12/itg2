@@ -1,0 +1,192 @@
+.mes-workspace {
+  --mes-ink: #172c40;
+  --mes-muted: #50657a;
+  --mes-border: #dbe5ed;
+  --mes-blue: #005e9c;
+  min-height: calc(100vh - 45px);
+  background: #f3f6fa;
+  color: var(--mes-ink);
+  font-size: 14px;
+}
+
+.mes-workspace-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px clamp(14px, 2.5vw, 36px) 21px;
+  border-bottom: 1px solid var(--mes-border);
+  background: #fff;
+}
+.mes-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  color: var(--mes-blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.mes-workspace h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 750; line-height: 1.18; }
+.mes-workspace h2 { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.mes-workspace-header .mes-muted { margin-top: 7px; }
+.mes-muted { color: var(--mes-muted); }
+.mes-header-actions, .mes-task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mes-button, .mes-icon-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid #cad9e5;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--mes-ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.mes-icon-button { padding-inline: 9px; color: var(--mes-blue); }
+.mes-button:hover, .mes-icon-button:hover { background: #edf5fa; }
+.mes-primary { border-color: var(--mes-blue); background: var(--mes-blue); color: white; }
+.mes-primary:hover { background: #004d81; }
+.mes-workspace button:disabled { cursor: default; opacity: .57; }
+.mes-workspace :is(button, a, input, select, textarea):focus-visible { outline: 2px solid #1975b4; outline-offset: 2px; }
+
+.mes-workspace-body { max-width: 1700px; margin-inline: auto; padding: 20px clamp(14px, 2.5vw, 36px) 36px; }
+.mes-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 17px; }
+.mes-metric {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 80px;
+  padding: 12px;
+  border: 1px solid var(--mes-border);
+  border-radius: 7px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+.mes-metric[aria-pressed="true"] { border-color: #5995bc; box-shadow: inset 0 -2px var(--mes-blue); }
+.mes-metric-icon { display: grid; flex: none; width: 40px; height: 40px; place-items: center; border-radius: 7px; background: #e8f2fa; color: #075a92; }
+.mes-metric-scheduled { background: #fff1d8; color: #7e4f00; }
+.mes-metric-running { background: #e5effd; color: #094ba1; }
+.mes-metric-completed { background: #e4f6ed; color: #14674b; }
+.mes-metric strong { display: block; font-size: 23px; line-height: 1.1; }
+.mes-metric > span:last-child > span { display: block; margin-bottom: 4px; color: var(--mes-muted); font-size: 12px; }
+
+.mes-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, 345px); align-items: start; gap: 15px; }
+.mes-panel { min-width: 0; border: 1px solid var(--mes-border); border-radius: 7px; background: white; }
+.mes-panel-heading { padding: 15px 16px; border-bottom: 1px solid var(--mes-border); }
+.mes-queue-heading, .mes-detail-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mes-panel-heading .mes-muted { margin-top: 4px; font-size: 12px; }
+.mes-detail-title h2 { overflow-wrap: anywhere; }
+.mes-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 15px; border-bottom: 1px solid var(--mes-border); }
+.mes-filters > :is(select, input), .mes-dialog :is(select, input, textarea), .mes-search {
+  min-width: 0;
+  min-height: 34px;
+  border: 1px solid #cad9e5;
+  border-radius: 5px;
+  background: white;
+  padding: 5px 8px;
+  color: var(--mes-ink);
+}
+.mes-filters > select { max-width: min(205px, 100%); }
+.mes-search { display: flex; flex: 1 1 170px; align-items: center; gap: 7px; color: var(--mes-muted); }
+.mes-search input { width: 100%; min-width: 0; color: var(--mes-ink); }
+.mes-table-scroll { overflow-x: auto; }
+.mes-queue table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.mes-queue th { padding: 10px 12px; background: #f3f7fb; color: #435b70; font-size: 12px; white-space: nowrap; }
+.mes-queue td { padding: 9px 12px; border-top: 1px solid #e6edf3; vertical-align: top; overflow-wrap: anywhere; }
+.mes-queue tr[data-selected="true"] { background: #ecf6fd; }
+.mes-queue tr[data-selected="true"] td:first-child { box-shadow: inset 3px 0 #1874ae; }
+.mes-queue small { display: block; margin-top: 2px; color: var(--mes-muted); font-size: 11px; }
+.mes-row-select, .mes-order-link, .mes-dialog a { color: var(--mes-blue); font-weight: 700; cursor: pointer; }
+.mes-row-select:hover, .mes-order-link:hover, .mes-dialog a:hover { text-decoration: underline; }
+.mes-quantity { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mes-status { display: inline-block; padding: 3px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.mes-status-scheduled { background: #fff1d8; color: #714400; }
+.mes-status-running { background: #e1edfe; color: #154b95; }
+.mes-status-completed { background: #e4f5eb; color: #185c43; }
+.mes-status-cancelled { background: #ebedf1; color: #4c5663; }
+.mes-empty { display: grid; min-height: 215px; justify-items: center; align-content: center; gap: 8px; padding: 22px; color: var(--mes-muted); text-align: center; }
+.mes-empty strong { color: var(--mes-ink); }
+
+.mes-detail-facts, .mes-progress dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 14px 16px; }
+.mes-detail dt { color: var(--mes-muted); font-size: 12px; }
+.mes-detail dd { margin: 2px 0 0; font-weight: 650; overflow-wrap: anywhere; }
+.mes-progress { margin: 0 16px; padding: 12px; border-radius: 6px; background: #f2f7fa; }
+.mes-progress > div { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.mes-progress progress { width: 100%; height: 9px; overflow: hidden; border-radius: 10px; background: #dce9f0; accent-color: #1675a7; }
+.mes-progress progress::-webkit-progress-bar { background: #dce9f0; border-radius: 10px; }
+.mes-progress progress::-webkit-progress-value { background: #1675a7; border-radius: 10px; }
+.mes-progress dl { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 0 0; }
+.mes-task-actions { padding: 14px 16px; }
+.mes-order-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.mes-history { padding: 14px 16px; border-top: 1px solid var(--mes-border); }
+.mes-history h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 12px; font-size: 13px; font-weight: 700; }
+.mes-history ol { display: grid; gap: 10px; max-height: 340px; overflow: auto; }
+.mes-history li { padding-left: 9px; border-left: 2px solid #d0e6f5; font-size: 12px; overflow-wrap: anywhere; }
+.mes-history time { display: block; color: var(--mes-muted); }
+.mes-feedback { margin: 0 0 12px; padding: 8px 11px; border-radius: 4px; background: #e4f5eb; color: #185c43; }
+.mes-error { background: #fff0ed; color: #8c2b1c; }
+
+.mes-dialog {
+  width: min(520px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--mes-border);
+  border-radius: 8px;
+  color: var(--mes-ink);
+  background: #fff;
+  box-shadow: 0 18px 65px #142a4050;
+}
+.mes-dialog::backdrop { background: #122a4365; }
+.mes-dialog header, .mes-dialog footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px; }
+.mes-dialog header { border-bottom: 1px solid var(--mes-border); }
+.mes-dialog footer { justify-content: flex-end; border-top: 1px solid var(--mes-border); background: #f4f7f9; }
+.mes-dialog-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px; }
+.mes-dialog label { display: grid; gap: 4px; min-width: 0; font-weight: 650; }
+.mes-dialog :is(input, select, textarea) { width: 100%; font-weight: 400; }
+.mes-wide { grid-column: 1 / -1; }
+.mes-source-preview { display: grid; gap: 2px; padding: 8px 10px; border-radius: 4px; background: #eef6fb; }
+.mes-source-preview span { color: var(--mes-muted); font-size: 12px; }
+
+.mes-workspace-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; border-bottom: 1px solid var(--mes-border); }
+.mes-workspace-tabs button { padding: 8px 11px; border-bottom: 2px solid transparent; color: var(--mes-muted); cursor: pointer; }
+.mes-workspace-tabs button[aria-pressed="true"] { border-color: var(--mes-blue); color: var(--mes-blue); font-weight: 700; }
+.mes-workspace-tabs button:hover { color: var(--mes-blue); background: #eaf4fa; }
+.mes-operations { display: grid; gap: 11px; padding: 16px; }
+.mes-task-operations { margin-top: 15px; }
+.mes-operations h3 { font-size: 14px; font-weight: 700; }
+.mes-operations .mes-workspace-tabs, .mes-operations .mes-feedback { margin-bottom: 0; }
+.mes-ops-form, .mes-ops-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; }
+.mes-ops-form h3 { flex: 0 0 100%; }
+.mes-ops-form label, .mes-ops-search { display: grid; min-width: 125px; max-width: 100%; gap: 4px; font-size: 13px; font-weight: 650; }
+.mes-ops-search { width: min(520px, 100%); }
+.mes-ops-form :is(input, select, textarea), .mes-ops-search :is(input, select) {
+  width: 100%; min-width: 0; min-height: 34px; border: 1px solid #cad9e5; border-radius: 5px;
+  background: white; padding: 5px 8px; font-weight: 400;
+}
+.mes-ops-form label:has(select) { min-width: min(250px, 100%); }
+.mes-ops-form .mes-wide-input { width: min(640px, 100%); }
+.mes-subpanel { display: grid; gap: 8px; padding: 12px; background: #f4f8fb; border: 1px solid var(--mes-border); border-radius: 5px; }
+.mes-ops-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.mes-ops-table th { padding: 8px; background: #eef4f9; font-size: 12px; white-space: nowrap; }
+.mes-ops-table td { padding: 8px; border-bottom: 1px solid var(--mes-border); overflow-wrap: anywhere; }
+.mes-table-empty { padding: 10px 0; }
+.mes-ops-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.mes-ops-metrics div { display: grid; padding: 9px; border-radius: 5px; background: #eef6fb; }
+.mes-ops-metrics span { color: var(--mes-muted); font-size: 12px; }
+.mes-ops-metrics strong { font-size: 21px; }
+
+@media (max-width: 1050px) { .mes-content { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .mes-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mes-metric { min-height: 70px; padding: 8px; }
+  .mes-metric-icon { width: 31px; height: 31px; }
+  .mes-ops-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mes-ops-form label { flex: 1 1 135px; }
+}
