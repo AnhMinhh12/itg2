@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react'
-import {Search, Save, FilePlus, X, ChevronUp, ChevronDown, Trash2, Plus, Download, Printer, Copy, CheckCircle2, FileDown, ArrowRight, ExternalLink} from 'lucide-react'
+import {Search, Save, FilePlus, Plus, SquarePen, X, ChevronUp, ChevronDown, Trash2, Download, Printer, Copy, CheckCircle2, FileDown, ArrowRight, ExternalLink} from 'lucide-react'
 import {readVoucher, saveVoucher, itemBalances, localRows} from '../../services/api'
 import {evaluateSampleRow,sampleConclusion} from '../../data/qualitySamples'
 import Lookup from './Lookup'
@@ -16,6 +16,7 @@ import {
   isDateColumn,
   isNumericColumn,
   isTruthyFlag,
+  formatSpacedNumber,
   computeFrozenOffsets,
   buildHeaderGroups,
 } from './gridFormat'
@@ -74,10 +75,48 @@ const categories = [['1','PO'],['2','AO'],['3','PO Survey'],['4','Event']]
 const statusOptions = [
   ['0', '0 - Lập chứng từ'],
   ['1', '1 - Chờ duyệt'],
-  ['2', '2 - Đã duyệt'],
+  ['2', '2 - Duyệt'],
+  ['11', '11 - Chờ duyệt'],
+  ['12', '12 - Duyệt'],
+  ['13', '13 - Duyệt'],
+  ['14', '14 - Hoàn thành'],
+  ['15', '15 - Hoàn thành'],
   ['3', '3 - Hoàn thành'],
   ['4', '4 - Đóng / Hủy'],
+  ['5', '5 - Đóng'],
 ]
+const statusDisplayNames = {
+  '0': 'Lập chứng từ',
+  '1': 'Chờ duyệt',
+  '2': 'Duyệt',
+  '11': 'Chờ duyệt',
+  '12': 'Duyệt',
+  '13': 'Duyệt',
+  '14': 'Hoàn thành',
+  '15': 'Hoàn thành',
+  '3': 'Hoàn thành',
+  '4': 'Đóng / Hủy',
+  '5': 'Đóng',
+}
+const getStatusLabel = (status) => {
+  const s = String(status ?? '').trim()
+  return statusDisplayNames[s] || s || 'Chưa rõ'
+}
+const currencyOptions = ['VND', 'USD', 'JPY', 'EUR', 'CNY']
+const formatGridNumber = (value, col, isVnd = true) => {
+  if (value === null || value === undefined || value === '') return ''
+  const num = Number(value)
+  if (!Number.isFinite(num)) return String(value)
+  const fmt = col?.format || ''
+  const key = (col?.key || '').toLowerCase()
+  if (fmt === 'FORMAT_SL' || /^so_luong|ton13?$|^ton$/i.test(key)) return formatSpacedNumber(num, 4, true)
+  if (fmt === 'FORMAT_TY_GIA' || key === 'ty_gia') return formatSpacedNumber(num, 5, true)
+  if (fmt === 'FORMAT_TIEN' || (!isVnd && false) || /^(tien2?|t_tien|ck|thue)$/i.test(key)) return formatSpacedNumber(num, 0)
+  if (fmt === 'FORMAT_TIEN_NT' || /_nt2?$/.test(key)) return formatSpacedNumber(num, isVnd ? 0 : 2)
+  if (fmt === 'FORMAT_GIA' || fmt === 'FORMAT_GIA_NT' || /^gia/.test(key)) return formatSpacedNumber(num, 5, false)
+  if (fmt === 'FORMAT_HESO' || key === 'he_so') return formatSpacedNumber(num, 2, true)
+  return formatSpacedNumber(num, 4, false)
+}
 const tabs = (items,current,select) => items.map(t=><button key={t} onClick={()=>select(t)}
   className={'px-3 py-2 text-[#005e9c] border-r border-gray-200 cursor-pointer '+(current===t?'font-semibold bg-[#e8e8e8]':'hover:bg-[#edf5fc]')}>{t}</button>)
 
@@ -111,10 +150,12 @@ function mapRawDetailToTargetRow(raw, visibleCols, vtMap, stockMap, defaultKho =
   return row
 }
 
-export default function VoucherOverview({view,id,navigate}) {
+export default function VoucherOverview({view,id,initialMode,navigate}) {
   const [tab,setTab]=useState(view.tabs[0])
   const [sub,setSub]=useState(view.details[0])
   const [manualPrice,setManualPrice]=useState(false)
+  const [editing,setEditing]=useState(()=>!id || initialMode==='edit')
+  const [focusedCell,setFocusedCell]=useState(null)
   const [fold,setFold]=useState(false)
   const [data,setData]=useState(null)
   const [dirty,setDirty]=useState(false)
@@ -168,9 +209,10 @@ export default function VoucherOverview({view,id,navigate}) {
     let active=true
     setError('')
     setNotice('')
+    setEditing(!id || initialMode==='edit')
     readVoucher(route,id).then(r=>{if(active){setData(id?r:newOrder(r));setDirty(false)}}).catch(e=>{if(active)setError(e.message)})
     return ()=>{active=false}
-  },[route,id])
+  },[route,id,initialMode])
 
   // Cache master catalogs (dmvt, cdvt, dmkh) for instant auto-fill when picking SKU or Customer
   useEffect(()=>{
@@ -193,9 +235,11 @@ export default function VoucherOverview({view,id,navigate}) {
     return ()=>{active=false}
   },[])
 
-  const close=()=>{if(!dirty || window.confirm('Thông tin chưa được lưu, bạn có muốn đóng?')) navigate(route)}
+  const close=()=>{if(viewing || !dirty || window.confirm('Thông tin chưa được lưu, bạn có muốn đóng?')) navigate(route)}
   if(!data)return <div className="p-5">{error || 'Đang tải…'} <button onClick={close}>Đóng</button></div>
+  const viewing = Boolean(id) && !data.copied && !editing
   const {fields,lines,columns}=data
+  const isVnd = !fields.ma_nt || String(fields.ma_nt).trim().toUpperCase() === 'VND'
   const main=tab===view.tabs[0]
   const process=tab==='Quy trình nghiệp vụ'
   const section=process?tab:sub
@@ -323,32 +367,82 @@ export default function VoucherOverview({view,id,navigate}) {
     const dateVal = isDate ? businessDate(rawVal) : rawVal
     const options=kind==='gd'?transactions[view.code]:kind==='category'?categories:null
     const preview=key==='so_ct' && draftOrder && !rawVal
+    const locked = viewing || (priced && key==='so_ct')
+    const boxCls = locked ? 'bg-[#eee] border-[#ddd] text-[#333]' : 'bg-white border-[#ccc]'
+    const isPartnerChip = ['ma_kh','ma_ncc','ma_kh2'].includes(key) && String(rawVal).trim() !== ''
+    const partnerCode = String(rawVal).trim()
+    const partnerName = isPartnerChip
+      ? ((key === 'ma_kh' || key === 'ma_ncc') && fields.ten_kh ? fields.ten_kh : khCatalog[partnerCode]?.ten_kh)
+      : ''
+    const showCurrencyRate = kind === 'currencyRate'
+    const currentCurrency = String(fields.ma_nt || 'VND').trim() || 'VND'
+    const displayRate = viewing
+      ? formatSpacedNumber(currentCurrency === 'VND' && !Number(fields.ty_gia) ? 1 : fields.ty_gia, 5, true)
+      : (currentCurrency === 'VND' && !Number(fields.ty_gia) ? '1' : (fields.ty_gia ?? ''))
+    if (kind === 'checkbox') {
+      return (
+        <label key={key} className={'col-span-2 inline-flex items-center gap-1.5 h-[27px] mt-5 ' + (viewing ? 'cursor-default text-[#444]' : 'cursor-pointer')}>
+          <input type="checkbox" disabled={viewing} checked={isTruthyFlag(rawVal)} onChange={e=>updateHeaderField(key,e.target.checked?1:0)}/> {label}
+        </label>
+      )
+    }
     return <label key={key} className={half?'':'col-span-2'}>{label}
       {(['ma_kh','ma_ncc','ma_vt','ma_sp','nguoi_phu_trach'].includes(key) || (key==='so_ct'&&!priced))&&<span className="text-red-600"> *</span>}
       <span className="flex mt-1">
-        {options ? <select className="h-[27px] w-full border border-[#ccc] bg-white px-1" value={String(rawVal)} onChange={e=>updateHeaderField(key,e.target.value)}>
+        {showCurrencyRate ? (
+          <div className="flex w-full min-w-0">
+            <select aria-label="Ngoại tệ" disabled={viewing}
+              className={'h-[27px] w-[62px] shrink-0 border px-1 ' + (viewing ? 'bg-[#eee] border-[#ddd] text-[#333]' : 'bg-white border-[#ccc]')}
+              value={currentCurrency}
+              onChange={e=>updateHeaderField('ma_nt',e.target.value)}>
+              {!currencyOptions.includes(currentCurrency) && <option value={currentCurrency}>{currentCurrency}</option>}
+              {currencyOptions.map(c=><option key={c} value={c}>{c}</option>)}
+            </select>
+            <input aria-label="Tỷ giá" type="text" readOnly={viewing}
+              className={'block h-[27px] w-full min-w-0 border border-l-0 px-2 text-right focus:outline-[#005e9c] ' + boxCls}
+              value={displayRate}
+              onChange={e=>updateHeaderField('ty_gia',e.target.value)}/>
+          </div>
+        ) : partnerName ? (
+          <div title={`${partnerCode} - ${partnerName}`}
+            className={'flex items-center h-[27px] w-full min-w-0 border px-1 ' + (viewing ? 'bg-[#eee] border-[#ddd]' : 'bg-white border-[#ccc]')}>
+            <span className="inline-flex items-center gap-1 max-w-full bg-[#e4ecf5] border border-[#bfd2e6] text-[#1e3a5f] text-[12px] px-1.5 py-[1px] rounded-[2px] min-w-0">
+              <span className="truncate">{partnerName}</span>
+              {!viewing && (
+                <button type="button" title="Xóa đối tượng" aria-label="Xóa đối tượng"
+                  onClick={e=>{e.preventDefault();updateHeaderField(key,'')}}
+                  className="text-[#5a6c80] hover:text-red-600 cursor-pointer shrink-0 leading-none">×</button>
+              )}
+            </span>
+          </div>
+        ) : options ? <select disabled={viewing} className={'h-[27px] w-full border px-1 ' + boxCls} value={String(rawVal)} onChange={e=>updateHeaderField(key,e.target.value)}>
           {!options.some(([v])=>v===String(rawVal)) && <option value={rawVal}>{rawVal || 'Chọn giá trị'}</option>}
           {options.map(([v,text])=><option key={v} value={v}>{v} - {text}</option>)}
         </select> : kind==='original' ? <input readOnly className="w-full h-[27px] bg-[#eee] border border-[#ddd] px-2" value={rawVal || (fields.so_ct_so1_cu || fields.so_ct_po1_cu ? 'Đơn hàng điều chỉnh' : 'Đơn hàng gốc')}/>
-        : kind==='memo' ? <textarea className="w-full h-[81px] border border-[#ccc] px-2" value={rawVal} onChange={e=>updateHeaderField(key,e.target.value)}/>
+        : kind==='memo' ? <textarea readOnly={viewing} className={'w-full h-[81px] border px-2 ' + boxCls} value={rawVal} onChange={e=>updateHeaderField(key,e.target.value)}/>
         : kind === 'status' ? (
-          <select className="block h-[27px] w-full min-w-0 border border-[#ccc] px-1.5 bg-white focus:outline-[#005e9c]"
+          <select disabled={viewing} className={'block h-[27px] w-full min-w-0 border px-1.5 focus:outline-[#005e9c] ' + boxCls}
             value={String(rawVal || '0')} onChange={e=>updateHeaderField(key,e.target.value)}>
             {statusOptions.map(([v,text])=><option key={v} value={v}>{text}</option>)}
             {rawVal && !statusOptions.some(([v])=>v===String(rawVal)) && <option value={rawVal}>{rawVal}</option>}
           </select>
         ) : isDate ? (
-          <DateInput value={dateVal} onChange={val=>updateHeaderField(key,val)} />
+          viewing ? (
+            <input readOnly type="text" className="block h-[27px] w-full min-w-0 border border-[#ddd] px-2 bg-[#eee] text-[#333]"
+              value={dateVal ? dateVal.split('-').reverse().join('/') : ''} />
+          ) : (
+            <DateInput value={dateVal} onChange={val=>updateHeaderField(key,val)} />
+          )
         ) : (
           <input type="text"
             placeholder={preview ? numberHint || 'Tự cấp khi lưu' : undefined}
             title={preview ? 'Số dự kiến, hệ thống cấp số chính thức khi lưu' : undefined}
-            readOnly={priced && key==='so_ct'}
-            className="block h-[27px] w-full min-w-0 border border-[#ccc] px-2 bg-white focus:outline-[#005e9c]"
+            readOnly={locked}
+            className={'block h-[27px] w-full min-w-0 border px-2 focus:outline-[#005e9c] ' + boxCls}
             value={rawVal}
             onChange={e=>updateHeaderField(key,e.target.value)}/>
         )}
-        {['ma_kh','ma_kh2','ma_ncc','ma_vt','ma_sp','ma_nvbh','ma_nv','nguoi_phu_trach','ma_nvgh','ma_kho','ma_khon','ma_kho_nhap','ma_kho_xuat','ma_lo','ma_khuon','ma_khuon_len','ma_khuon_xuong','ma_may','ma_day_chuyen','machine_code','line_code','ma_loi','error_code','ma_nt','ma_tt','ma_httt','ma_dkthuongmai','ma_cong_doan','bai_kiem_tra'].includes(key)&&<button type="button" title={'Chọn '+label} className="bg-gray-100 border border-l-0 border-[#ccc] px-3 cursor-pointer" onClick={()=>setLookup({key,label,value:rawVal})}><Search size={13}/></button>}
+        {!viewing && !showCurrencyRate && ['ma_kh','ma_kh2','ma_ncc','ma_vt','ma_sp','ma_nvbh','ma_nv','nguoi_phu_trach','ma_nvgh','ma_kho','ma_khon','ma_kho_nhap','ma_kho_xuat','ma_lo','ma_khuon','ma_khuon_len','ma_khuon_xuong','ma_may','ma_day_chuyen','machine_code','line_code','ma_loi','error_code','ma_nt','ma_tt','ma_httt','ma_dkthuongmai','ma_cong_doan','bai_kiem_tra'].includes(key)&&<button type="button" title={'Chọn '+label} className="bg-gray-100 border border-l-0 border-[#ccc] px-3 cursor-pointer" onClick={()=>setLookup({key,label,value:rawVal})}><Search size={13}/></button>}
       </span>
     </label>
   }
@@ -448,41 +542,63 @@ export default function VoucherOverview({view,id,navigate}) {
   }
 
   return <div className="flex flex-col h-[calc(100dvh-45px)] text-[13px] bg-white text-[#333]">
-    <header className="bg-[#ddd] h-[43px] shrink-0 px-2 flex items-center gap-4 text-[#005e9c]">
-      <h1 className="mr-auto text-base">{data.copied?'BẢN SAO MỚI':id?'SỬA':'THÊM MỚI'} : {view.label}</h1>
-      <button disabled={busy} title="Lưu" onClick={()=>save(false)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Save size={17}/></button>
-      <button disabled={busy} title="Lưu & Thêm mới" onClick={()=>save(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FilePlus size={17}/></button>
-      <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
-        setData({columns, grids:data.grids, ...copyVoucherDraft(data)})
-        setError('')
-        setDirty(true)
-        setNotice('Đã sao chép dữ liệu phiếu sang bản nháp mới — bấm Lưu để tạo phiếu.')
-      }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>
-      <button disabled={busy} title={String(fields.status)==='2' ? 'Hủy duyệt chứng từ' : 'Duyệt chứng từ'} onClick={()=>{
-        const next = String(fields.status)==='2' ? '0' : '2'
-        update({fields:{...fields, status: next}})
-        setNotice(next==='2' ? 'Đã chuyển trạng thái sang 2 - Đã duyệt (bấm Lưu để ghi nhận sổ kho).' : 'Đã hủy duyệt về 0 - Lập chứng từ.')
-      }} className={'cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px] ' + (String(fields.status)==='2' ? 'text-emerald-700' : '')}><CheckCircle2 size={17}/></button>
-      {refSpec && <button disabled={busy || !main || section!==view.details[0]} title={'Lấy dữ liệu từ ' + refSpec.label + ' ở tab chi tiết đầu tiên'} onClick={async()=>{
-        try {
-          const srcRows = await localRows(refSpec.table)
-          setRefPicker({ ...refSpec, rows: srcRows, query: '' })
-        } catch (e) { setError(e.message) }
-      }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FileDown size={17}/></button>}
-      {qualityGrid && <button type="button" className="cursor-pointer hover:bg-[#c8d8e8] px-2 py-1" disabled={busy} onClick={loadQualitySpecs}>Nạp chỉ tiêu</button>}
-      {pricingGrid && draftOrder && <label className="flex items-center gap-1 px-2"><input type="checkbox" checked={manualPrice} onChange={e=>setManualPrice(e.target.checked)}/>Nhập giá tay</label>}
-      {pricingGrid && <button disabled={busy || !catalog.rows.length || !rows.length}
-        className="cursor-pointer hover:bg-[#c8d8e8] px-2 py-1 disabled:opacity-50"
-        title="Tra bảng giá theo ngày lập, đối tác, ngoại tệ và số lượng. Giữ giá nhập tay."
-        onClick={()=>{
-          const next = refreshPrices(fields)
-          const label = visible.find(c=>c.key===(view.code==='PO1'?'gia_mua_nt':'gia_nt2'))?.label
-          const missing = next[activeLineKey].filter(r=>!String(r[label]??'').trim()).length
-          update({lines:next})
-          setNotice(missing ? `Còn ${missing} dòng chưa có giá. Kiểm tra ngày lập, đối tác, ngoại tệ, số lượng và ${view.code==='PO1'?'điều kiện thương mại':'ĐVCS, ĐVT'}.` : 'Các dòng đều có giá. Đã giữ nguyên giá nhập tay.')
-        }}>Tra giá</button>}
-      <button title="In phiếu A4 / A5" onClick={handlePrint} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Printer size={17}/></button>
-      <button title="Import dòng chi tiết" disabled={!main || attachment} onClick={()=>setImporting(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px] disabled:opacity-40"><Download size={17}/></button>
+    <header className="bg-[#ddd] h-[43px] shrink-0 px-2 flex items-center gap-3 text-[#005e9c]">
+      <h1 className="mr-auto text-base uppercase">
+        {viewing
+          ? `${view.label} (Trạng thái : ${fields.statusname || getStatusLabel(fields.status)})`
+          : `${data.copied?'BẢN SAO MỚI':id?'SỬA':'THÊM MỚI'} : ${view.label}`}
+      </h1>
+      {viewing ? (
+        <>
+          <button disabled={busy} title="Thêm mới" onClick={()=>navigate(view.route)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Plus size={18}/></button>
+          <button disabled={busy} title="Sửa" onClick={()=>setEditing(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><SquarePen size={17}/></button>
+          <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
+            setData({columns, grids:data.grids, ...copyVoucherDraft(data)})
+            setEditing(true)
+            setError('')
+            setDirty(true)
+            setNotice('Đã sao chép dữ liệu phiếu sang bản nháp mới — bấm Lưu để tạo phiếu.')
+          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>
+          <button title="In phiếu A4 / A5" onClick={handlePrint} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Printer size={17}/></button>
+        </>
+      ) : (
+        <>
+          <button disabled={busy} title="Lưu" onClick={()=>save(false)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Save size={17}/></button>
+          <button disabled={busy} title="Lưu & Thêm mới" onClick={()=>save(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FilePlus size={17}/></button>
+          <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
+            setData({columns, grids:data.grids, ...copyVoucherDraft(data)})
+            setError('')
+            setDirty(true)
+            setNotice('Đã sao chép dữ liệu phiếu sang bản nháp mới — bấm Lưu để tạo phiếu.')
+          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>
+          <button disabled={busy} title={['2','12','13'].includes(String(fields.status)) ? 'Hủy duyệt chứng từ' : 'Duyệt chứng từ'} onClick={()=>{
+            const approved = ['2','12','13'].includes(String(fields.status))
+            const next = approved ? '0' : '2'
+            update({fields:{...fields, status: next}})
+            setNotice(next==='2' ? 'Đã chuyển trạng thái sang 2 - Duyệt (bấm Lưu để ghi nhận sổ kho).' : 'Đã hủy duyệt về 0 - Lập chứng từ.')
+          }} className={'cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px] ' + (['2','12','13'].includes(String(fields.status)) ? 'text-emerald-700' : '')}><CheckCircle2 size={17}/></button>
+          {refSpec && <button disabled={busy || !main || section!==view.details[0]} title={'Lấy dữ liệu từ ' + refSpec.label + ' ở tab chi tiết đầu tiên'} onClick={async()=>{
+            try {
+              const srcRows = await localRows(refSpec.table)
+              setRefPicker({ ...refSpec, rows: srcRows, query: '' })
+            } catch (e) { setError(e.message) }
+          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FileDown size={17}/></button>}
+          {qualityGrid && <button type="button" className="cursor-pointer hover:bg-[#c8d8e8] px-2 py-1" disabled={busy} onClick={loadQualitySpecs}>Nạp chỉ tiêu</button>}
+          {pricingGrid && draftOrder && <label className="flex items-center gap-1 px-2"><input type="checkbox" checked={manualPrice} onChange={e=>setManualPrice(e.target.checked)}/>Nhập giá tay</label>}
+          {pricingGrid && <button disabled={busy || !catalog.rows.length || !rows.length}
+            className="cursor-pointer hover:bg-[#c8d8e8] px-2 py-1 disabled:opacity-50"
+            title="Tra bảng giá theo ngày lập, đối tác, ngoại tệ và số lượng. Giữ giá nhập tay."
+            onClick={()=>{
+              const next = refreshPrices(fields)
+              const label = visible.find(c=>c.key===(view.code==='PO1'?'gia_mua_nt':'gia_nt2'))?.label
+              const missing = next[activeLineKey].filter(r=>!String(r[label]??'').trim()).length
+              update({lines:next})
+              setNotice(missing ? `Còn ${missing} dòng chưa có giá. Kiểm tra ngày lập, đối tác, ngoại tệ, số lượng và ${view.code==='PO1'?'điều kiện thương mại':'ĐVCS, ĐVT'}.` : 'Các dòng đều có giá. Đã giữ nguyên giá nhập tay.')
+            }}>Tra giá</button>}
+          <button title="In phiếu A4 / A5" onClick={handlePrint} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Printer size={17}/></button>
+          <button title="Import dòng chi tiết" disabled={!main || attachment} onClick={()=>setImporting(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px] disabled:opacity-40"><Download size={17}/></button>
+        </>
+      )}
       <button title="Thoát" disabled={busy} className="text-red-600 cursor-pointer hover:bg-[#f7d9d7] p-1.5 rounded-[2px]" onClick={close}><X size={18}/></button>
     </header>
     {error && <p role="alert" className="text-red-700 px-2 py-1 bg-red-50 border-b border-red-200">{error}</p>}
@@ -494,12 +610,14 @@ export default function VoucherOverview({view,id,navigate}) {
       {voucherHeaders[view.code]?<>
         <div className="grid md:grid-cols-3 gap-6">{voucherHeaders[view.code].groups.map((group,i)=><div key={i} className="grid grid-cols-2 gap-x-3 gap-y-1 content-start">{group.map(input)}</div>)}</div>
         {voucherHeaders[view.code].checks?.length > 0 && (
-          <div className="flex flex-wrap justify-around gap-4 mt-2 border-t border-gray-200 pt-2">
-            {view.code==='SO1'&&<select aria-label="Loại giá bán" className="border border-[#ccc] h-[27px] px-2 min-w-48" value={fields.loai_ban??''} onChange={e=>updateHeaderField('loai_ban',e.target.value)}>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 mt-2 border-t border-gray-200 pt-2">
+            {view.code==='SO1'&&<select aria-label="Loại giá bán" disabled={viewing}
+              className={'border h-[27px] px-2 min-w-44 ' + (viewing ? 'bg-[#eee] border-[#ddd] text-[#333]' : 'bg-white border-[#ccc]')}
+              value={fields.loai_ban??''} onChange={e=>updateHeaderField('loai_ban',e.target.value)}>
               <option value="">Chọn giá bán</option><option value="1">Giá bán buôn</option><option value="2">Giá bán lẻ</option>
             </select>}
-            {voucherHeaders[view.code].checks.map(([k,lbl])=><label key={k} className="inline-flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" checked={isTruthyFlag(fields[k])} onChange={e=>updateHeaderField(k,e.target.checked?1:0)}/> {lbl}
+            {voucherHeaders[view.code].checks.map(([k,lbl])=><label key={k} className={'inline-flex items-center gap-1.5 ' + (viewing ? 'cursor-default text-[#444]' : 'cursor-pointer')}>
+              <input type="checkbox" disabled={viewing} checked={isTruthyFlag(fields[k])} onChange={e=>updateHeaderField(k,e.target.checked?1:0)}/> {lbl}
             </label>)}
           </div>
         )}
@@ -614,7 +732,9 @@ export default function VoucherOverview({view,id,navigate}) {
           {detailGroups ? (
             <>
               <tr>
-                <th rowSpan={2} className="sticky left-0 z-30 bg-[#f1f1f1] border border-[#ddd] w-12"><button type="button" title="Thêm dòng" className="cursor-pointer text-[#005e9c]" onClick={()=>putRows([...rows,{}])}><Plus size={16}/></button></th>
+                <th rowSpan={2} className="sticky left-0 z-30 bg-[#f1f1f1] border border-[#ddd] w-12">
+                  {!viewing && <button type="button" title="Thêm dòng" className="cursor-pointer text-[#005e9c]" onClick={()=>putRows([...rows,{}])}><Plus size={16}/></button>}
+                </th>
                 {detailGroups.topRow.map(item => item.type === 'group' ? (
                   <th key={item.key} colSpan={item.colSpan} className="border border-[#ddd] bg-[#e9eef4] text-[#005e9c] h-7 px-2 text-xs">{item.label}</th>
                 ) : (
@@ -632,7 +752,9 @@ export default function VoucherOverview({view,id,navigate}) {
             </>
           ) : (
             <tr>
-              <th className="sticky left-0 z-30 bg-[#f1f1f1] border border-[#ddd] w-12"><button type="button" title="Thêm dòng" className="cursor-pointer text-[#005e9c]" onClick={()=>putRows([...rows,{}])}><Plus size={16}/></button></th>
+              <th className="sticky left-0 z-30 bg-[#f1f1f1] border border-[#ddd] w-12">
+                {!viewing && <button type="button" title="Thêm dòng" className="cursor-pointer text-[#005e9c]" onClick={()=>putRows([...rows,{}])}><Plus size={16}/></button>}
+              </th>
               {visible.map(column=><th key={column.label}
                 style={{minWidth:column.width,...(detailFrozen.has(column.key)?{position:'sticky',left:detailFrozen.get(column.key),zIndex:25}:{})}}
                 className={'border border-[#ddd] h-8 px-2 ' + (detailFrozen.has(column.key)?'bg-[#e9eef4]':'bg-[#f1f1f1]')}>
@@ -642,8 +764,8 @@ export default function VoucherOverview({view,id,navigate}) {
           )}
         </thead>
         <tbody>{displayRows.map((r,i)=><tr key={i}>
-          <td className="sticky left-0 z-10 bg-white border border-[#ddd] text-center">
-            <button type="button" title="Xóa dòng" className="text-red-600 cursor-pointer" onClick={()=>putRows(rows.filter((_,j)=>i!==j))}><Trash2 size={14}/></button>
+          <td className={'sticky left-0 z-10 border border-[#ddd] text-center ' + (viewing ? 'bg-[#f5f5f5] text-[#666]' : 'bg-white')}>
+            {viewing ? (i + 1) : <button type="button" title="Xóa dòng" className="text-red-600 cursor-pointer" onClick={()=>putRows(rows.filter((_,j)=>i!==j))}><Trash2 size={14}/></button>}
           </td>
           {visible.map(column => {
             const c = column.label
@@ -651,13 +773,16 @@ export default function VoucherOverview({view,id,navigate}) {
             const isDate = isDateColumn(column)
             const isNum = isNumericColumn(column)
             const priceOverride = pricingGrid && draftOrder && manualPrice && column.key===(view.code==='PO1'?'gia_mua_nt':'gia_nt2')
-            const readOnly = (!priceOverride && column.editable === false) || (qualityGrid && /^(kq_danh_gia\d+|ket_qua)$/.test(column.key))
+            const readOnly = viewing || (!priceOverride && column.editable === false) || (qualityGrid && /^(kq_danh_gia\d+|ket_qua)$/.test(column.key))
             const isFrozen = detailFrozen.has(column.key)
             const canLookup = !readOnly && (detailLookupKeys.has(column.key) || (pricingGrid && column.key==='ma_ck') || column.key==='ma_loai_ck')
             const rawVal = r[c] ?? ''
+            const cellKey = `${i}:${c}`
+            const isFocused = focusedCell === cellKey
+            const shownVal = isNum && !isFocused ? formatGridNumber(rawVal, column, isVnd) : rawVal
             return (
               <td key={c} style={isFrozen ? {position:'sticky',left:detailFrozen.get(column.key),zIndex:10} : undefined}
-                className={'border border-[#ddd] ' + (readOnly ? 'bg-[#f7f8fa]' : 'bg-white') + (isCheck ? ' text-center' : '')}>
+                className={'border border-[#ddd] ' + (viewing ? 'bg-[#f5f5f5]' : readOnly ? 'bg-[#f7f8fa]' : 'bg-white') + (isCheck ? ' text-center' : '')}>
                 {isCheck ? (
                   <input type="checkbox" disabled={readOnly} checked={isTruthyFlag(rawVal)}
                     onChange={e=>putRows(displayRows.map((v,j)=>i===j?{...v,[c]:e.target.checked?'1':'0'}:v))}/>
@@ -667,9 +792,11 @@ export default function VoucherOverview({view,id,navigate}) {
                       aria-label={column.caption ?? c}
                       title={['ton13','ton'].includes(column.key) ? 'Tồn đầu kỳ theo dữ liệu mẫu. Ô trống khi chưa có dữ liệu.' : undefined}
                       readOnly={readOnly}
-                      type={isDate && (!rawVal || /^\d{4}-\d{2}-\d{2}$/.test(String(rawVal))) ? 'date' : 'text'}
-                      className={'w-full min-w-0 h-7 px-1 outline-none bg-transparent ' + (isNum ? 'text-right' : column.align === 'center' ? 'text-center' : 'text-left')}
-                      value={rawVal}
+                      type={isDate && !readOnly && (!rawVal || /^\d{4}-\d{2}-\d{2}$/.test(String(rawVal))) ? 'date' : 'text'}
+                      className={'w-full min-w-0 h-7 px-1 outline-none bg-transparent ' + (isNum ? 'text-right tabular-nums' : column.align === 'center' ? 'text-center' : 'text-left')}
+                      value={shownVal}
+                      onFocus={()=>{if(!readOnly && isNum) setFocusedCell(cellKey)}}
+                      onBlur={()=>{if(focusedCell === cellKey) setFocusedCell(null)}}
                       onChange={e=>{
                         const val = e.target.value
                         const updated = displayRows.map((v,j) => j === i ? enrichItemRow({ ...v, [c]: val }, column.key, val) : v)
@@ -700,21 +827,21 @@ export default function VoucherOverview({view,id,navigate}) {
         if(!entry)return <div key={i}/>
         const [label,value,money]=entry
         const amount=money??value
-        const rate=fields.ma_nt==='VND'?1:Number(fields.ty_gia)
+        const rate = isVnd ? 1 : Number(fields.ty_gia)
         return <div key={label} className="flex items-center gap-2">
           <b className="flex-1">{label}</b>
-          {money!=null&&<output className="text-right w-1/5">{value.toFixed(4)}</output>}
-          {(view.code==='SO1'||fields.ma_nt!=='VND')&&<output className="bg-[#eee] border border-[#ddd] text-right px-2 py-1 w-[30%]">{amount.toFixed(5)}</output>}
-          <output title="Quy đổi VND" className="bg-[#eee] border border-[#ddd] text-right px-2 py-1 w-[30%]">{rate>0||!amount?Math.round(amount*(rate||0)).toLocaleString('vi-VN'):'—'}</output>
+          {money!=null&&<output className="text-right tabular-nums w-1/5">{formatSpacedNumber(value, 4, true)}</output>}
+          {!isVnd && <output className="bg-[#eee] border border-[#ddd] text-right tabular-nums px-2 py-1 w-[30%]">{formatSpacedNumber(amount, 5, true)}</output>}
+          <output title="Quy đổi VND" className="bg-[#eee] border border-[#ddd] text-right tabular-nums px-2 py-1 w-[30%]">{rate>0||!amount?formatSpacedNumber(Math.round(amount*(rate||0)), 0):'—'}</output>
         </div>
       })}
     </footer>}
-    {main&&!summary&&<footer className="bg-[#f5f5f5] border-t border-[#ccc] py-3 flex justify-around">
-      <b>Tổng SL　{qtyTotal.toFixed(4)}</b>
-      <span>Thành tiền　{amtTotal.toLocaleString('vi-VN')}</span>
-      <span>Chiết khấu　{ckTotal.toLocaleString('vi-VN')}</span>
-      <span>Tiền thuế　{taxTotal.toLocaleString('vi-VN')}</span>
-      <b>Tổng thanh toán　{grandTotal.toLocaleString('vi-VN')}</b>
+    {main&&!summary&&<footer className="bg-[#f5f5f5] border-t border-[#ccc] py-3 flex justify-around tabular-nums">
+      <b>Tổng SL　{formatSpacedNumber(qtyTotal, 4, true)}</b>
+      <span>Thành tiền　{formatSpacedNumber(Math.round(amtTotal), 0)}</span>
+      <span>Chiết khấu　{formatSpacedNumber(Math.round(ckTotal), 0)}</span>
+      <span>Tiền thuế　{formatSpacedNumber(Math.round(taxTotal), 0)}</span>
+      <b>Tổng thanh toán　{formatSpacedNumber(Math.round(grandTotal), 0)}</b>
     </footer>}
     {lookup&&<Lookup field={lookup} close={()=>setLookup(null)} select={(v,label,record)=>{
       if(lookup.rowIndex != null) {

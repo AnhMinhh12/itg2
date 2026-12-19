@@ -37,7 +37,13 @@ for (const [path, extra, details, title] of forms) {
   byOverview[route] = view
 }
 export function overviewFor(route) {
-  return byOverview[route.replace(/[?&]row=\d+$/, '')]
+  const [path, qs] = route.split('?')
+  if (!qs) return byOverview[path]
+  const params = new URLSearchParams(qs)
+  params.delete('row')
+  params.delete('mode')
+  const rest = params.toString()
+  return byOverview[rest ? `${path}?${rest}` : path]
 }
 const mesVoucherForms = [
   ['/MES/Vouchers/CNKhuon', ['Chi tiết tạm dừng', 'Ghi chú']],

@@ -238,7 +238,13 @@ export default function App() {
       ) : overview ? (
         <div style={{marginLeft:leftOffset}} className="pt-[45px]">
           <PageErrorBoundary resetKey={route}>
-            <VoucherOverview key={route} view={overview} id={new URLSearchParams(route.split('?')[1]).get('row')} navigate={navigate}/>
+            <VoucherOverview
+              key={route}
+              view={overview}
+              id={new URLSearchParams(route.split('?')[1]).get('row')}
+              initialMode={new URLSearchParams(route.split('?')[1]).get('mode')}
+              navigate={navigate}
+            />
           </PageErrorBoundary>
         </div>
       ) : activePage ? (

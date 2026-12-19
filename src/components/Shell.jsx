@@ -261,7 +261,7 @@ export function TopNavbar({
 
       {/* Right: Search icon + (MES Globe/Bell) + IT.ERP dropdown */}
       <div className="flex items-center h-full shrink-0">
-        {app !== 'IOTHUB' && <a
+        {app === 'MES' && <a
           href={`#${PRODUCTION_ROUTE}`}
           onClick={event => { event.preventDefault(); closeMenus(); onNavigate(PRODUCTION_ROUTE) }}
           aria-current={currentRoute === PRODUCTION_ROUTE ? 'page' : undefined}

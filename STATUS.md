@@ -239,3 +239,31 @@ Lưới ERP/MES xuất CSV theo cột đang hiển thị. Nếu có chọn dòng
 6. **Tham số `sys_options` thật & Trung tâm `3S IOTHUB` (`src/components/Shell.jsx`, `ErpSubpage.jsx`, `AppSwitcher.jsx`):**
    - Nối đọc/ghi trực tiếp bảng `sys_options` (87 dòng), `sys_optionsdvcs` (339 dòng), `dmdvcs` và đổi mật khẩu cục bộ.
    - Nâng cấp `3S IOTHUB` đọc trực tiếp **106 máy & thiết bị thực** từ `iot_device`, `iot_machine`, `iot_data_state_machine_realtime_v2`, `iot_data_production_realtime` kèm biểu đồ ECharts Top 15 máy có sản lượng đếm PLC cao nhất và thanh chi tiết thiết bị.
+
+## Chuẩn hóa ERP theo `10.0.6.2:1002` — Chế độ Xem, Báo cáo PL/pgSQL & Đối chiếu 26 màn hình (19/12/2026)
+
+1. **Chế độ Xem (View read-only) & Chế độ Sửa cho chứng từ (`src/data/overview.js`, `src/App.jsx`, `src/components/erp/ErpSubpage.jsx`, `src/components/erp/VoucherOverview.jsx`, `src/data/voucherHeaders.js`):**
+   - Nhấp đúp dòng trên lưới mở chứng từ ở chế độ **Xem (`?row=<id>&mode=view`)**: khóa xám toàn bộ ô nhập/checkbox/lưới, ẩn nút Thêm/Xóa dòng & Lưu, hiển thị tiêu đề `<TÊN CHỨNG TỪ> (TRẠNG THÁI : <Trạng thái>)`.
+   - Bấm **Sửa** trên toolbar (hoặc trên lưới danh sách `?row=<id>&mode=edit`) mới mở khóa chỉnh sửa.
+   - Tinh chỉnh `SO1Overview` & `PO1Overview` khớp ảnh chụp thật `10.0.6.2:1002`: chip tên đối tượng trong ô `Khách hàng`/`Nhà cung cấp` (`CÔNG TY ... ×`), cụm `[VND ▾ | 1.00000]` cạnh `Trạng thái` (trả về `1` khi chuyển sang Sửa với `VND`), đưa checkbox `Đơn hàng SX` lên cột phải dưới `Tỷ giá | Trạng thái`, định dạng `Hệ số` 2 số lẻ (`1.00`), bỏ hộp tổng tiền lặp ở footer khi tiền tệ là `VND`.
+   - `readVoucher()` trong `backend/src/localDb.js` chép đầy đủ toàn bộ trường thực tế từ bảng `ph*` (trước chỉ chép cột có trong `sys_gridconfig`), giúp `status`, `statusname`, `ma_dvcs`, `ngay_lct`, `so_ct_so1_goc`, `sx_yn`, `mau_yn`, `phan_loai` hiển thị chính xác trên cả **20/20 chứng từ ERP**.
+   - Bổ sung ánh xạ mã trạng thái `11` (`Chờ duyệt`), `12`/`13` (`Duyệt`), `14`/`15` (`Hoàn thành`), `5` (`Đóng`).
+2. **Navbar ERP (`src/components/Shell.jsx`):**
+   - Ẩn nút phụ `Điều hành SX` khỏi thanh topbar khi ở chế độ **ERP** (giữ hiển thị ở **MES**), khớp gốc `10.0.6.2:1002`.
+3. **Mở rộng Báo cáo ERP PL/pgSQL (`backend/src/pgLocal.js`):**
+   - Bổ sung 8 bí danh hàm gốc (`SOBKHoaDonBH → sobkhda`, `SOTH1 → sothban`, `SOBCDSTheoKH → sobcdskh`, `SOBCDSTheoNhomVT → sobcdsnhvt`, `SOTongHopHangTraLai → sothtralai`, `POBCDSMuaHangNCC → pobcdsmh`, `INBCChenhLechKhoTem → inbcchenhlechkho_tem`, `INBCNXTheoSerial → bcnxtserialcarton`) và các tham số mặc định (`cloai_chithi`, `ckieu_fc`, `status_fc`, `cempty_yn`, `cnam`, `cthang1`, `cthang2`, `index`).
+   - Toàn bộ **55/55 báo cáo ERP** qua `POST /api/reports/documents`: **0 rỗng, 0 lỗi**; số báo cáo trả dữ liệu trực tiếp từ hàm PL/pgSQL trên PostgreSQL local tăng từ **17 → 24** (`SOTH1` trả `100/273` dòng từ `sothban()` khi lọc `01/01/2020–31/12/2026`).
+4. **Định dạng số & Đối chiếu live read-only 26 màn hình `10.0.6.2:1002` (`src/components/erp/gridFormat.js`, `backend/src/localDb.js`):**
+   - Chuyển `formatCellValue()` sang `formatSpacedNumber()` (**dấu cách ngăn nghìn, dấu chấm thập phân**: `3 106.0000`, `7 422 182`, `1.00000`) đồng nhất trên toàn bộ lưới ERP, lưới chi tiết chứng từ và footer.
+   - Đã soi read-only **26 màn hình ERP** trực tiếp trên `10.0.6.2:1002` (Bán hàng: `SQ1`, `SO1`, `SO1Overview`, `TO2`, `HDA`, `RQ1`, `HDF`, `DX2`, `DMKhachHang`; Mua hàng: `BG0`, `PR0`, `PO1`, `PO1Overview`, `YCN`, `PR1`, `PXC`, `DMNCC`; Kho vận: `DXV`, `PXA`, `PND`, `PXB`, `DMVatTu`, `DMKhoHang`, `InBCTonKho`, `InBCTHNXT`; New model: `MfBOM`, `MfListRouting`): thứ tự cột khớp gốc 100%.
+   - Sửa `translateCaption()` ưu tiên `${form}::${key}` → `${form}ct::${key}` → `FIELD_CAPTIONS` → `sys_gridconfig.fieldcaption` → fallback toàn cục `*::${key}`; khắc phục nhãn lệch trên `BG0`, `YCN`, `PR1`, `DMKhoHang`, `DMNCC`, `PO1`, `SO1`, `TO2`, `DMKhachHang`, `nh_vt1..7`, `nh_kh1..5`, `gia_von_t1..12`, `gia_von_cd_t1..12`. Giảm nhãn cột trùng trên lưới chính ERP từ **279 → 205**.
+5. **Kiểm thử & Bối cảnh chạy hiện tại:**
+   - `node verify1002.mjs`: **pass 100%** (CRUD 28 chứng từ, giá SO1/PO1, luồng MES).
+   - `node verifyWorkflows.mjs`: **exit code 0**.
+   - Build production (`node node_modules/vite/bin/vite.js build --configLoader runner`): **thành công** (`dist/assets/index-*.js` ~`400 kB`).
+   - Browser QA (`SO1`, `SO1Overview`, `PO1Overview`, `SOTH1`, Navbar ERP): **0 lỗi console, 0 lỗi HTTP**.
+   - Server đang chạy: Frontend `http://127.0.0.1:5173/`, Backend API `http://127.0.0.1:4000`, PostgreSQL local `127.0.0.1:5439/3serp_local`.
+6. **Việc còn lại (tiếp theo):**
+   - Sửa 2 cột nhãn thô nhỏ còn sót trên `DMNhomKH` (`user_name0`/`date0`/`time0`).
+   - Soi read-only các bảng kết quả của ~50 báo cáo ERP còn lại và các màn hình MES (`IQC`/`PQC`/`QCC`, `CNKhuon`, `CNSetupMay`, `3S IOTHUB`) trên `10.0.6.2:1002`.
+   - Mở rộng thêm hàm PL/pgSQL cho nhóm báo cáo tồn kho/MES đang trả 0 dòng hoặc còn lỗi nhỏ (và giữ SQLite fallback cho các hàm phụ thuộc `lib.dblink`).

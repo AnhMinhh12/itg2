@@ -23,6 +23,23 @@ export function isTruthyFlag(value) {
   return s === '1' || s === 'true' || s === 't' || s === 'có' || s === 'y'
 }
 
+export function formatSpacedNumber(value, decimals = null, fixed = false) {
+  if (value === null || value === undefined || value === '') return ''
+  const num = Number(value)
+  if (!Number.isFinite(num)) return String(value)
+  let raw
+  if (decimals === null) {
+    raw = String(num)
+  } else if (fixed) {
+    raw = num.toFixed(decimals)
+  } else {
+    raw = num.toFixed(decimals).replace(/(\.\d*?)0+$/, (_, p) => (p === '.' ? '' : p))
+  }
+  const [intPart, decPart] = raw.split('.')
+  const spaced = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  return decPart !== undefined ? `${spaced}.${decPart}` : spaced
+}
+
 export function formatCellValue(value, col) {
   if (value === null || value === undefined || value === '') return ''
   if (isCheckboxColumn(col)) return isTruthyFlag(value) ? '✓' : ''
@@ -47,12 +64,16 @@ export function formatCellValue(value, col) {
     return text
   }
 
-  // Format numbers according to 3SERP style
+  // Format numbers according to 3SERP 1002 style (space thousands separator, dot decimal)
   if (NUMERIC_FORMATS.has(col?.format)) {
     const num = Number(value)
     if (Number.isFinite(num)) {
-      const maxFrac = col.format === 'FORMAT_TIEN' || col.format === 'FORMAT_GIA' ? 2 : 4
-      return num.toLocaleString('vi-VN', { maximumFractionDigits: maxFrac })
+      if (col.format === 'FORMAT_SL') return formatSpacedNumber(num, 4, true)
+      if (col.format === 'FORMAT_TY_GIA') return formatSpacedNumber(num, 5, true)
+      if (col.format === 'FORMAT_TIEN') return formatSpacedNumber(num, 0)
+      if (col.format === 'FORMAT_TIEN_NT') return formatSpacedNumber(num, 2)
+      if (col.format === 'FORMAT_GIA' || col.format === 'FORMAT_GIA_NT') return formatSpacedNumber(num, 5, false)
+      return formatSpacedNumber(num, 4, false)
     }
   }
 

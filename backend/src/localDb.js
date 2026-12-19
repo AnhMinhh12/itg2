@@ -143,16 +143,91 @@ function getLangMap() {
   return map
 }
 
+const FIELD_CAPTIONS = {
+  time0: 'Giờ tạo',
+  time2: 'Giờ sửa',
+  date0: 'Ngày tạo',
+  date2: 'Ngày sửa',
+  user_name0: 'Người tạo',
+  user_name2: 'Người sửa',
+  user_id0: 'Người tạo',
+  user_id2: 'Người sửa',
+  gio_tao: 'Giờ tạo',
+  gio_sua: 'Giờ sửa',
+  nguoi_tao: 'Người tạo',
+  nguoi_sua: 'Người sửa',
+  sl_ton: 'SL tồn',
+  tien_nhap: 'Tiền nhập',
+  tien_xuat: 'Tiền xuất',
+  tien_ton: 'Tiền tồn',
+  tien_nhap_nt: 'Tiền nhập NT',
+  tien_xuat_nt: 'Tiền xuất NT',
+  tien_ton_nt: 'Tiền tồn NT',
+  ngay_gh: 'Ngày giao hàng',
+  gio_gh: 'Giờ giao hàng',
+  ngay_gh_ph: 'Ngày giao hàng',
+  gio_gh_ph: 'Giờ giao hàng',
+  ngay_gh_tt: 'Ngày GH thực tế',
+  so_luong_gh: 'SL giao hàng',
+  so_luong_da_lo: 'SL đã chỉ thị lô',
+  so_luong_cl: 'SL còn lại',
+  gia_chuan_nt: 'Giá chuẩn NT',
+  gia_chenh_lech_nt: 'Giá chênh lệch NT',
+  t_tt_nt: 'Tổng TT NT',
+  dia_chi_vat: 'Địa chỉ VAT',
+  nguoi_phu_trach: 'Người phụ trách',
+  tk: 'Tài khoản mặc định',
+  ngay_hua_nh: 'Ngày nhận hàng',
+  ngay_hd: 'Ngày HĐ',
+  so_hd: 'Số HĐ',
+  dc_ngan_hang: 'Địa chỉ ngân hàng',
+  fax: 'Fax',
+  website: 'Website',
+  ghi_chu: 'Ghi chú',
+  ma_bp: 'Bộ phận',
+  ma_htmp: 'Mã HTMP',
+}
+
 function translateCaption(form, fieldname, fallback) {
   const lm = getLangMap()
   const f = String(form || '').trim().toLowerCase()
   const n = String(fieldname || '').trim().toLowerCase()
   const fb = String(fallback || '').trim()
   const clean = (txt) => (n === 't_tien2' && txt === 'Đến tổng tiền' ? 'Tổng tiền' : txt)
-  if (f && lm.has(`${f}::${n}`)) return clean(lm.get(`${f}::${n}`))
-  if (f && lm.has(`${f}::${n}_lbl`)) return clean(lm.get(`${f}::${n}_lbl`))
-  if (fb && fb.toLowerCase() !== n && fb.length > 1) return clean(fb)
-  if (lm.has(`*::${n}`)) return clean(lm.get(`*::${n}`))
+  const valid = (txt) => txt && txt.toLowerCase() !== n && txt.length > 1
+  // Exact 1002 overrides for known copy-pasted / stale metadata captions
+  if ((f.includes('dmkhohang') || f === 'dmkho' || f === 'dmkho1') && n === 'ong_ba') return 'Thủ kho'
+  if ((f.includes('dmkhohang') || f === 'dmkho' || f === 'dmkho1') && n === 'ng_yn') return 'Kho hàng lỗi/Không tính KHSX'
+  if (f.includes('ycn') && n === 'ngay_hua_nh') return 'Ngày nhận hàng'
+  if (f.includes('pr1') && n === 'ngay_hd') return 'Ngày HĐ'
+  if (f.includes('pr1') && n === 'so_hd') return 'Số HĐ'
+  if (f.includes('bg0') && n === 'so_ct') return 'Số CT'
+  if (f.includes('bg0') && n === 'ma_kh') return 'Mã nhà cung cấp'
+  if (f.includes('bg0') && n === 'ten_kh') return 'Tên nhà cung cấp'
+  if (n === 'user_name0' && (!valid(fb) || fb === 'Mã hàng' || f.includes('dmnhomkh'))) return 'Người tạo'
+  if (n === 'user_name2' && (!valid(fb) || fb === 'Mã hàng' || f.includes('dmnhomkh'))) return 'Người sửa'
+  if (n === 'date0' && (!valid(fb) || f.includes('dmnhomkh'))) return 'Ngày tạo'
+  if (n === 'date2' && (!valid(fb) || f.includes('dmnhomkh'))) return 'Ngày sửa'
+  if (n === 'time0' && (!valid(fb) || f.includes('dmnhomkh'))) return 'Giờ tạo'
+  if (n === 'time2' && (!valid(fb) || f.includes('dmnhomkh'))) return 'Giờ sửa'
+  if (f && lm.has(`${f}::${n}`) && valid(lm.get(`${f}::${n}`))) return clean(lm.get(`${f}::${n}`))
+  if (f && lm.has(`${f}::${n}_lbl`) && valid(lm.get(`${f}::${n}_lbl`))) return clean(lm.get(`${f}::${n}_lbl`))
+  if (f && !f.endsWith('ct') && lm.has(`${f}ct::${n}`) && valid(lm.get(`${f}ct::${n}`))) return clean(lm.get(`${f}ct::${n}`))
+  if (f && !f.endsWith('ct') && lm.has(`${f}ct::${n}_lbl`) && valid(lm.get(`${f}ct::${n}_lbl`))) return clean(lm.get(`${f}ct::${n}_lbl`))
+  if (FIELD_CAPTIONS[n] && (!fb || !valid(fb) || ['Ngày CT', 'Ngày CT0', 'Số CT0', 'Ngày nhập', 'Số CT', 'Số lượng', 'Địa chỉ', 'Giá chuẩn', 'Giá chênh lệch', 'Tổng TT', 'Ngày', 'Tên NCC', 'Mã thanh toán'].includes(fb))) {
+    return FIELD_CAPTIONS[n]
+  }
+  const nhVt = /^nh_vt(\d+)$/.exec(n)
+  if (nhVt && (!valid(fb) || /^(mã ncc|mã vật tư|mã vt|tên vt|nhóm)$/i.test(fb))) return `Nhóm VT ${nhVt[1]}`
+  const nhKh = /^nh_kh(\d+)$/.exec(n)
+  if (nhKh && (!valid(fb) || /^(mã kh|tên vt|mã khách hàng|nhóm)$/i.test(fb))) return `Nhóm KH ${nhKh[1]}`
+  const giaVonCd = /^gia_von_cd_t(\d+)$/.exec(n)
+  if (giaVonCd) return `Giá vốn costdown tháng ${giaVonCd[1]}`
+  const giaVon = /^gia_von_t(\d+)$/.exec(n)
+  if (giaVon) return `Giá vốn tháng ${giaVon[1]}`
+  if (valid(fb)) return clean(fb)
+  if (lm.has(`*::${n}`) && valid(lm.get(`*::${n}`))) return clean(lm.get(`*::${n}`))
+  if (FIELD_CAPTIONS[n]) return FIELD_CAPTIONS[n]
   return clean(fb || fieldname)
 }
 
@@ -382,7 +457,7 @@ export function populateGridLabels(meta, rows) {
   const khoMap = colKeys.has('ten_kho') ? lookupMap('dmkho', 'ma_kho', 'ten_kho', rows.filter(r => !r.ten_kho && r.ma_kho).map(r => String(r.ma_kho).trim())) : null
   const loiMap = colKeys.has('ten_loi') ? lookupMap('dmloi', 'ma_loi', 'ten_loi', rows.filter(r => !r.ten_loi && r.ma_loi).map(r => String(r.ma_loi).trim())) : null
 
-  const fallbackStatusNames = { '0': 'Lập chứng từ', '1': 'Chờ duyệt', '2': 'Duyệt', '12': 'Duyệt', '13': 'Duyệt', '3': 'Hoàn thành', '4': 'Đóng / Hủy' }
+  const fallbackStatusNames = { '0': 'Lập chứng từ', '1': 'Chờ duyệt', '2': 'Duyệt', '11': 'Chờ duyệt', '12': 'Duyệt', '13': 'Duyệt', '14': 'Hoàn thành', '15': 'Hoàn thành', '3': 'Hoàn thành', '4': 'Đóng / Hủy', '5': 'Đóng' }
   for (const row of rows) {
     const matches = statuses.filter(item => String(item.status) === String(row.status))
     const match = matches.find(item => String(item.loai_gd) === String(row.ma_gd))
@@ -965,7 +1040,14 @@ export function readVoucher(route, id, preview) {
   const hasForms = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='_local_forms'").get()
   const extra = hasForms && db.prepare('SELECT data FROM _local_forms WHERE source=? AND rid=?').get(table, Number(id))
   const {fields = {}, lines = {}} = extra ? JSON.parse(extra.data) : {}
-  for (const {key} of columns) fields[key] = row[key] ?? ''
+  for (const [k, v] of Object.entries(row)) {
+    if (fields[k] === undefined && v !== null && v !== undefined) fields[k] = v
+  }
+  for (const {key} of columns) fields[key] = row[key] ?? fields[key] ?? ''
+  const statusMap = { '0': 'Lập chứng từ', '1': 'Chờ duyệt', '2': 'Duyệt', '11': 'Chờ duyệt', '12': 'Duyệt', '13': 'Duyệt', '14': 'Hoàn thành', '15': 'Hoàn thành', '3': 'Hoàn thành', '4': 'Đóng / Hủy', '5': 'Đóng' }
+  if (fields.status !== undefined && fields.status !== '' && !fields.statusname) {
+    fields.statusname = statusMap[String(fields.status)] ?? String(fields.status)
+  }
   let rawLines = []
   if(!extra && row.stt_rec) {
     for(const {grid,cols} of grids){

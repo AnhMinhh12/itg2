@@ -126,8 +126,12 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
   const canAdd = !['DMLo','UpdateTemLog','ActivityStamp','UpdatePallet','ActivityStampTO2'].includes(code)
   const [importing,setImporting] = useState(false)
   const [columnSearch,setColumnSearch] = useState('')
-  const openForm = id => {
-    window.location.hash = overview.route + (id ? (overview.route.includes('?') ? '&' : '?') + 'row=' + id : '')
+  const openForm = (id, mode) => {
+    const sep = overview.route.includes('?') ? '&' : '?'
+    const params = []
+    if (id) params.push('row=' + id)
+    if (mode) params.push('mode=' + mode)
+    window.location.hash = overview.route + (params.length ? sep + params.join('&') : '')
   }
   const [columnDialog, setColumnDialog] = useState(false)
   const [hidden, setHidden] = useState([])
@@ -228,7 +232,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
       onNotify('Vui lòng chọn 1 dòng để sửa.')
       return
     }
-    if (overview && isLive) return openForm(target.id)
+    if (overview && isLive) return openForm(target.id, 'edit')
     setFormData({ ...target })
     setModalMode('edit')
   }
@@ -546,7 +550,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
                   key={row.id}
                   onDoubleClick={() => {
                     if (!canEdit) return
-                    if (overview && isLive) return openForm(row.id)
+                    if (overview && isLive) return openForm(row.id, 'view')
                     setFormData({ ...row })
                     setModalMode('edit')
                   }}

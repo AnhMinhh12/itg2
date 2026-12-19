@@ -4,8 +4,8 @@
 const docRight = [
   ['so_ct', 'Số CT', 1], ['ma_dvcs', 'ĐVCS', 1],
   ['ngay_ct', 'Ngày lập', 1], ['ngay_lct', 'Ngày hạch toán', 1],
-  ['ma_nt', 'Ngoại tệ', 1], ['ty_gia', 'Tỷ giá', 1],
-  ['status', 'Trạng thái', 0, 'status'],
+  ['ty_gia', 'Tỷ giá', 1, 'currencyRate'],
+  ['status', 'Trạng thái', 1, 'status'],
 ]
 
 export const voucherHeaders = {
@@ -21,9 +21,9 @@ export const voucherHeaders = {
     groups: [
       [['ma_gd', 'Giao dịch', 0, 'gd'], ['ma_kh', 'Khách hàng'], ['ong_ba', 'Người liên lạc', 1], ['dien_thoai', 'Điện thoại', 1], ['dia_chi', 'Địa chỉ']],
       [['dien_giai', 'Diễn giải'], ['so_po', 'Số PO KH', 1], ['loai_dh', 'Loại ĐH', 1,'original'], ['so_ct_so1_cu', 'Số ĐH cũ', 1], ['so_ct_so1_goc', 'Số ĐH gốc', 1], ['ma_nvbh', 'Nhân viên bán hàng',1], ['phan_loai','Phân loại',1,'category']],
-      docRight,
+      [...docRight, ['sx_yn', 'Đơn hàng SX', 0, 'checkbox']],
     ],
-    checks: [['sx_yn', 'Đơn hàng SX'], ['cach_tinh_thue', 'Tính thuế sau CK'], ['mau_yn', 'Đơn hàng mẫu']],
+    checks: [['cach_tinh_thue', 'Tính thuế sau CK'], ['mau_yn', 'Đơn hàng mẫu']],
   },
   TO2: {
     groups: [
