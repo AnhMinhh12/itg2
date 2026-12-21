@@ -6,18 +6,73 @@ import { formatCellValue } from './gridFormat'
 import Lookup from './Lookup'
 import DateInput from './DateInput'
 
-const setupParamGroups = [
-  ['nhiet_do_nuoc', 'Nhiệt độ nước (°C)'],
-  ['nhiet_do_tv', 'Nhiệt độ trục vít (°C)'],
-  ['nhiet_do_runner', 'Nhiệt độ Hot Runner (°C)'],
-  ['phun_va_nen', 'Phun và nén (Bar / mm/s)'],
-  ['lay_nhua', 'Lấy nhựa (mm / RPM)'],
-  ['dong_mo_khuon', 'Đóng mở khuôn (mm / s)'],
-  ['pin_day', 'Pin đẩy (mm / lần)'],
-  ['gate_cut', 'Gate cut (s)'],
-  ['tt_van_gate', 'Thông tin van gate'],
-  ['core_tab', 'Core / Xilanh thủy lực'],
+const setupTopTabs = [
+  ['dieu_kien_ep_1', 'Điều kiện ép 1'],
+  ['dieu_kien_ep_2', 'Điều kiện ép 2'],
+  ['nvl', 'Thông tin NVL'],
 ]
+
+const setupParamGroups = [
+  ['nhiet_do_nuoc', 'Nhiệt độ nước'],
+  ['nhiet_do_tv', 'Nhiệt độ trục vít'],
+  ['nhiet_do_runner', 'Nhiệt độ runner'],
+  ['phun_va_nen', 'Phun và nén'],
+  ['lay_nhua', 'Lấy nhựa'],
+  ['dong_mo_khuon', 'Đóng mở khuôn'],
+  ['pin_day', 'Pin đẩy'],
+  ['gate_cut', 'Gate cut'],
+  ['tt_van_gate', 'Trình tự van gate'],
+  ['core_tab', 'Core dầu'],
+]
+
+// Exact parameter matrices observed on 10.0.6.2:1002 CNSetupMay (4 rows: Tiêu chuẩn, Sai số, Lịch sử, Thực tế)
+const setupMatrices = {
+  nhiet_do_nuoc: [
+    ['Nhiệt độ Cavity 1 (C)', 'Nhiệt độ Core 1 (C)', 'Nhiệt độ Slider 1 (C)'],
+  ],
+  nhiet_do_tv: [
+    ['Đoạn 1 (C)', 'Đoạn 2 (C)', 'Đoạn 3 (C)', 'Đoạn 4 (C)', 'Đoạn 5 (C)', 'Đoạn 6 (C)', 'Đoạn 7 (C)', 'Đoạn 8 (C)'],
+    ['HP'],
+  ],
+  nhiet_do_runner: [
+    ['Đoạn 1 (C)', 'Đoạn 2 (C)', 'Đoạn 3 (C)', 'Đoạn 4 (C)', 'Đoạn 5 (C)', 'Đoạn 6 (C)', 'Đoạn 7 (C)', 'Đoạn 8 (C)', 'Đoạn 9 (C)'],
+    ['Đoạn 10 (C)', 'Đoạn 11 (C)', 'Đoạn 12 (C)', 'Đoạn 13 (C)', 'Đoạn 14 (C)'],
+  ],
+  phun_va_nen: [
+    ['Kiểu phun', 'Kiểu nén', 'Áp lực lớn nhất', 'Min cushion', 'TG phun max (s)', 'TG làm mát (s)', 'Delay time (s)', 'Injection start (mm)', 'HP Speed (mm/s)', 'HP Delay (s)'],
+    ['IP 1 (mPA)', 'IP 2 (mPA)', 'IP 3 (mPA)', 'IP 4 (mPA)', 'IP 5 (mPA)', 'IP 6 (mPA)', 'HP 1 (mPA)', 'HP 2 (mPA)', 'HP 3 (mPA)', 'HP 4 (mPA)'],
+    ['VI 1 (mm/s)', 'VI 2 (mm/s)', 'VI 3 (mm/s)', 'VI 4 (mm/s)', 'VI 5 (mm/s)', 'VI 6 (mm/s)', 'HP 5 (mPA)', 'HP 6 (mPA)', 'TG nén 1 (s)', 'TG nén 2 (s)'],
+    ['VP 1 (mm/s)', 'VP 2 (mm/s)', 'VP 3 (mm/s)', 'VP 4 (mm/s)', 'VP 5 (mm/s)', 'VP 6 (mm/s)', 'TG nén 3 (s)', 'TG nén 4 (s)', 'TG nén 5 (s)', 'TG nén 6 (s)'],
+  ],
+  lay_nhua: [
+    ['Kiểu lấy nhựa *', 'TG lấy nhựa thực tế (s)', 'Thụt thò khi lấy nhựa *', 'Delay time (s)', 'Vận tốc lấy nhựa min (mm/s)', 'Khoảng cách lấy nhựa min (mm)'],
+    ['RS 1 (min-1)', 'RS 2 (min-1)', 'RS 3 (min-1)'],
+    ['PB 1 (mPA)', 'PB 2 (mPA)', 'PB 3 (mPA)'],
+    ['K/cách lấy nhựa 1 (mm)', 'K/cách lấy nhựa 2 (mm)', 'K/cách lấy nhựa 3 (mm)'],
+  ],
+  dong_mo_khuon: [
+    ['T đóng 1 (s)', 'T đóng 2 (s)', 'T đóng 3 (s)', 'T đóng 4 (s)', 'T mở 1 (s)', 'T mở 2 (s)', 'T mở 3 (s)', 'T mở 4 (s)', 'T trễ (s)'],
+    ['V đóng 1 (mm/s)', 'V đóng 2 (mm/s)', 'V đóng 3 (mm/s)', 'V đóng 4 (mm/s)', 'V mở 1 (mm/s)', 'V mở 2 (mm/s)', 'V mở 3 (mm/s)', 'V mở 4 (mm/s)', 'T mở (s)'],
+    ['S đóng 1 (mm)', 'S đóng 2 (mm)', 'S đóng 3 (mm)', 'S đóng 4 (mm)', 'S mở 1 (mm)', 'S mở 2 (mm)', 'S mở 3 (mm)', 'S mở 4 (mm)', 'T đóng (s)'],
+  ],
+  pin_day: [
+    ['Pin đẩy', 'Số lần pin đẩy', 'Thời gian pin đẩy (s)', 'IP (mPA)', 'Delay time (s)', 'Hold time (s)', 'V vào 1 (mm/s)', 'V vào 2 (mm/s)', 'V vào 3 (mm/s)', 'H/W Ret (mm)'],
+    ['V lùi 1 (mm/s)', 'V lùi 2 (mm/s)', 'V lùi 3 (mm/s)', 'K/cách vào 1 (mm)', 'K/cách vào 2 (mm)', 'K/cách vào 3 (mm)', 'K/cách lùi 1 (mm)', 'K/cách lùi 2 (mm)', 'K/cách lùi 3 (mm)'],
+  ],
+  gate_cut: [
+    ['Gate cut', 'Repeat', 'Waiting time (s)', 'Opr time (s)', 'Hold time (s)', 'Cut speed (mm/s)', 'Cut force (KN)', 'Return (mm/s)', 'Advance (mm)'],
+  ],
+  tt_van_gate: [
+    ['Delay 1', 'Delay 2', 'Delay 3', 'Delay 4', 'Delay 5', 'Delay 6', 'Delay 7', 'Delay 8', 'Delay 9'],
+    ['Open 1', 'Open 2', 'Open 3', 'Open 4', 'Open 5', 'Open 6', 'Open 7', 'Open 8', 'Open 9'],
+  ],
+  core_tab: [
+    ['Set H/W posit. LS 81A (mm)', 'Pull H/W posit. LS 83A (mm)', 'Stripper H/W posit. LS 83B (mm)'],
+    ['Core', 'SW', 'Set action & Prior', 'Pull action & Prior', 'Set time', 'Pull time', 'SW time', 'Core 2', 'SW 2', 'Set action & Prior 2', 'Pull action & Prior 2', 'Set time 2', 'Pull time 2', 'SW time 2'],
+  ],
+}
+
+const matrixRows = ['Tiêu chuẩn', 'Sai số', 'Lịch sử', 'Thực tế']
 
 const nvlColumns = [
   ['ma_vt', 'Mã NVL *'],
@@ -61,7 +116,8 @@ export default function MoldSetupWorkspace({ mode }) {
   const [form, setForm] = useState({})
   const [paramDraft, setParamDraft] = useState({})
   const [checks, setChecks] = useState({})
-  const [tab, setTab] = useState(isMold ? 'checklist' : 'params')
+  const [tab, setTab] = useState(isMold ? 'checklist' : 'dieu_kien_ep_1')
+  const [paramSub, setParamSub] = useState('nhiet_do_nuoc')
   const [lookup, setLookup] = useState(null)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -114,7 +170,8 @@ export default function MoldSetupWorkspace({ mode }) {
     setActiveId(null)
     setForm({})
     setParamDraft({})
-    setTab(isMold ? 'checklist' : 'params')
+    setTab(isMold ? 'checklist' : 'dieu_kien_ep_1')
+    setParamSub('nhiet_do_nuoc')
     load()
   }, [mode])
 
@@ -184,7 +241,8 @@ export default function MoldSetupWorkspace({ mode }) {
       machine_code: prev.machine_code || matchedStdCond.ma_may || '',
       ty_le_nhua: prev.ty_le_nhua || matchedStdCond.ty_le_nhua || '100',
     }))
-    setTab('params')
+    setTab('dieu_kien_ep_1')
+    setParamSub('nhiet_do_nuoc')
     setMessage(`Đã nạp 10 nhóm điều kiện ép chuẩn của SP ${matchedStdCond.ma_sp || ''} / Khuôn ${matchedStdCond.ma_khuon || ''}.`)
   }
 
@@ -309,57 +367,104 @@ export default function MoldSetupWorkspace({ mode }) {
         </div>
       </header>
 
-      {/* Main form */}
-      <div className="p-3 bg-[#fafafa] border-b border-[#d5dbe1] shrink-0">
-        {isMold ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-2">
-            {field('mes_scheduling_code', 'Số W/O (Lịch SX)', { required: true, lookupKey: true })}
-            {field('machine_code', 'Mã máy', { required: true, lookupKey: true })}
-            {field('station_code', 'Mã trạm', { lookupKey: true })}
-            {field('ma_khuon_xuong', 'Mã khuôn xuống', { lookupKey: true })}
-            {field('ma_khuon_len', 'Mã khuôn lên', { lookupKey: true })}
-            {field('employee_code', 'Nhân viên thực hiện', { lookupKey: true })}
-            {field('create_date', 'Ngày bắt đầu', { type: 'date' })}
-            {field('create_time', 'Giờ bắt đầu')}
-            {field('end_date', 'Ngày kết thúc', { type: 'date' })}
-            {field('end_time', 'Giờ kết thúc')}
-            {field('kq_len_khuon', 'Kết quả lên khuôn')}
-            {field('status', 'Trạng thái')}
-            {field('error_code', 'Mã lỗi phát sinh', { lookupKey: { lookup: ['dmnndungmay', 'ma_loi', 'ten_loi'] } })}
-            {field('pa_xu_ly', 'Phương án xử lý')}
-            {field('ma_nv_xu_ly', 'NV xử lý', { lookupKey: true })}
-            {field('ghi_chu_error', 'Ghi chú lỗi')}
-            {field('note', 'Ghi chú chung')}
+      {/* Main form — grouped to match 10.0.6.2:1002 */}
+      <div className="p-3 bg-[#fafafa] border-b border-[#d5dbe1] shrink-0 space-y-2.5">
+        <div className="bg-white border border-[#d5dbe1]">
+          <div className="px-3 py-1.5 bg-[#e9eef4] border-b border-[#d5dbe1] font-semibold text-[#005e9c] text-[12.5px]">
+            Thông tin W/O
           </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-2">
-            {field('mes_scheduling_code', 'Số W/O (Lịch SX)', { required: true, lookupKey: true })}
-            {field('machine_code', 'Mã máy', { required: true, lookupKey: true })}
-            {field('ma_khuon', 'Mã khuôn', { required: true, lookupKey: true })}
-            {field('ma_sp', 'Mã sản phẩm', { lookupKey: true })}
-            {field('chu_ky_tt', 'Chu kỳ thực tế (s)')}
-            {field('ty_le_nhua', 'Tỷ lệ nhựa')}
-            {field('employee_code', 'NV Setup 1', { lookupKey: true })}
-            {field('danh_gia_nv', 'Đánh giá NV 1')}
-            {field('employee_code2', 'NV Setup 2', { lookupKey: true })}
-            {field('danh_gia_nv2', 'Đánh giá NV 2')}
-            {field('number_shot', 'Số shot setup')}
-            {field('number_plastic_barrel_cleaner', 'Nhựa làm sạch nòng (kg)')}
-            {field('number_plastic_setup', 'Nhựa setup (kg)')}
-            {field('create_date', 'Ngày bắt đầu', { type: 'date' })}
-            {field('create_time', 'Giờ bắt đầu')}
-            {field('end_date', 'Ngày kết thúc', { type: 'date' })}
-            {field('end_time', 'Giờ kết thúc')}
-            {field('status', 'Trạng thái')}
-            {field('error_code', 'Mã lỗi', { lookupKey: { lookup: ['dmnndungmay', 'ma_loi', 'ten_loi'] } })}
-            {field('pa_xu_ly', 'Phương án xử lý')}
-            {field('note', 'Ghi chú')}
+          <div className="p-2.5">
+            {isMold ? (
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-2">
+                {field('id_vh', 'Mã QR lên khuôn', { required: true })}
+                {field('employee_code', 'Nhân viên kỹ thuật thực hiện', { required: true, lookupKey: true })}
+                {field('mes_scheduling_code', 'Số W/O', { lookupKey: true })}
+                <label className="block">
+                  <span className="text-[#464c54]">Kết quả đánh giá</span>
+                  <select
+                    value={form.kq_len_khuon ?? ''}
+                    onChange={(e) => setForm((prev) => ({ ...prev, kq_len_khuon: e.target.value }))}
+                    className="block w-full min-w-0 h-[27px] mt-0.5 border border-[#cfd6dc] bg-white px-2 outline-none focus:border-[#005e9c]"
+                  >
+                    <option value="">-- Chọn --</option>
+                    <option value="Đạt">Đạt</option>
+                    <option value="Không Đạt">Không Đạt</option>
+                  </select>
+                </label>
+                {field('ma_khuon_xuong', 'Mã khuôn xuống', { lookupKey: true })}
+                {field('ma_khuon_len', 'Mã khuôn lên', { lookupKey: true })}
+                {field('machine_code', 'Mã máy', { required: true, lookupKey: true })}
+                {field('station_code', 'Mã trạm', { lookupKey: true })}
+                {field('create_date', 'Ngày bắt đầu', { type: 'date' })}
+                {field('create_time', 'Giờ bắt đầu')}
+                {field('end_date', 'Ngày kết thúc', { type: 'date' })}
+                {field('end_time', 'Giờ kết thúc')}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-2">
+                {field('machine_code', 'Mã dây chuyền', { required: true, lookupKey: true })}
+                {field('mes_scheduling_code', 'Phiên bản / Số W/O', { required: true, lookupKey: true })}
+                {field('employee_code', 'Nhân viên kỹ thuật thực hiện', { required: true, lookupKey: true })}
+                {field('ma_sp', 'Mã sản phẩm', { lookupKey: true })}
+                {field('ma_khuon', 'Mã khuôn', { required: true, lookupKey: true })}
+                {field('chu_ky_tt', 'Chu kỳ thực tế')}
+                {field('number_shot', 'Số lượng bỏ shot (PCS)')}
+                <label className="block">
+                  <span className="text-[#464c54]">Đánh giá nhân viên kỹ thuật</span>
+                  <select
+                    value={form.danh_gia_nv ?? ''}
+                    onChange={(e) => setForm((prev) => ({ ...prev, danh_gia_nv: e.target.value }))}
+                    className="block w-full min-w-0 h-[27px] mt-0.5 border border-[#cfd6dc] bg-white px-2 outline-none focus:border-[#005e9c]"
+                  >
+                    <option value="">-- Chọn --</option>
+                    <option value="Đạt">Đạt</option>
+                    <option value="Không đạt">Không đạt</option>
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="text-[#464c54]">Trạng thái setup, vận hành máy</span>
+                  <select
+                    value={form.status ?? 'Đang set up'}
+                    onChange={(e) => setForm((prev) => ({ ...prev, status: e.target.value }))}
+                    className="block w-full min-w-0 h-[27px] mt-0.5 border border-[#cfd6dc] bg-white px-2 outline-none focus:border-[#005e9c]"
+                  >
+                    <option value="Đang set up">Đang set up</option>
+                    <option value="Tạm dừng">Tạm dừng</option>
+                    <option value="Đã kết thúc">Đã kết thúc</option>
+                  </select>
+                </label>
+                {field('ty_le_nhua', 'Tỷ lệ nhựa')}
+                {field('create_date', 'Ngày bắt đầu', { type: 'date' })}
+                {field('create_time', 'Giờ bắt đầu')}
+              </div>
+            )}
           </div>
-        )}
-        {message && <p role="status" className="mt-2 text-[12.5px] text-[#005e9c] font-medium">{message}</p>}
+        </div>
+
+        <div className="bg-white border border-[#d5dbe1]">
+          <div className="px-3 py-1.5 bg-[#e9eef4] border-b border-[#d5dbe1] flex items-center justify-between text-[12.5px]">
+            <span className="font-semibold text-[#005e9c]">Sự cố phát sinh</span>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={recordPause}
+              className="h-6 px-3 bg-[#005e9c] hover:bg-[#004c7e] text-white text-[12px] cursor-pointer disabled:opacity-50"
+            >
+              Xác nhận
+            </button>
+          </div>
+          <div className="p-2.5 grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-2">
+            {field('error_code', 'Nguyên nhân tạm dừng', { required: true, lookupKey: { lookup: ['dmnndungmay', 'ma_loi', 'ten_loi'] } })}
+            {field('ma_nv_xu_ly', 'Mã nhân viên kỹ thuật xử lý', { required: true, lookupKey: true })}
+            {field('pa_xu_ly', 'Phương án xử lý', { required: true })}
+            {field('ghi_chu_error', 'Ghi chú')}
+          </div>
+        </div>
+
+        {message && <p role="status" className="text-[12.5px] text-[#005e9c] font-medium">{message}</p>}
       </div>
 
-      {/* Sub-tabs */}
+      {/* Sub-tabs (2-level bar on CNSetupMay matching 10.0.6.2:1002) */}
       <div className="flex bg-[#f4f6f8] border-b border-[#d5dbe1] text-[#005e9c] shrink-0 overflow-x-auto">
         {(isMold
           ? [
@@ -368,8 +473,7 @@ export default function MoldSetupWorkspace({ mode }) {
               ['pause', `Lịch sử tạm dừng (${activePauses.length})`],
             ]
           : [
-              ['params', 'Đối chiếu & Nhập thông số điều kiện ép (10 nhóm)'],
-              ['nvl', `Thông tin NVL & Sấy nhựa (${activeNvls.length})`],
+              ...setupTopTabs.map(([k, lbl]) => (k === 'nvl' ? [k, `${lbl} (${activeNvls.length})`] : [k, lbl])),
               ['pause', `Lịch sử tạm dừng (${activePauses.length})`],
               ['list', `Danh sách phiếu Setup (${records.length})`],
             ]
@@ -378,12 +482,27 @@ export default function MoldSetupWorkspace({ mode }) {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={'px-3.5 py-2 border-r border-[#d5dbe1] whitespace-nowrap cursor-pointer ' + (tab === k ? 'bg-white font-semibold border-b-2 border-b-[#005e9c]' : 'hover:bg-[#edf5fc]')}
+            className={'px-3 py-2 border-r border-[#d5dbe1] whitespace-nowrap cursor-pointer text-[12.5px] ' + (tab === k ? 'bg-white font-semibold border-b-2 border-b-[#005e9c]' : 'hover:bg-[#edf5fc]')}
           >
             {label}
           </button>
         ))}
       </div>
+
+      {!isMold && (tab === 'dieu_kien_ep_1' || tab === 'dieu_kien_ep_2') && (
+        <div className="flex bg-[#fafafa] border-b border-[#d5dbe1] text-[#333] shrink-0 overflow-x-auto">
+          {setupParamGroups.map(([k, lbl]) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setParamSub(k)}
+              className={'px-3 py-1.5 border-r border-[#e5e8ec] whitespace-nowrap cursor-pointer text-[12px] ' + (paramSub === k ? 'bg-white text-[#005e9c] font-semibold border-b-2 border-b-[#005e9c]' : 'hover:bg-[#edf5fc]')}
+            >
+              {lbl}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Tab content */}
       <div className="flex-1 overflow-auto">
@@ -468,45 +587,88 @@ export default function MoldSetupWorkspace({ mode }) {
           </table>
         )}
 
-        {tab === 'params' && !isMold && (
-          <div className="p-3 grid grid-cols-1 md:grid-cols-2 gap-3 bg-[#f7f9fb]">
-            {setupParamGroups.map(([key, title]) => {
-              const stdVal = matchedStdCond?.[key] ? String(matchedStdCond[key]) : ''
-              const curVal = paramDraft[key] ?? ''
-              const status = checkParamDeviation(curVal, stdVal)
-              return (
-                <div key={key} className={`border bg-white ${status === 'warn' ? 'border-[#e02f44]' : 'border-[#d5dbe1]'}`}>
-                  <div className="px-3 py-1.5 bg-[#e9eef4] border-b border-[#d5dbe1] flex items-center justify-between text-[12.5px]">
-                    <span className="font-semibold text-[#005e9c]">{title}</span>
-                    {status === 'warn' && (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#fdecea] text-[#c4162a] text-[11px] font-semibold">
-                        <AlertTriangle size={11} /> Lệch trên 10% (tham khảo)
-                      </span>
-                    )}
-                    {status === 'ok' && (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#e6f6ec] text-[#146c2e] text-[11px] font-medium">
-                        <CheckCircle2 size={11} /> Trong khoảng ±10% (tham khảo)
-                      </span>
-                    )}
+        {!isMold && (tab === 'dieu_kien_ep_1' || tab === 'dieu_kien_ep_2') && (
+          <div className="p-3 space-y-3 bg-[#f7f9fb]">
+            {(setupMatrices[paramSub] || []).map((cols, blockIdx) => (
+              <div key={`${tab}-${paramSub}-${blockIdx}`} className="bg-white border border-[#d5dbe1] overflow-x-auto">
+                <table className="min-w-full border-collapse text-[12px]">
+                  <thead className="bg-[#f4f6f8]">
+                    <tr>
+                      <th className="border-r border-b border-[#d5dbe1] py-1.5 px-2 text-left w-28 sticky left-0 bg-[#f4f6f8]">Loại</th>
+                      {cols.map((col) => (
+                        <th key={col} className="border-r last:border-r-0 border-b border-[#d5dbe1] py-1.5 px-2 text-center whitespace-nowrap min-w-[96px]">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {matrixRows.map((rowLabel) => (
+                      <tr key={rowLabel} className="border-b last:border-b-0 border-[#e5e8ec]">
+                        <td className="border-r border-[#e5e8ec] py-1 px-2 font-medium bg-[#fafafa] sticky left-0 whitespace-nowrap">{rowLabel}</td>
+                        {cols.map((col) => {
+                          const fieldKey = `${tab}_${paramSub}_${blockIdx}_${col}`
+                          return (
+                            <td key={col} className="border-r last:border-r-0 border-[#e5e8ec] p-1 text-center">
+                              {rowLabel === 'Thực tế' ? (
+                                <input
+                                  type="text"
+                                  aria-label={`${rowLabel} ${col}`}
+                                  value={paramDraft[fieldKey] ?? ''}
+                                  onChange={(e) => setParamDraft((prev) => ({ ...prev, [fieldKey]: e.target.value }))}
+                                  className="w-full h-6 border border-[#cfd6dc] px-1.5 text-center outline-none focus:border-[#005e9c]"
+                                />
+                              ) : (
+                                <span className="text-[#888]">—</span>
+                              )}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+            {setupParamGroups
+              .filter(([key]) => key === paramSub)
+              .map(([key, title]) => {
+                const stdVal = matchedStdCond?.[key] ? String(matchedStdCond[key]) : ''
+                const curVal = paramDraft[key] ?? ''
+                const status = checkParamDeviation(curVal, stdVal)
+                return (
+                  <div key={key} className={`border bg-white ${status === 'warn' ? 'border-[#e02f44]' : 'border-[#d5dbe1]'}`}>
+                    <div className="px-3 py-1.5 bg-[#e9eef4] border-b border-[#d5dbe1] flex items-center justify-between text-[12.5px]">
+                      <span className="font-semibold text-[#005e9c]">{title} (Tổng hợp / đối chiếu chuẩn ĐK Ép)</span>
+                      {status === 'warn' && (
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#fdecea] text-[#c4162a] text-[11px] font-semibold">
+                          <AlertTriangle size={11} /> Lệch trên 10% (tham khảo)
+                        </span>
+                      )}
+                      {status === 'ok' && (
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#e6f6ec] text-[#146c2e] text-[11px] font-medium">
+                          <CheckCircle2 size={11} /> Trong khoảng ±10% (tham khảo)
+                        </span>
+                      )}
+                    </div>
+                    <div className="p-2.5 space-y-1.5">
+                      {stdVal && (
+                        <div className="text-[11.5px] text-[#555] bg-[#f8f9fa] border border-[#ebeff3] px-2 py-1 font-mono break-all">
+                          <b className="font-sans text-[#005e9c]">Chuẩn ĐK Ép:</b> {stdVal}
+                        </div>
+                      )}
+                      <textarea
+                        rows={2}
+                        aria-label={title}
+                        placeholder="Nhập thông số cài đặt thực tế trên máy đúc..."
+                        value={curVal}
+                        onChange={(e) => setParamDraft((prev) => ({ ...prev, [key]: e.target.value }))}
+                        className="w-full border border-[#cfd6dc] px-2 py-1 text-[12px] font-mono outline-none focus:border-[#005e9c]"
+                      />
+                    </div>
                   </div>
-                  <div className="p-2.5 space-y-1.5">
-                    {stdVal && (
-                      <div className="text-[11.5px] text-[#555] bg-[#f8f9fa] border border-[#ebeff3] px-2 py-1 font-mono break-all">
-                        <b className="font-sans text-[#005e9c]">Chuẩn ĐK Ép:</b> {stdVal}
-                      </div>
-                    )}
-                    <textarea
-                      rows={2}
-                      aria-label={title}
-                      placeholder="Nhập thông số cài đặt thực tế trên máy đúc..."
-                      value={curVal}
-                      onChange={(e) => setParamDraft((prev) => ({ ...prev, [key]: e.target.value }))}
-                      className="w-full border border-[#cfd6dc] px-2 py-1 text-[12px] font-mono outline-none focus:border-[#005e9c]"
-                    />
-                  </div>
-                </div>
-              )
-            })}
+                )
+              })}
           </div>
         )}
 

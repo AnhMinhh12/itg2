@@ -184,8 +184,207 @@ const FIELD_CAPTIONS = {
   fax: 'Fax',
   website: 'Website',
   ghi_chu: 'Ghi chú',
+  ghi_chu_error: 'Ghi chú lỗi',
   ma_bp: 'Bộ phận',
   ma_htmp: 'Mã HTMP',
+  // Common ERP/MES fields that are frequently copy-pasted or raw in sys_gridconfig
+  so_ct: 'Số CT',
+  so_ct0: 'Số CT0',
+  so_ct_goc: 'Số CT gốc',
+  so_ct_hda: 'Số CT HDA',
+  so_ct_to1: 'Số CT TO1',
+  so_ct_pxb: 'Số CT PXB',
+  so_ct_pnf: 'Số CT PNF',
+  so_po: 'Số PO',
+  so_po_gh: 'Số PO giao hàng',
+  so_wo: 'Số W/O',
+  ngay_ct: 'Ngày CT',
+  ngay_lct: 'Ngày lập CT',
+  ngay_ct1: 'Ngày CT 1',
+  ngay_ct2: 'Ngày CT 2',
+  ngay_nh: 'Ngày nhận hàng',
+  ngay_yc: 'Ngày yêu cầu',
+  ngay_ve_tc: 'Ngày về tiêu chuẩn',
+  ngay_nhu_cau: 'Ngày nhu cầu',
+  ngay_gh_hda: 'Ngày GH HDA',
+  ngay_sua: 'Ngày sửa',
+  ngay_tao: 'Ngày tạo',
+  ngay_bd: 'Ngày bắt đầu',
+  ngay_kt: 'Ngày kết thúc',
+  gio_bd: 'Giờ bắt đầu',
+  gio_kt: 'Giờ kết thúc',
+  date_kt: 'Ngày kết thúc',
+  time_kt: 'Giờ kết thúc',
+  create_date: 'Ngày tạo',
+  create_time: 'Giờ tạo',
+  end_date: 'Ngày kết thúc',
+  end_time: 'Giờ kết thúc',
+  ngay_dk: 'Ngày đăng ký',
+  gio_dk: 'Giờ đăng ký',
+  ma_ct: 'Mã CT',
+  ma_gd: 'Mã GD',
+  ten_gd: 'Tên giao dịch',
+  ma_nx: 'Mã NX',
+  ma_day_chuyen: 'Mã dây chuyền',
+  line_code: 'Mã dây chuyền',
+  machine_code: 'Mã máy',
+  step_code: 'Mã công đoạn',
+  product_code: 'Mã sản phẩm',
+  material_code: 'Mã nguyên vật liệu',
+  material_name: 'Tên nguyên vật liệu',
+  material_replace_code: 'Mã NVL thay thế',
+  quantity_replace: 'SL thay thế',
+  mes_scheduling_code: 'Số W/O',
+  id_oi: 'ID OI',
+  id_setup: 'ID Setup',
+  id_tem_tui: 'ID tem túi',
+  ma_kh: 'Mã khách hàng',
+  ten_kh: 'Tên khách hàng',
+  ten_kh2: 'Tên KH 2',
+  ma_ncc: 'Mã NCC',
+  ten_ncc: 'Tên NCC',
+  ma_vt: 'Mã vật tư',
+  ten_vt: 'Tên vật tư',
+  ten_vt2: 'Tên vật tư 2',
+  ma_sp: 'Mã sản phẩm',
+  ten_sp: 'Tên sản phẩm',
+  ten_nh: 'Tên nhóm',
+  ten_nh_vt6: 'Tên nhóm VT 6',
+  ten_bp: 'Tên bộ phận',
+  ma_kho: 'Mã kho',
+  ma_khon: 'Mã kho nhập',
+  ma_kho_xuat: 'Mã kho xuất',
+  ma_kho_nhap: 'Mã kho nhập',
+  ma_lo: 'Mã lô',
+  ma_vi_tri: 'Mã vị trí',
+  ma_vi_trin: 'Mã vị trí nhập',
+  ma_ky: 'Mã kỳ',
+  ma_nt: 'Mã ngoại tệ',
+  dvt: 'ĐVT',
+  dien_giai: 'Diễn giải',
+  muc_dich_su_dung: 'Mục đích sử dụng',
+  status: 'Mã trạng thái',
+  status_name: 'Trạng thái',
+  statusname: 'Trạng thái',
+  tinh_trang: 'Tình trạng',
+  loai_hinh: 'Loại hình',
+  loai_hinh_name: 'Loại hình',
+  name_loai_hinh: 'Tên loại hình',
+  fc_name: 'Tên dự báo',
+  so_luong: 'Số lượng',
+  sl_rev: 'SL điều chỉnh',
+  sl_close: 'SL đóng',
+  sl_min: 'SL tối thiểu',
+  sl_nhan: 'SL nhận',
+  sl_xuat: 'SL xuất',
+  sl_nhap: 'SL nhập',
+  sl_ok: 'SL đạt (OK)',
+  ng_qty: 'SL lỗi (NG)',
+  so_luong_yc: 'SL yêu cầu',
+  so_luong_dh: 'SL đặt hàng',
+  so_luong_dong: 'SL đã đóng',
+  so_luong_cl: 'SL còn lại',
+  so_luong_to2: 'SL lệnh GH',
+  so_luong_to2_cl: 'SL lệnh GH còn lại',
+  so_luong_01: 'SL nhập kỳ 1',
+  chenh_lech_01: 'Chênh lệch kỳ 1',
+  chenh_lech_12: 'Chênh lệch kỳ 12',
+  so_luong_mau: 'SL mẫu',
+  so_luong_ng: 'SL lỗi (NG)',
+  so_luong_ok: 'SL đạt (OK)',
+  so_lan_kt: 'Số lần kiểm tra',
+  so_lan_dung_may: 'Số lần dừng máy',
+  so_thung: 'Số thùng',
+  sl_theo_thung: 'SL theo thùng',
+  so_luong_kh: 'SL kế hoạch',
+  so_luong_tt: 'SL thực tế',
+  so_luong_tem: 'SL tem',
+  sl_su_dung: 'SL sử dụng',
+  sl_cap: 'SL đã cấp',
+  sl_cl: 'SL còn lại',
+  sl_da_cap: 'SL đã cấp',
+  sl_ton_tt: 'SL tồn thực tế',
+  sl_da_cap_tt: 'SL đã cấp thực tế',
+  sl_can_thu_hoi: 'SL cần thu hồi',
+  sl_sau_can: 'SL sau cân',
+  seri: 'Số seri',
+  serial: 'Số seri',
+  seri_thung: 'Seri thùng',
+  serial_tem_thung: 'Seri tem thùng',
+  serial_tem_sp: 'Seri tem SP',
+  stt: 'STT',
+  stt_tem: 'STT tem',
+  staff_name: 'Nhân viên',
+  ma_nv: 'Mã NV',
+  ten_nv: 'Tên NV',
+  ma_nv_tao: 'Mã NV tạo',
+  ten_nv_tao: 'Tên NV tạo',
+  ma_dvcs: 'Mã ĐVCS',
+  chi_tieu: 'Chỉ tiêu',
+  min: 'Giá trị min',
+  max: 'Giá trị max',
+  grade: 'Mã nhựa (Grade)',
+  goc_nhua: 'Gốc nhựa',
+  xcolor_name: 'Màu sắc',
+  maker: 'Hãng sản xuất',
+  nuoc_sx: 'Nước sản xuất',
+  chong_chay_yn: 'Chống cháy',
+  brom_yn: 'Không Brom',
+  gia_von_tt: 'Giá vốn thực tế',
+  cavity: 'Số cavity',
+  oqm_thung: 'Quy cách thùng (OQM)',
+  load_time: 'Thời gian tải',
+  net_operation_time: 'Thời gian chạy ròng',
+  net_operation_time_rate: 'Tỷ lệ chạy ròng (%)',
+  prepare_time: 'Thời gian chuẩn bị',
+  time_ok: 'Thời gian OK',
+  time_ng: 'Thời gian NG',
+  skip_shot: 'Số shot bỏ qua',
+  performance: 'Hiệu suất (P)',
+  quality: 'Chất lượng (Q)',
+  oee_rate: 'OEE (%)',
+  error_code: 'Mã lỗi',
+  error_name: 'Tên lỗi',
+  ten_phan_loai: 'Phân loại lỗi',
+  phuong_an_xl: 'Phương án xử lý',
+  ma_cong_doan: 'Mã công đoạn',
+  ten_cong_doan: 'Tên công đoạn',
+  trang_thai_tuyen_chon: 'Trạng thái tuyển chọn',
+  gia_cong: 'Gia công',
+  ma_nh_chi_tieu: 'Nhóm chỉ tiêu',
+  process_yn: 'Theo công đoạn',
+  ma_chi_tieu: 'Mã chỉ tiêu',
+  ten_chi_tieu: 'Tên chỉ tiêu',
+  ma_dvdl: 'Đơn vị đo',
+  kieu_gia_tri: 'Kiểu giá trị',
+  kieu_so_sanh: 'Kiểu so sánh',
+  item: 'Hạng mục',
+  gtri_mac_dinh: 'Giá trị mặc định',
+  khoang_fa: 'Khoảng FA',
+  khoang_fa_min: 'FA Min',
+  khoang_fa_max: 'FA Max',
+  vi_tri_do: 'Vị trí đo',
+  ma_ccdc: 'Mã dụng cụ đo',
+  so_seri_dung_cu: 'Số seri dụng cụ',
+  tan_suat_do: 'Tần suất đo',
+  ly_do_thay_doi: 'Lý do thay đổi',
+}
+
+function smartFieldCaption(fieldname) {
+  const n = String(fieldname || '').trim().toLowerCase()
+  if (FIELD_CAPTIONS[n]) return FIELD_CAPTIONS[n]
+  let m
+  if ((m = /^nh_vt(\d+)$/.exec(n))) return `Nhóm VT ${m[1]}`
+  if ((m = /^nh_kh(\d+)$/.exec(n))) return `Nhóm KH ${m[1]}`
+  if ((m = /^gia_von_cd_t(\d+)$/.exec(n))) return `Giá vốn costdown tháng ${m[1]}`
+  if ((m = /^gia_von_t(\d+)$/.exec(n))) return `Giá vốn tháng ${m[1]}`
+  if ((m = /^sl_nhap_q(\d+)$/.exec(n))) return `SL mua hàng quý ${['I','II','III','IV'][+m[1]-1] || m[1]}`
+  if ((m = /^sl_nhap_t(\d+)$/.exec(n))) return `SL mua hàng tháng ${m[1]}`
+  if ((m = /^gia_q(\d+)$/.exec(n))) return `Đơn giá mua BQ quý ${['I','II','III','IV'][+m[1]-1] || m[1]}`
+  if ((m = /^gia_t(\d+)$/.exec(n))) return `Đơn giá mua BQ tháng ${m[1]}`
+  if ((m = /^tien_q(\d+)$/.exec(n))) return `Giá trị mua hàng quý ${['I','II','III','IV'][+m[1]-1] || m[1]}`
+  if ((m = /^tien_t(\d+)$/.exec(n))) return `Giá trị mua hàng tháng ${m[1]}`
+  return null
 }
 
 function translateCaption(form, fieldname, fallback) {
@@ -228,7 +427,52 @@ function translateCaption(form, fieldname, fallback) {
   if (valid(fb)) return clean(fb)
   if (lm.has(`*::${n}`) && valid(lm.get(`*::${n}`))) return clean(lm.get(`*::${n}`))
   if (FIELD_CAPTIONS[n]) return FIELD_CAPTIONS[n]
+  const smart = smartFieldCaption(n)
+  if (smart) return smart
   return clean(fb || fieldname)
+}
+
+function dedupeGridCaptions(cols, formHint) {
+  if (!cols || cols.length < 2) return cols
+  const counts = new Map()
+  for (const c of cols) {
+    const k = String(c.label || '').trim().toLowerCase()
+    if (k) counts.set(k, (counts.get(k) || 0) + 1)
+  }
+  const hasDup = [...counts.values()].some((v) => v > 1)
+  if (!hasDup) return cols
+  const lm = getLangMap()
+  const f = String(formHint || '').trim().toLowerCase()
+  const result = cols.map((c) => {
+    const norm = String(c.label || '').trim().toLowerCase()
+    if ((counts.get(norm) || 0) <= 1) return c
+    const key = String(c.key || '').trim().toLowerCase()
+    const smart = smartFieldCaption(key)
+    if (smart) return { ...c, label: smart }
+    if (f && lm.has(`${f}::${key}`)) {
+      const v = String(lm.get(`${f}::${key}`) || '').trim()
+      if (v && v.toLowerCase() !== norm) return { ...c, label: v }
+    }
+    return c
+  })
+  // Second pass: if two columns still share the exact same label (e.g. MESBKDKep đoạn 1..8),
+  // append their group header text if available so every column is unambiguous.
+  const counts2 = new Map()
+  for (const c of result) {
+    const k = String(c.label || '').trim().toLowerCase()
+    if (k) counts2.set(k, (counts2.get(k) || 0) + 1)
+  }
+  const seen2 = new Map()
+  return result.map((c) => {
+    const k = String(c.label || '').trim().toLowerCase()
+    if ((counts2.get(k) || 0) <= 1) return c
+    const idx = (seen2.get(k) || 0) + 1
+    seen2.set(k, idx)
+    if (c.groupHeader?.text) {
+      return { ...c, label: `${c.label} (${c.groupHeader.text})` }
+    }
+    return { ...c, label: `${c.label} (${idx})` }
+  })
 }
 
 function getCommands() {
@@ -351,13 +595,13 @@ function getGridColumns(gridIds, tableInfo, formHint) {
         })
 
       }
-      if (cols.length > 0) return cols
+      if (cols.length > 0) return dedupeGridCaptions(cols, formHint || gid)
     }
   }
 
   // Fallback to first 16 raw table columns (with Vietnamese translation if found)
   if (tableInfo) {
-    return tableInfo.columns
+    return dedupeGridCaptions(tableInfo.columns
       .filter((c) => !['guid', 'stt_rec0', 'row_id'].includes(c.name.toLowerCase()))
       .slice(0, 16)
       .map((c) => ({
@@ -365,7 +609,7 @@ function getGridColumns(gridIds, tableInfo, formHint) {
         label: translateCaption(formHint || tableInfo.name, c.name, c.name),
         width: 145,
         align: ['INTEGER', 'REAL'].includes((c.type || '').toUpperCase()) ? 'right' : 'left',
-      }))
+      })), formHint || tableInfo.name)
   }
   return []
 }
@@ -402,7 +646,7 @@ function displayGrid(gridIds, table, state, columns, voucher = false) {
     for (const [key, label] of Object.entries(auditFields)) {
       if (list === 'activitystamp' && key.endsWith('2')) continue
       if (!grid.some(column => column.key === key)) {
-        grid.push({ key, label: list === 'dmnhomkh' ? key : label, width: 120, readOnly: true })
+        grid.push({ key, label, width: 120, readOnly: true })
       }
     }
   }

@@ -709,7 +709,8 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
     {main&&<div className="flex-1 min-h-24 overflow-auto p-2">
       {attachment?<div>
         <div className="flex items-center gap-3">
-          <input type="file" onChange={e=>{const f=e.target.files[0];if(f)putRows([...rows,{name:f.name,size:Math.max(1,Math.round(f.size/1024))+' KB',date:new Date().toLocaleDateString('vi-VN'),user:'IT.ERP'}])}}/>
+          <label className="text-[13px] font-medium text-[#333]">Chọn tài liệu</label>
+          <input type="file" disabled={viewing} onChange={e=>{const f=e.target.files[0];if(f)putRows([...rows,{name:f.name,size:Math.max(1,Math.round(f.size/1024))+' KB',date:new Date().toLocaleDateString('vi-VN'),user:'IT.ERP'}])}}/>
           <span className="text-xs text-[#666]">(Lưu thông tin tệp đính kèm theo hồ sơ chứng từ local)</span>
         </div>
         <table className="mt-2 w-full border-collapse"><thead><tr>
