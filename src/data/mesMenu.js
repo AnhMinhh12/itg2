@@ -311,6 +311,6 @@ export const MES_NAV = MES_MODULES.filter(mod=>mes1002.some(([code])=>code===mod
     })
     return group ? {type:'group',group,items} : {type:'direct',...items[0]}
   })
-  return {...mod,entries:mod.code === 'OPS' ? [productionPage, ...entries] : entries}
+  return {...mod,entries}
 })
 export const MES_SEARCH=MES_NAV.flatMap(m=>m.entries.flatMap(e=>e.items||[e]))

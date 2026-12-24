@@ -87,13 +87,21 @@ const routeToCaptionKey = {
 }
 
 export default function Lookup({ field, select, close }) {
-  const [query, setQuery] = useState('')
+  const initialSearch = String(field.initialQuery ?? '').trim()
+  const [query, setQuery] = useState(initialSearch)
+  const [debouncedQuery, setDebouncedQuery] = useState(initialSearch)
+  const [loading, setLoading] = useState(false)
   const [items, setItems] = useState([])
   const [rawObjects, setRawObjects] = useState({})
   const [message, setMessage] = useState('')
   const [chosen, setChosen] = useState(
     () => new Set(String(field.value || '').split(',').map((v) => v.trim()).filter(Boolean))
   )
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQuery(query.trim()), 200)
+    return () => clearTimeout(timer)
+  }, [query])
 
   const source = (field.key==='ma_kh' && /nhà cung cấp|\bncc\b/i.test(field.label) ? sources.find(s=>s[1]==='/PO/List/DMNCC') : null) ?? sources.find(([pattern]) => pattern.test(field.key || '')) ?? sources.find(([pattern])=>pattern.test(field.label || ''))
   const directTable = source && !source[1] ? source[2] : null
@@ -123,6 +131,8 @@ export default function Lookup({ field, select, close }) {
       }
 
       let rows = []
+      setLoading(true)
+      setMessage('')
       if (table) {
         rows = await localRows(table)
         // Fallback if dmhosokhuon empty -> mfdmkhuon
@@ -130,9 +140,10 @@ export default function Lookup({ field, select, close }) {
           rows = await localRows('mfdmkhuon').catch(() => [])
         }
       } else if (source?.[1] && ERP_PAGE_MAP[source[1]]) {
-        rows = (await fetchPageData({ ...ERP_PAGE_MAP[source[1]], limit: 200 })).rows
+        rows = (await fetchPageData({ ...ERP_PAGE_MAP[source[1]], limit: 200, search: debouncedQuery })).rows
       }
       if (!active) return
+      setLoading(false)
 
       const level = String(field.key || '').match(/nh_(?:vt|kh)(\d)$/)?.[1]
       const available =
@@ -163,7 +174,10 @@ export default function Lookup({ field, select, close }) {
       if (!mapped.length) setMessage('Không có dữ liệu phù hợp')
     }
     load().catch(() => {
-      if (active) setMessage('Không thể đọc danh mục local.')
+      if (active) {
+        setLoading(false)
+        setMessage('Không thể đọc danh mục local.')
+      }
     })
     const esc = (e) => {
       if (e.key === 'Escape') close()
@@ -173,7 +187,7 @@ export default function Lookup({ field, select, close }) {
       active = false
       window.removeEventListener('keydown', esc)
     }
-  }, [field, source, table])
+  }, [field, source, table, debouncedQuery])
 
   const visible = items.filter(
     (row) =>
@@ -226,8 +240,11 @@ export default function Lookup({ field, select, close }) {
             placeholder="Nhập từ khóa tìm kiếm nhanh trên tất cả các cột..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') setDebouncedQuery(query.trim())
+            }}
           />
-          <button title="Tìm kiếm" onClick={() => setQuery(query.trim())} className="bg-[#005e9c] text-white px-3 cursor-pointer">
+          <button title="Tìm kiếm" onClick={() => setDebouncedQuery(query.trim())} className="bg-[#005e9c] text-white px-3 cursor-pointer">
             <Search size={15} />
           </button>
         </div>
@@ -294,7 +311,8 @@ export default function Lookup({ field, select, close }) {
               })}
             </tbody>
           </table>
-          {message && <p className="p-4 text-center text-[#777]">{message}</p>}
+          {loading && <p className="p-4 text-center text-[#777]">Đang tìm…</p>}
+          {!loading && message && <p className="p-4 text-center text-[#777]">{message}</p>}
         </div>
         <footer className="flex justify-end bg-[#e2ecf8] px-4 py-2.5 gap-2 mt-2 border-t border-[#ccc]">
           <button className="bg-[#005e9c] hover:bg-[#004a7c] text-white px-4 h-7 font-medium cursor-pointer" onClick={accept}>

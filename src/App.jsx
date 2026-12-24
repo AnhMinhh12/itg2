@@ -1,3 +1,5 @@
+import SnapshotHome from './components/SnapshotHome'
+import {snapshotMode, currentUser, logoutLocal} from './services/api'
 import LoginScreen from './components/LoginScreen'
 import {overviewFor} from './data/overview'
 import VoucherOverview from './components/erp/VoucherOverview'
@@ -50,6 +52,7 @@ import {
 import { AppSwitcherOverlay, IoTHubView } from './components/AppSwitcher'
 import { DashboardSection } from './components/DashboardSection'
 import DashboardLiveBar from './components/DashboardLiveBar'
+import { DashboardDataProvider } from './components/dashboards/DashboardDataContext'
 import { DASHBOARD_TABS } from './data/dashboardData'
 import { ERP_PAGE_MAP } from './data/erpMenu'
 import { MES_PAGE_MAP } from './data/mesMenu'
@@ -92,7 +95,7 @@ function readHashRoute() {
   }
   if (raw === '/MES/Main/Dashboards') return '/MES/Main/Dashboards'
   if (raw === '/MES' || raw === '/MES/') {
-    return PRODUCTION_ROUTE
+    return '/MES/Main/Dashboards'
   }
   if (raw.startsWith('/IOTHUB')) return raw
   if (overviewFor(raw) || MES_PAGE_MAP[raw] || ERP_PAGE_MAP[raw]) return raw
@@ -107,6 +110,10 @@ function getAppFromRoute(route) {
 }
 
 export default function App() {
+  const [authenticated,setAuthenticated]=useState(snapshotMode ? null : true)
+  useEffect(()=>{
+    if(snapshotMode) currentUser().then(({user})=>setAuthenticated(user.role==='ADMIN')).catch(()=>setAuthenticated(false))
+  },[])
   const [route, setRoute] = useState(readHashRoute)
   const [activeTabId, setActiveTabId] = useState(null)
   const [showTop, setShowTop] = useState(false)
@@ -204,8 +211,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  if(authenticated===null) return <p className="p-4">Đang kiểm tra phiên đăng nhập…</p>
+  if(!authenticated) return <LoginScreen app={app} onLogin={()=>{
+    setAuthenticated(true)
+    if(route.endsWith('/Account/Login'))navigate('/Main/Dashboards')
+  }}/>
   if (route.endsWith('/Account/Login')) {
-    const target = app === 'IOTHUB' ? '/IOTHUB/devices' : app === 'MES' ? PRODUCTION_ROUTE : '/Main/Dashboards'
+    const target = app === 'IOTHUB' ? '/IOTHUB/devices' : app === 'MES' ? '/MES/Main/Dashboards' : '/Main/Dashboards'
     return <LoginScreen app={app} onLogin={() => navigate(target)} />
   }
 
@@ -223,7 +235,15 @@ export default function App() {
         menuLeft={menuLeft}
         onToggleMenuLeft={() => setMenuLeft((m) => !m)}
         onUserAction={(action) => {
-          if (action === 'logout') navigate((app === 'ERP' ? '' : '/' + app) + '/Account/Login')
+          if (action === 'logout') {
+            if(snapshotMode){
+              logoutLocal().catch(()=>{})
+              localStorage.removeItem('itg_local_token')
+              localStorage.removeItem('itg_local_user')
+              setAuthenticated(false)
+            }
+            navigate((app === 'ERP' ? '' : '/' + app) + '/Account/Login')
+          }
           else if (action === 'apps') setSwitcherOpen(true)
           else setUtilModal(action)
         }}
@@ -231,6 +251,7 @@ export default function App() {
 
       {menuLeft && <LeftSidebar app={app} currentRoute={route} onNavigate={navigate} />}
 
+      {snapshotMode && <div className="fixed bottom-0 right-0 z-50 pointer-events-none bg-[#005e9c] px-2 py-0.5 text-xs text-white">erp_full · PostgreSQL</div>}
       {app === 'IOTHUB' ? (
         <div style={{ marginLeft: leftOffset }}>
           <IoTHubView onOpenSwitcher={() => setSwitcherOpen(true)} />
@@ -250,7 +271,7 @@ export default function App() {
       ) : activePage ? (
         <div style={{ marginLeft: leftOffset }} className="pt-[45px]">
           <PageErrorBoundary resetKey={route}>
-            {route === PRODUCTION_ROUTE ? (
+            {snapshotMode && (route===PRODUCTION_ROUTE || activePage.kind==='mes-inventory') ? <ErpSubpage key={route} page={{...activePage,kind:'list'}}/> : route === PRODUCTION_ROUTE ? (
               <Suspense fallback={<p className="p-4">Đang mở điều hành sản xuất…</p>}><ProductionWorkspace /></Suspense>
             ) : activePage.kind === 'mes-inventory' ? (
               <Suspense fallback={<p className="p-4">Đang mở tồn kho theo lô…</p>}><MesInventoryWorkspace /></Suspense>
@@ -265,20 +286,22 @@ export default function App() {
             onSelect={handleJumpDashboard}
             leftOffset={leftOffset}
           />
-          <main
-            style={{ marginLeft: leftOffset }}
-            className="pt-[150px] pb-12 px-3 sm:px-4 max-w-[1920px]"
-          >
-            <DashboardLiveBar />
-            {DASHBOARD_TABS.map((tab) => {
-              const Comp = DASHBOARD_COMPONENTS[tab.id]
-              return (
-                <DashboardSection key={tab.id} id={tab.id} title={tab.heading}>
-                  <Suspense fallback={<p className="p-3 text-sm text-slate-500">Đang tải biểu đồ…</p>}><Comp /></Suspense>
-                </DashboardSection>
-              )
-            })}
-          </main>
+          <DashboardDataProvider>
+            <main
+              style={{ marginLeft: leftOffset }}
+              className="pt-[150px] pb-12 px-3 sm:px-4 max-w-[1920px]"
+            >
+              <DashboardLiveBar />
+              {DASHBOARD_TABS.map((tab) => {
+                const Comp = DASHBOARD_COMPONENTS[tab.id]
+                return (
+                  <DashboardSection key={tab.id} id={tab.id} title={tab.heading}>
+                    <Suspense fallback={<p className="p-3 text-sm text-slate-500">Đang tải biểu đồ…</p>}><Comp /></Suspense>
+                  </DashboardSection>
+                )
+              })}
+            </main>
+          </DashboardDataProvider>
           <BackToTopButton visible={showTop} />
         </>
       )}

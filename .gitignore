@@ -14,3 +14,5 @@ backend/data/
 *.db-shm
 *.har
 *.log
+
+sync_config.jsonc

@@ -1,0 +1,1280 @@
+[
+ {
+  "i": 0,
+  "app": "ERP",
+  "route": "/MF/Lists/MfDmFc",
+  "kind": "list"
+ },
+ {
+  "i": 1,
+  "app": "ERP",
+  "route": "/SO/SQ1",
+  "kind": "voucher"
+ },
+ {
+  "i": 2,
+  "app": "ERP",
+  "route": "/SO/SO1",
+  "kind": "voucher"
+ },
+ {
+  "i": 3,
+  "app": "ERP",
+  "route": "/SO/TO2",
+  "kind": "voucher"
+ },
+ {
+  "i": 4,
+  "app": "ERP",
+  "route": "/SO/ChiThiLoXuat",
+  "kind": "voucher"
+ },
+ {
+  "i": 5,
+  "app": "ERP",
+  "route": "/SO/HDA",
+  "kind": "voucher"
+ },
+ {
+  "i": 6,
+  "app": "ERP",
+  "route": "/SO/RQ1",
+  "kind": "voucher"
+ },
+ {
+  "i": 7,
+  "app": "ERP",
+  "route": "/SO/HDF",
+  "kind": "voucher"
+ },
+ {
+  "i": 8,
+  "app": "ERP",
+  "route": "/SO/DX2",
+  "kind": "voucher"
+ },
+ {
+  "i": 9,
+  "app": "ERP",
+  "route": "/SO/List/DMNhomKH",
+  "kind": "list"
+ },
+ {
+  "i": 10,
+  "app": "ERP",
+  "route": "/SO/List/DMKhachHang",
+  "kind": "list"
+ },
+ {
+  "i": 11,
+  "app": "ERP",
+  "route": "/SO/List/DMNhanVien",
+  "kind": "list"
+ },
+ {
+  "i": 12,
+  "app": "ERP",
+  "route": "/SO/List/DMThueGTGT",
+  "kind": "list"
+ },
+ {
+  "i": 13,
+  "app": "ERP",
+  "route": "/SO/List/DMThanhToan",
+  "kind": "list"
+ },
+ {
+  "i": 14,
+  "app": "ERP",
+  "route": "/SO/List/DMHTTT",
+  "kind": "list"
+ },
+ {
+  "i": 15,
+  "app": "ERP",
+  "route": "/SO/List/DMBangGia",
+  "kind": "list"
+ },
+ {
+  "i": 16,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCLSGia",
+  "kind": "report"
+ },
+ {
+  "i": 17,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKHoaDonBH",
+  "kind": "report"
+ },
+ {
+  "i": 18,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKBaoGia",
+  "kind": "report"
+ },
+ {
+  "i": 19,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKDonHang",
+  "kind": "report"
+ },
+ {
+  "i": 20,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKLenhGiaoHang",
+  "kind": "report"
+ },
+ {
+  "i": 21,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKYCDoiTra",
+  "kind": "report"
+ },
+ {
+  "i": 22,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKCTHangTraLai",
+  "kind": "report"
+ },
+ {
+  "i": 23,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKDuBaoTieuThu",
+  "kind": "report"
+ },
+ {
+  "i": 24,
+  "app": "ERP",
+  "route": "/SO/Report/SOBKImportGia",
+  "kind": "report"
+ },
+ {
+  "i": 25,
+  "app": "ERP",
+  "route": "/SO/Report/SOTH1",
+  "kind": "report"
+ },
+ {
+  "i": 26,
+  "app": "ERP",
+  "route": "/SO/Report/SOBC2ChiTieu",
+  "kind": "report"
+ },
+ {
+  "i": 27,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCDSTheoKH",
+  "kind": "report"
+ },
+ {
+  "i": 28,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCDSTheoNhomVT",
+  "kind": "report"
+ },
+ {
+  "i": 29,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCQuyTrinhBH",
+  "kind": "report"
+ },
+ {
+  "i": 30,
+  "app": "ERP",
+  "route": "/SO/Report/SOTongHopHangTraLai",
+  "kind": "report"
+ },
+ {
+  "i": 31,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCBHCostDown",
+  "kind": "report"
+ },
+ {
+  "i": 32,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCTienDoGH",
+  "kind": "report"
+ },
+ {
+  "i": 33,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCPTThoiGian",
+  "kind": "report"
+ },
+ {
+  "i": 34,
+  "app": "ERP",
+  "route": "/SO/Report/SOBCTinhTrangDoiHang",
+  "kind": "report"
+ },
+ {
+  "i": 35,
+  "app": "ERP",
+  "route": "/PO/BG0",
+  "kind": "voucher"
+ },
+ {
+  "i": 36,
+  "app": "ERP",
+  "route": "/PO/PR0",
+  "kind": "voucher"
+ },
+ {
+  "i": 37,
+  "app": "ERP",
+  "route": "/PO/PO1",
+  "kind": "voucher"
+ },
+ {
+  "i": 38,
+  "app": "ERP",
+  "route": "/PO/YCN",
+  "kind": "voucher"
+ },
+ {
+  "i": 39,
+  "app": "ERP",
+  "route": "/PO/PR1",
+  "kind": "voucher"
+ },
+ {
+  "i": 40,
+  "app": "ERP",
+  "route": "/PO/RQ2",
+  "kind": "voucher"
+ },
+ {
+  "i": 41,
+  "app": "ERP",
+  "route": "/PO/PXC",
+  "kind": "voucher"
+ },
+ {
+  "i": 42,
+  "app": "ERP",
+  "route": "/PO/List/DMNhomNCC",
+  "kind": "list"
+ },
+ {
+  "i": 43,
+  "app": "ERP",
+  "route": "/PO/List/DMNCC",
+  "kind": "list"
+ },
+ {
+  "i": 44,
+  "app": "ERP",
+  "route": "/PO/List/DMCP",
+  "kind": "list"
+ },
+ {
+  "i": 45,
+  "app": "ERP",
+  "route": "/PO/List/DMThueNK",
+  "kind": "list"
+ },
+ {
+  "i": 46,
+  "app": "ERP",
+  "route": "/PO/List/DMQuocTich",
+  "kind": "list"
+ },
+ {
+  "i": 47,
+  "app": "ERP",
+  "route": "/PO/List/DMLoaiCK",
+  "kind": "list"
+ },
+ {
+  "i": 48,
+  "app": "ERP",
+  "route": "/PO/List/DMGiaMuaKH",
+  "kind": "list"
+ },
+ {
+  "i": 49,
+  "app": "ERP",
+  "route": "/PO/List/DMDKThuongMai",
+  "kind": "list"
+ },
+ {
+  "i": 50,
+  "app": "ERP",
+  "route": "/PO/Report/POBKYCMua",
+  "kind": "report"
+ },
+ {
+  "i": 51,
+  "app": "ERP",
+  "route": "/PO/Report/POBKDonHang",
+  "kind": "report"
+ },
+ {
+  "i": 52,
+  "app": "ERP",
+  "route": "/PO/Report/POBkYcnhap",
+  "kind": "report"
+ },
+ {
+  "i": 53,
+  "app": "ERP",
+  "route": "/PO/Report/POBknhap",
+  "kind": "report"
+ },
+ {
+  "i": 54,
+  "app": "ERP",
+  "route": "/PO/Report/POBKHoaDon",
+  "kind": "report"
+ },
+ {
+  "i": 55,
+  "app": "ERP",
+  "route": "/PO/Report/POBKYCDoiTra",
+  "kind": "report"
+ },
+ {
+  "i": 56,
+  "app": "ERP",
+  "route": "/PO/Report/POBKXuatTra",
+  "kind": "report"
+ },
+ {
+  "i": 57,
+  "app": "ERP",
+  "route": "/PO/Report/POThNhap",
+  "kind": "report"
+ },
+ {
+  "i": 58,
+  "app": "ERP",
+  "route": "/PO/Report/POStatus",
+  "kind": "report"
+ },
+ {
+  "i": 59,
+  "app": "ERP",
+  "route": "/PO/Report/POTHXuatTra",
+  "kind": "report"
+ },
+ {
+  "i": 60,
+  "app": "ERP",
+  "route": "/PO/Report/POBCLSGia",
+  "kind": "report"
+ },
+ {
+  "i": 61,
+  "app": "ERP",
+  "route": "/PO/Report/POBCDSMuaHangNCC",
+  "kind": "report"
+ },
+ {
+  "i": 63,
+  "app": "ERP",
+  "route": "/IN/DXV",
+  "kind": "voucher"
+ },
+ {
+  "i": 64,
+  "app": "ERP",
+  "route": "/IN/PXA",
+  "kind": "voucher"
+ },
+ {
+  "i": 65,
+  "app": "ERP",
+  "route": "/IN/PND",
+  "kind": "voucher"
+ },
+ {
+  "i": 66,
+  "app": "ERP",
+  "route": "/IN/DNV",
+  "kind": "voucher"
+ },
+ {
+  "i": 67,
+  "app": "ERP",
+  "route": "/IN/PXB",
+  "kind": "voucher"
+ },
+ {
+  "i": 68,
+  "app": "ERP",
+  "route": "/IN/KK0",
+  "kind": "voucher"
+ },
+ {
+  "i": 69,
+  "app": "ERP",
+  "route": "/IN/List/DMVatTu",
+  "kind": "list"
+ },
+ {
+  "i": 70,
+  "app": "ERP",
+  "route": "/IN/List/DMNhomVT",
+  "kind": "list"
+ },
+ {
+  "i": 71,
+  "app": "ERP",
+  "route": "/IN/List/DMKhoHang",
+  "kind": "list"
+ },
+ {
+  "i": 72,
+  "app": "ERP",
+  "route": "/IN/List/DMDVT",
+  "kind": "list"
+ },
+ {
+  "i": 73,
+  "app": "ERP",
+  "route": "/IN/List/DMQdDVT",
+  "kind": "list"
+ },
+ {
+  "i": 74,
+  "app": "ERP",
+  "route": "/IN/List/DMViTri",
+  "kind": "list"
+ },
+ {
+  "i": 75,
+  "app": "ERP",
+  "route": "/IN/List/DMLo",
+  "kind": "list"
+ },
+ {
+  "i": 76,
+  "app": "ERP",
+  "route": "/IN/Report/InBKNhap",
+  "kind": "report"
+ },
+ {
+  "i": 77,
+  "app": "ERP",
+  "route": "/IN/Report/InBKXuat",
+  "kind": "report"
+ },
+ {
+  "i": 78,
+  "app": "ERP",
+  "route": "/IN/Report/InBKNhapXuatDC",
+  "kind": "report"
+ },
+ {
+  "i": 79,
+  "app": "ERP",
+  "route": "/IN/Report/INBKNhapXuatTheoLo",
+  "kind": "report"
+ },
+ {
+  "i": 80,
+  "app": "ERP",
+  "route": "/IN/Report/INBKKiemKe",
+  "kind": "report"
+ },
+ {
+  "i": 81,
+  "app": "ERP",
+  "route": "/IN/Report/InTHNhap",
+  "kind": "report"
+ },
+ {
+  "i": 82,
+  "app": "ERP",
+  "route": "/IN/Report/InTHXuat",
+  "kind": "report"
+ },
+ {
+  "i": 83,
+  "app": "ERP",
+  "route": "/IN/Report/InSO1",
+  "kind": "report"
+ },
+ {
+  "i": 84,
+  "app": "ERP",
+  "route": "/IN/Report/InBCTonKho",
+  "kind": "report"
+ },
+ {
+  "i": 85,
+  "app": "ERP",
+  "route": "/IN/Report/InBCTonTheoKho",
+  "kind": "report"
+ },
+ {
+  "i": 86,
+  "app": "ERP",
+  "route": "/IN/Report/InBCTHNXT",
+  "kind": "report"
+ },
+ {
+  "i": 87,
+  "app": "ERP",
+  "route": "/IN/Report/InBCTonTheoLo",
+  "kind": "report"
+ },
+ {
+  "i": 88,
+  "app": "ERP",
+  "route": "/IN/Report/InBCTonTheoVitri",
+  "kind": "report"
+ },
+ {
+  "i": 89,
+  "app": "ERP",
+  "route": "/IN/Report/INBCTuoiThoTheoLo",
+  "kind": "report"
+ },
+ {
+  "i": 90,
+  "app": "ERP",
+  "route": "/IN/Report/INBCGoiYLayHang",
+  "kind": "report"
+ },
+ {
+  "i": 91,
+  "app": "ERP",
+  "route": "/IN/Report/INBCHangDaChiThi",
+  "kind": "report"
+ },
+ {
+  "i": 92,
+  "app": "ERP",
+  "route": "/IN/Report/INBCTonLoTheoViTriDemo",
+  "kind": "report"
+ },
+ {
+  "i": 93,
+  "app": "ERP",
+  "route": "/IN/Report/BCCanhBaoHSD",
+  "kind": "report"
+ },
+ {
+  "i": 94,
+  "app": "ERP",
+  "route": "/IN/Report/INBCTonKhoTheoSoKhuon",
+  "kind": "report"
+ },
+ {
+  "i": 95,
+  "app": "ERP",
+  "route": "/IN/Report/INBCChenhLechKhoTem",
+  "kind": "report"
+ },
+ {
+  "i": 96,
+  "app": "ERP",
+  "route": "/IN/Report/InBCTonTheoMaChuan",
+  "kind": "report"
+ },
+ {
+  "i": 97,
+  "app": "ERP",
+  "route": "/IN/Report/INBCViTriKhoTrong",
+  "kind": "report"
+ },
+ {
+  "i": 98,
+  "app": "ERP",
+  "route": "/IN/Report/INBCTrangThaiKho",
+  "kind": "report"
+ },
+ {
+  "i": 99,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/Materials",
+  "kind": "qr"
+ },
+ {
+  "i": 100,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/Products",
+  "kind": "qr"
+ },
+ {
+  "i": 101,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/Productss",
+  "kind": "qr"
+ },
+ {
+  "i": 102,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/SplitCarton",
+  "kind": "qr"
+ },
+ {
+  "i": 103,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/MergeCartons",
+  "kind": "qr"
+ },
+ {
+  "i": 104,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/Pallets",
+  "kind": "qr"
+ },
+ {
+  "i": 105,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/UpdateTemLog",
+  "kind": "list"
+ },
+ {
+  "i": 106,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/CartonInfo",
+  "kind": "qr"
+ },
+ {
+  "i": 107,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/BCNXTheoSerial",
+  "kind": "report"
+ },
+ {
+  "i": 108,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/ActivityStamp",
+  "kind": "list"
+ },
+ {
+  "i": 109,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/UpdatePallet",
+  "kind": "list"
+ },
+ {
+  "i": 110,
+  "app": "ERP",
+  "route": "/Handy/PrintQRCode/ActivityStampTO2",
+  "kind": "list"
+ },
+ {
+  "i": 111,
+  "app": "ERP",
+  "route": "/IN/Report/INBCTKTheoTTTem",
+  "kind": "report"
+ },
+ {
+  "i": 112,
+  "route": "/IN/List/INTonKhoTucThoi",
+  "kind": "process",
+  "app": "ERP"
+ },
+ {
+  "i": 113,
+  "app": "ERP",
+  "route": "/MF/Reports/MfBKHistoryBomChange",
+  "kind": "report"
+ },
+ {
+  "i": 114,
+  "app": "ERP",
+  "route": "/MF/Reports/MfBcCauTrucSP",
+  "kind": "report"
+ },
+ {
+  "i": 115,
+  "app": "ERP",
+  "route": "/MF/Lists/MfDmCongDoan",
+  "kind": "list"
+ },
+ {
+  "i": 116,
+  "app": "ERP",
+  "route": "/MF/Lists/MfListRouting",
+  "kind": "list"
+ },
+ {
+  "i": 117,
+  "app": "ERP",
+  "route": "/MF/Lists/MfBOM",
+  "kind": "list"
+ },
+ {
+  "i": 118,
+  "app": "ERP",
+  "route": "/MES/Lists/MfListProcessGroup",
+  "kind": "list"
+ },
+ {
+  "i": 119,
+  "app": "ERP",
+  "route": "/MES/Lists/MfBomBop",
+  "kind": "list"
+ },
+ {
+  "i": 120,
+  "app": "ERP",
+  "route": "/QC/DMTaiLieuPPAP",
+  "kind": "list"
+ },
+ {
+  "i": 121,
+  "route": "/Document",
+  "kind": "document",
+  "app": "ERP"
+ },
+ {
+  "i": 122,
+  "route": "/MES/Lists/MfListMachine",
+  "sourceRoute": "/MES/Lists/MfListMachine",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 123,
+  "route": "/MES/Lists/MfListStation",
+  "sourceRoute": "/MES/Lists/MfListStation",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 124,
+  "route": "/MES/Lists/MfListLineGr",
+  "sourceRoute": "/MES/Lists/MfListLineGr",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 125,
+  "route": "/MES/Lists/MfListLine",
+  "sourceRoute": "/MES/Lists/MfListLine",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 126,
+  "route": "/MES/Lists/ListDMKhuon",
+  "sourceRoute": "/MES/Lists/ListDMKhuon",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 127,
+  "route": "/MES/Lists/DMDieuKienEp",
+  "sourceRoute": "/MES/Lists/DMDieuKienEp",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 128,
+  "route": "/MES/Lists/MfListNNDungMay",
+  "sourceRoute": "/MES/Lists/MfListNNDungMay",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 129,
+  "route": "/MES/Lists/DMNhomNNDungMay",
+  "sourceRoute": "/MES/Lists/DMNhomNNDungMay",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 130,
+  "route": "/MES/Vouchers/CNKhuon",
+  "sourceRoute": "/MES/Vouchers/CNKhuon",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 131,
+  "route": "/MES/Lists/DMMayDuc",
+  "sourceRoute": "/MES/Lists/DMMayDuc",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 132,
+  "route": "/MES/Lists/DMHoSoKhuon",
+  "sourceRoute": "/MES/Lists/DMHoSoKhuon",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 133,
+  "route": "/MES/Vouchers/CNSetupMay",
+  "sourceRoute": "/MES/Vouchers/CNSetupMay",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 134,
+  "route": "/MES/Report/MESBCThuKhuon",
+  "sourceRoute": "/MES/Report/MESBCThuKhuon",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 135,
+  "route": "/MES/Report/MESBCTTSPTHSK",
+  "sourceRoute": "/MES/Report/MESBCTTSPTHSK",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 136,
+  "route": "/MES/Report/MESBKThayKhuon",
+  "sourceRoute": "/MES/Report/MESBKThayKhuon",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 137,
+  "route": "/MES/Report/MESBKSetup",
+  "sourceRoute": "/MES/Report/MESBKSetup",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 138,
+  "route": "/MES/Report/MESBKPhatSinh",
+  "sourceRoute": "/MES/Report/MESBKPhatSinh",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 139,
+  "route": "/MES/Report/MESBKDKep",
+  "sourceRoute": "/MES/Report/MESBKDKep",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 140,
+  "route": "/MES/MF/Reports/BKCLTK",
+  "sourceRoute": "/MF/Reports/BKCLTK",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 142,
+  "route": "/MES/MF/PD1",
+  "sourceRoute": "/MF/PD1",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 143,
+  "route": "/MES/WO2",
+  "sourceRoute": "/MES/WO2",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 144,
+  "route": "/MES/QLT",
+  "sourceRoute": "/MES/QLT",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 145,
+  "route": "/MES/MF/PD2",
+  "sourceRoute": "/MF/PD2",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 146,
+  "route": "/MES/PhanBoTGDung",
+  "sourceRoute": "/MES/PhanBoTGDung",
+  "kind": "process",
+  "app": "MES"
+ },
+ {
+  "i": 147,
+  "route": "/MES/Report/MESBCThuHoiNVL",
+  "sourceRoute": "/MES/Report/MESBCThuHoiNVL",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 148,
+  "route": "/MES/Report/MESBCKQVHPLV",
+  "sourceRoute": "/MES/Report/MESBCKQVHPLV",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 149,
+  "route": "/MES/Report/MESBCNSVH",
+  "sourceRoute": "/MES/Report/MESBCNSVH",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 150,
+  "route": "/MES/Report/MESBCDangKyNGByIdOI",
+  "sourceRoute": "/MES/Report/MESBCDangKyNGByIdOI",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 151,
+  "route": "/MES/Report/MfBCTGDC",
+  "sourceRoute": "/MES/Report/MfBCTGDC",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 152,
+  "route": "/MES/Report/MfBCNVL",
+  "sourceRoute": "/MES/Report/MfBCNVL",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 153,
+  "route": "/MES/Report/MESBCSoShotBatThuong",
+  "sourceRoute": "/MES/Report/MESBCSoShotBatThuong",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 154,
+  "route": "/MES/Report/MfBCNVLByMaLoKH",
+  "sourceRoute": "/MES/Report/MfBCNVLByMaLoKH",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 155,
+  "route": "/MES/Report/MESBCVersionOI",
+  "sourceRoute": "/MES/Report/MESBCVersionOI",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 156,
+  "route": "/MES/Report/MESBCOEE",
+  "sourceRoute": "/MES/Report/MESBCOEE",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 157,
+  "route": "/MES/Reports/BCTHLDC",
+  "sourceRoute": "/MES/Reports/BCTHLDC",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 158,
+  "route": "/MES/Reports/BCTKHSX",
+  "sourceRoute": "/MES/Reports/BCTKHSX",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 159,
+  "route": "/MES/Report/MESBKCBSX",
+  "sourceRoute": "/MES/Report/MESBKCBSX",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 160,
+  "route": "/MES/Report/MESBKCapNVL",
+  "sourceRoute": "/MES/Report/MESBKCapNVL",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 161,
+  "route": "/MES/Report/MESBKPhanBoTGDung",
+  "sourceRoute": "/MES/Report/MESBKPhanBoTGDung",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 162,
+  "route": "/MES/Report/MESBKNGLinhKien",
+  "sourceRoute": "/MES/Report/MESBKNGLinhKien",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 163,
+  "route": "/MES/Report/MESBKDangKyNG",
+  "sourceRoute": "/MES/Report/MESBKDangKyNG",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 164,
+  "route": "/MES/Report/BKDSNVDM",
+  "sourceRoute": "/MES/Report/BKDSNVDM",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 165,
+  "route": "/MES/Report/MESBKDTDG",
+  "sourceRoute": "/MES/Report/MESBKDTDG",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 166,
+  "route": "/MES/Report/BKDGDT",
+  "sourceRoute": "/MES/Report/BKDGDT",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 167,
+  "route": "/MES/Report/MESBKGopTachThung",
+  "sourceRoute": "/MES/Report/MESBKGopTachThung",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 168,
+  "route": "/MES/Report/MESBKWO",
+  "sourceRoute": "/MES/Report/MESBKWO",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 169,
+  "route": "/MES/Report/MESBKDongThung",
+  "sourceRoute": "/MES/Report/MESBKDongThung",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 170,
+  "route": "/MES/Report/MESBKBoSungShot",
+  "sourceRoute": "/MES/Report/MESBKBoSungShot",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 171,
+  "route": "/MES/Report/MESBKCTBoShot",
+  "sourceRoute": "/MES/Report/MESBKCTBoShot",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 172,
+  "route": "/MES/Report/MESBKTDCavity",
+  "sourceRoute": "/MES/Report/MESBKTDCavity",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 173,
+  "route": "/MES/ITG/DSTinhTrangMay",
+  "sourceRoute": "/ITG/DSTinhTrangMay",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 174,
+  "route": "/MES/QC/Reports/QCBCLPSTPYC",
+  "sourceRoute": "/QC/Reports/QCBCLPSTPYC",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 175,
+  "route": "/MES/QC/Report/QcBcTLLoiNVL",
+  "sourceRoute": "/QC/Report/QcBcTLLoiNVL",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 176,
+  "route": "/MES/QC/Reports/QCBCTKCDXL",
+  "sourceRoute": "/QC/Reports/QCBCTKCDXL",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 177,
+  "route": "/MES/QC/Reports/QCBCTCHH",
+  "sourceRoute": "/QC/Reports/QCBCTCHH",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 178,
+  "route": "/MES/QC/Report/QcBcTLLoiTP",
+  "sourceRoute": "/QC/Report/QcBcTLLoiTP",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 179,
+  "route": "/MES/QC/Reports/QCBCTHSLMLSPTT",
+  "sourceRoute": "/QC/Reports/QCBCTHSLMLSPTT",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 180,
+  "route": "/MES/QC/Report/QcBcTHLoiTP",
+  "sourceRoute": "/QC/Report/QcBcTHLoiTP",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 181,
+  "route": "/MES/QC/Report/QcBcTHLoiNVL",
+  "sourceRoute": "/QC/Report/QcBcTHLoiNVL",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 182,
+  "route": "/MES/QC/Report/QcBkIQCIPQC",
+  "sourceRoute": "/QC/Report/QcBkIQCIPQC",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 183,
+  "route": "/MES/QC/Report/QcBkctloi",
+  "sourceRoute": "/QC/Report/QcBkctloi",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 184,
+  "route": "/MES/QC/Report/QCBKTemTheoPhieuTCHH",
+  "sourceRoute": "/QC/Report/QCBKTemTheoPhieuTCHH",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 185,
+  "route": "/MES/QC/Report/BKCTQCDmvt",
+  "sourceRoute": "/QC/Report/BKCTQCDmvt",
+  "kind": "report",
+  "app": "MES"
+ },
+ {
+  "i": 186,
+  "route": "/MES/SO/List/QcDmDVDL",
+  "sourceRoute": "/SO/List/QcDmDVDL",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 187,
+  "route": "/MES/SO/List/QcDmChiTieu",
+  "sourceRoute": "/SO/List/QcDmChiTieu",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 188,
+  "route": "/MES/QC/QcDmNhChiTieu",
+  "sourceRoute": "/QC/QcDmNhChiTieu",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 189,
+  "route": "/MES/QC/List/QcDmVt",
+  "sourceRoute": "/QC/List/QcDmVt",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 190,
+  "route": "/MES/QC/QcDmLoi",
+  "sourceRoute": "/QC/QcDmLoi",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 191,
+  "route": "/MES/QC/DMTaiLieuAPQP",
+  "sourceRoute": "/QC/DMTaiLieuAPQP",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 192,
+  "route": "/MES/QC/QcDmNhLoi",
+  "sourceRoute": "/QC/QcDmNhLoi",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 193,
+  "route": "/MES/QC/DMChiPhi",
+  "sourceRoute": "/QC/DMChiPhi",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 194,
+  "route": "/MES/QC/DMDungCuDo",
+  "sourceRoute": "/QC/DMDungCuDo",
+  "kind": "list",
+  "app": "MES"
+ },
+ {
+  "i": 195,
+  "route": "/MES/QC/IQC",
+  "sourceRoute": "/QC/IQC",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 196,
+  "route": "/MES/QC/PSR",
+  "sourceRoute": "/QC/PSR",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 197,
+  "route": "/MES/QC/QCC",
+  "sourceRoute": "/QC/QCC",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 198,
+  "route": "/MES/QC/PQC",
+  "sourceRoute": "/QC/PQC",
+  "kind": "voucher",
+  "app": "MES"
+ },
+ {
+  "i": 199,
+  "route": "/MES/QC/OQC",
+  "sourceRoute": "/QC/OQC",
+  "kind": "process",
+  "app": "MES"
+ },
+ {
+  "i": 200,
+  "route": "/MES/QC/GiaHanHSD",
+  "sourceRoute": "/QC/GiaHanHSD",
+  "kind": "process",
+  "app": "MES"
+ },
+ {
+  "i": 201,
+  "route": "/IN/Report/INBCTonTheoThoiGian",
+  "kind": "report",
+  "app": "ERP"
+ }
+]

@@ -11,7 +11,7 @@ async function reqJson(url, options = {}) {
     ...options,
   })
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`)
+  if (!res.ok) throw Object.assign(new Error(data.error || `HTTP ${res.status}`), {status:res.status})
   return data
 }
 
@@ -74,12 +74,18 @@ export const readVoucher = (route,id,options={}) => reqJson('/api/voucher?' + ne
 export const saveVoucher = body => reqJson('/api/voucher', {method:'POST',body:JSON.stringify(body)})
 export const approveVouchers = (route, ids, approve = true) => reqJson('/api/voucher/approve', {method:'POST',body:JSON.stringify({route,ids,approve})})
 export const fetchDashboardSummary = () => reqJson('/api/dashboards/summary')
+export const getDashboardCharts = () => reqJson('/api/dashboards/charts')
 
 export const itemBalances=()=>reqJson('/api/warehouse/items')
 export const warehouseBalances=()=>reqJson('/api/warehouse/balances')
 export const priceImportHistory=()=>reqJson('/api/import/prices')
 export const importSellingPrices=rows=>reqJson('/api/import/prices',{method:'POST',body:JSON.stringify(rows)})
 export const saveLocalBatch = operations => reqJson('/api/local/batch',{method:'POST',body:JSON.stringify(operations)})
+
+export async function firstTablePage(table) {
+  const data = await reqJson('/api/data/' + encodeURIComponent(table) + '?limit=200&page=1')
+  return data.rows
+}
 
 export async function localRows(table, filters={}) {
   const rows=[]
@@ -114,6 +120,11 @@ export const loginLocal = body => reqJson('/api/auth/login', { method: 'POST', b
 export const logoutLocal = () => reqJson('/api/auth/logout', { method: 'POST' })
 export const changeLocalPassword = body => reqJson('/api/auth/change-password', { method: 'POST', body: JSON.stringify(body) })
 
-export const fetchDocumentReport = (route, values, requestedPage, template) => reqJson('/api/reports/documents', {
-  method: 'POST', body: JSON.stringify({ route, values, requestedPage, template }),
+export const fetchDocumentReport = (route, values, requestedPage, template, extra = {}) => reqJson('/api/reports/documents', {
+  method: 'POST', body: JSON.stringify({ route, values, requestedPage, template, ...extra }),
 })
+
+export const snapshotMode = typeof document !== 'undefined' && document.documentElement.dataset.snapshot === 'true'
+export const currentUser = () => reqJson('/api/auth/me')
+export const latestMachines = () => reqJson('/api/machines/latest')
+export const warehouseCatalog = () => reqJson('/api/warehouse/catalog')

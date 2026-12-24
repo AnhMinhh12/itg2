@@ -15,11 +15,11 @@ import {
   LayoutDashboard,
   Globe,
   Bell,
-  Factory,
+
 } from 'lucide-react'
 import { DASHBOARD_TABS } from '../data/dashboardData'
 import { ERP_NAV, ERP_SEARCH } from '../data/erpMenu'
-import { MES_NAV, MES_SEARCH, IOTHUB_MODULES, PRODUCTION_ROUTE } from '../data/mesMenu'
+import { MES_NAV, MES_SEARCH, IOTHUB_MODULES } from '../data/mesMenu'
 
 function getModulesForApp(app) {
   if (app === 'MES') return MES_NAV
@@ -27,7 +27,7 @@ function getModulesForApp(app) {
   return ERP_NAV
 }
 
-function Logo3SERP({ onClick }) {
+function Logo3SERP({ app, onClick }) {
   return (
     <button
       type="button"
@@ -55,7 +55,7 @@ function Logo3SERP({ onClick }) {
       </svg>
       <span className="font-bold text-[19px] tracking-tight leading-none">
         <span className="text-[#F39200]">3S</span>
-        <span className="text-white">ERP</span>
+        <span className="text-white">{app === 'MES' ? 'MES' : 'ERP'}</span>
       </span>
     </button>
   )
@@ -100,7 +100,7 @@ export function TopNavbar({
       className="fixed top-0 left-0 right-0 h-[45px] bg-[#005E9C] text-white z-[1050] flex items-center justify-between px-0 shadow-xs"
     >
       <div className="flex items-center h-full min-w-0">
-        <Logo3SERP
+        <Logo3SERP app={app}
           onClick={() => {
             closeMenus()
             onNavigate(homeRoute)
@@ -261,15 +261,6 @@ export function TopNavbar({
 
       {/* Right: Search icon + (MES Globe/Bell) + IT.ERP dropdown */}
       <div className="flex items-center h-full shrink-0">
-        {app === 'MES' && <a
-          href={`#${PRODUCTION_ROUTE}`}
-          onClick={event => { event.preventDefault(); closeMenus(); onNavigate(PRODUCTION_ROUTE) }}
-          aria-current={currentRoute === PRODUCTION_ROUTE ? 'page' : undefined}
-          className="inline-flex h-[45px] items-center gap-2 px-3 text-white hover:bg-[#004c7e] aria-[current=page]:bg-[#004c7e]"
-        >
-          <Factory size={16} aria-hidden="true" /> <span className="hidden sm:inline">Điều hành SX</span>
-          <span className="sr-only sm:hidden">Điều hành sản xuất</span>
-        </a>}
         <button
           type="button"
           onClick={() => {
@@ -758,7 +749,7 @@ export function UserUtilityModal({ mode, onClose }) {
     setStatusMsg('')
     if (!mode) return
     if (mode === 'unit') {
-      fetch('/api/data/dmdvcs?limit=50')
+      fetch('/api/data/dmdvcs?limit=50',{headers:{Authorization:'Bearer '+localStorage.getItem('itg_local_token')}})
         .then((r) => r.json())
         .then((d) => setUnits(d.rows || []))
         .catch(() => setUnits([]))

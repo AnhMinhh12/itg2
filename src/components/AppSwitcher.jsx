@@ -16,7 +16,7 @@ const APPS = [
     title: 'MES',
     subtitle: 'Điều hành & thực thi sản xuất',
     confirmLabel: 'Điều hành SX',
-    defaultRoute: '/MES/Production',
+    defaultRoute: '/MES/Main/Dashboards',
   },
   {
     id: 'IOTHUB',

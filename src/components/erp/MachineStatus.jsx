@@ -1,3 +1,4 @@
+import {snapshotMode,latestMachines} from '../../services/api'
 import {useEffect,useState} from 'react'
 import {localRows} from '../../services/api'
 
@@ -12,10 +13,9 @@ export default function MachineStatus(){
   const [active,setActive]=useState(draft)
   const [error,setError]=useState('')
   useEffect(()=>{
-    Promise.all([
-      'mflist_line', 'mes_scheduling_output', 'mes_oi_confirm', 'mflist_machine',
-      'iot_data_state_machine_realtime_v2', 'iot_data_production_realtime',
-    ].map(localRows)).then(([lines, orders, results, machines, iotStates, iotProd]) => {
+    const latest=snapshotMode?latestMachines():Promise.all(['mes_scheduling_output','mes_oi_confirm'].map(localRows))
+    Promise.all([localRows('mflist_line'),latest,localRows('mflist_machine'),
+      localRows('iot_data_state_machine_realtime_v2'),localRows('iot_data_production_realtime')]).then(([lines, [orders, results], machines, iotStates, iotProd]) => {
       const byCode = new Map()
       for (const r of results) if (r.machine_code && !byCode.has(r.machine_code)) byCode.set(r.machine_code, r)
       for (const r of orders) if (r.machine_code && !byCode.has(r.machine_code)) byCode.set(r.machine_code, r)
@@ -57,7 +57,7 @@ export default function MachineStatus(){
       </label>)}
       <div className="mt-5">
         <button onClick={()=>setActive(draft)} className="bg-[#005e9c] text-white h-[27px] w-32">Xem tiến độ</button>
-        <div className="text-xs text-emerald-700">Dữ liệu IoT từ SQLite local</div>
+        <div className="text-xs text-emerald-700">{snapshotMode?'IoT tại thời điểm sao chép':'Dữ liệu IoT từ SQLite local'}</div>
       </div>
       <div className="col-span-2 flex mt-5 gap-3">{statuses.map((s,i)=><div key={s} className="flex flex-1 items-center gap-1">
         <span className="w-12 h-[42px] shrink-0" style={{backgroundColor:colors[i]}}/>{s}: {visible.filter(r=>r.state===i).length}

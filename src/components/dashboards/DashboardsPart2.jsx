@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import EChart from '../EChart'
+import { useDashboardCharts } from './DashboardDataContext'
 import {
   TimeRangePicker,
   VariableDropdown,
@@ -19,6 +20,8 @@ import {
 
 /* #6 Dashboard top lỗi dừng chuyền theo nhóm nguyên nhân dừng chuyền 1 */
 export function DashboardTopLoiDCTheoNNNDC1() {
+  const live = useDashboardCharts()
+  const deptRows = live?.topDowntimeDept?.length ? live.topDowntimeDept : TOP_DOWNTIME_DEPT
   const option = useMemo(
     () => ({
       animationDuration: 350,
@@ -32,7 +35,7 @@ export function DashboardTopLoiDCTheoNNNDC1() {
       grid: { top: 24, right: 20, bottom: 28, left: 68 },
       xAxis: {
         type: 'category',
-        data: TOP_DOWNTIME_DEPT.map((d) => d.code),
+        data: deptRows.map((d) => d.code),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 11, color: '#464c54' },
@@ -44,8 +47,6 @@ export function DashboardTopLoiDCTheoNNNDC1() {
         nameGap: 50,
         nameTextStyle: { fontSize: 11.5, color: '#464c54' },
         min: 0,
-        max: 3500,
-        interval: 500,
         splitLine: { lineStyle: { color: '#eff1f3' } },
         axisLabel: { fontSize: 11, color: '#464c54', formatter: (v) => fmtVi(v) },
       },
@@ -58,16 +59,16 @@ export function DashboardTopLoiDCTheoNNNDC1() {
             position: 'top',
             fontSize: 10.5,
             color: '#464c54',
-            formatter: (p) => fmtVi(p.value, 3).replace(/0+$/, '').replace(/,$/, ''),
+            formatter: (p) => fmtVi(p.value, 1),
           },
-          data: TOP_DOWNTIME_DEPT.map((d, i) => ({
+          data: deptRows.map((d, i) => ({
             value: d.value,
             itemStyle: { color: GF_PALETTE[i % GF_PALETTE.length] },
           })),
         },
       ],
     }),
-    []
+    [deptRows]
   )
 
   return (
@@ -91,8 +92,11 @@ export function DashboardTopLoiDCTheoNNNDC1() {
 
 /* #7 Dashboard tổng hợp lỗi dừng chuyền */
 export function DashboardTHLDC() {
+  const live = useDashboardCharts()
   const [mode, setMode] = useState('Theo tuần')
-  const tData = THLDC_TIME[mode] || THLDC_TIME['Theo tuần']
+  const thTime = live?.thldcTime || THLDC_TIME
+  const machRows = live?.thldcMachine?.length ? live.thldcMachine : THLDC_MACHINE
+  const tData = thTime[mode] || thTime['Theo tuần']
 
   const timeOption = useMemo(
     () => ({
@@ -109,12 +113,11 @@ export function DashboardTHLDC() {
       yAxis: [
         {
           type: 'value',
-          name: 'Tổng thời gian vận hành (phút)',
+          name: 'Tổng thời gian dừng (phút)',
           nameLocation: 'middle',
           nameGap: 58,
           nameTextStyle: { fontSize: 11, color: '#464c54' },
-          min: mode === 'Theo tuần' ? 60000 : 200000,
-          max: mode === 'Theo tuần' ? 140000 : 600000,
+          min: 0,
           splitLine: { lineStyle: { color: '#eff1f3' } },
           axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => fmtVi(v) },
         },
@@ -192,7 +195,7 @@ export function DashboardTHLDC() {
       grid: { top: 24, right: 20, bottom: 28, left: 68 },
       xAxis: {
         type: 'category',
-        data: THLDC_MACHINE.map((d) => d.code),
+        data: machRows.map((d) => d.code),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 11, color: '#464c54' },
@@ -203,9 +206,7 @@ export function DashboardTHLDC() {
         nameLocation: 'middle',
         nameGap: 50,
         nameTextStyle: { fontSize: 11, color: '#464c54' },
-        min: 100,
-        max: 240,
-        interval: 20,
+        min: 0,
         splitLine: { lineStyle: { color: '#eff1f3' } },
         axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => fmtVi(v, 1) },
       },
@@ -218,16 +219,16 @@ export function DashboardTHLDC() {
             position: 'top',
             fontSize: 10.5,
             color: '#464c54',
-            formatter: (p) => fmtVi(p.value, 3).replace(/0+$/, '').replace(/,$/, ''),
+            formatter: (p) => fmtVi(p.value, 1),
           },
-          data: THLDC_MACHINE.map((d, i) => ({
+          data: machRows.map((d, i) => ({
             value: d.value,
             itemStyle: { color: GF_PALETTE[i % GF_PALETTE.length] },
           })),
         },
       ],
     }),
-    []
+    [machRows]
   )
 
   return (
@@ -358,11 +359,13 @@ export function DashboardTopLoiDCTheoNDC1() {
 
 /* #9 Dashboard tổng hợp top 10 mã hàng lỗi NG cao */
 export function DashboardTLNGTHEOLSX() {
+  const live = useDashboardCharts()
+  const ngItems = live?.topNgItems?.length ? live.topNgItems : TOP_NG_ITEMS
   const option = useMemo(
     () => ({
       animationDuration: 350,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontSize: 12 } },
-      grid: { top: 24, right: 56, bottom: 52, left: 48 },
+      grid: { top: 24, right: 56, bottom: 52, left: 60 },
       legend: {
         bottom: 4,
         left: 10,
@@ -374,7 +377,7 @@ export function DashboardTLNGTHEOLSX() {
       },
       xAxis: {
         type: 'category',
-        data: TOP_NG_ITEMS.map((d) => d.code),
+        data: ngItems.map((d) => d.code),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 10.5, color: '#464c54', interval: 0 },
@@ -382,17 +385,13 @@ export function DashboardTLNGTHEOLSX() {
       yAxis: [
         {
           type: 'value',
-          min: 4,
-          max: 20,
-          interval: 2,
+          min: 0,
           splitLine: { lineStyle: { color: '#eff1f3' } },
-          axisLabel: { fontSize: 11, color: '#464c54' },
+          axisLabel: { fontSize: 11, color: '#464c54', formatter: (v) => fmtVi(v) },
         },
         {
           type: 'value',
-          min: 0.02,
-          max: 0.14,
-          interval: 0.02,
+          min: 0,
           splitLine: { show: false },
           axisLabel: {
             fontSize: 11,
@@ -407,8 +406,8 @@ export function DashboardTLNGTHEOLSX() {
           type: 'bar',
           barWidth: '58%',
           itemStyle: { color: '#5794F2' },
-          label: { show: true, position: 'top', fontSize: 10.5, color: '#464c54' },
-          data: TOP_NG_ITEMS.map((d) => d.qty),
+          label: { show: true, position: 'top', fontSize: 10.5, color: '#464c54', formatter: (p) => fmtVi(p.value) },
+          data: ngItems.map((d) => d.qty),
         },
         {
           name: 'Tỷ lệ NG',
@@ -426,11 +425,11 @@ export function DashboardTLNGTHEOLSX() {
             color: '#464c54',
             formatter: (p) => `${p.value.toFixed(2)}%`,
           },
-          data: TOP_NG_ITEMS.map((d) => d.rate),
+          data: ngItems.map((d) => d.rate),
         },
       ],
     }),
-    []
+    [ngItems]
   )
 
   return (
@@ -451,14 +450,16 @@ export function DashboardTLNGTHEOLSX() {
 
 /* #10 Dashboard top 10 lỗi trong SX theo nhóm VT6 (Pareto) */
 export function DashboardTopLoiSX() {
+  const live = useDashboardCharts()
+  const defects = live?.topSxDefects?.length ? live.topSxDefects : TOP_SX_DEFECTS
   const option = useMemo(
     () => ({
       animationDuration: 350,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontSize: 12 } },
-      grid: { top: 24, right: 54, bottom: 30, left: 48 },
+      grid: { top: 24, right: 54, bottom: 30, left: 60 },
       xAxis: {
         type: 'category',
-        data: TOP_SX_DEFECTS.map((d) => d.name),
+        data: defects.map((d) => d.name),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 11, color: '#464c54' },
@@ -467,16 +468,14 @@ export function DashboardTopLoiSX() {
         {
           type: 'value',
           min: 0,
-          max: 30,
-          interval: 5,
           splitLine: { lineStyle: { color: '#eff1f3' } },
-          axisLabel: { fontSize: 11, color: '#464c54' },
+          axisLabel: { fontSize: 11, color: '#464c54', formatter: (v) => fmtVi(v) },
         },
         {
           type: 'value',
-          min: 20,
+          min: 0,
           max: 110,
-          interval: 10,
+          interval: 20,
           splitLine: { show: false },
           axisLabel: {
             fontSize: 11,
@@ -491,8 +490,8 @@ export function DashboardTopLoiSX() {
           type: 'bar',
           barWidth: '56%',
           itemStyle: { color: '#73BF69' },
-          label: { show: true, position: 'top', fontSize: 11, color: '#464c54' },
-          data: TOP_SX_DEFECTS.map((d) => d.qty),
+          label: { show: true, position: 'top', fontSize: 11, color: '#464c54', formatter: (p) => fmtVi(p.value) },
+          data: defects.map((d) => d.qty),
           z: 3,
         },
         {
@@ -511,12 +510,12 @@ export function DashboardTopLoiSX() {
             color: '#464c54',
             formatter: (p) => `${p.value}%`,
           },
-          data: TOP_SX_DEFECTS.map((d) => d.cum),
+          data: defects.map((d) => d.cum),
           z: 2,
         },
       ],
     }),
-    []
+    [defects]
   )
 
   return (

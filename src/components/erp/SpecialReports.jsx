@@ -1,3 +1,4 @@
+import {snapshotMode,warehouseCatalog} from '../../services/api'
 import { useEffect, useMemo, useState } from 'react'
 import { Search, Package, AlertTriangle, CheckCircle2, X, Layers } from 'lucide-react'
 import {capacityPercent} from '../../data/operationsChecks'
@@ -24,10 +25,9 @@ export function WarehouseStatus() {
       localRows('dmday').catch(() => []),
       localRows('dmvitri'),
       warehouseBalances(),
-      localRows('dmlo').catch(() => []),
-      localRows('dmvt').catch(() => []),
+      snapshotMode ? warehouseCatalog() : Promise.all([localRows('dmlo').catch(() => []),localRows('dmvt').catch(() => [])]),
     ])
-      .then(([list, dayList, vitriList, cd13, dmloList, dmvtList]) => {
+      .then(([list, dayList, vitriList, cd13, [dmloList, dmvtList]]) => {
         const activeWh = list
           .filter((w) => String(w.status) === '1')
           .sort((a, b) => String(a.ma_kho || '').localeCompare(String(b.ma_kho || '')))
@@ -336,6 +336,7 @@ export function PriceImportReport(){
   const [query,setQuery]=useState('')
   const [open,setOpen]=useState(false)
   const load=async()=>{
+    if(snapshotMode) return setMessage('Bản sao chưa có lịch sử nhập giá. Chỉ hỗ trợ tải mẫu.')
     try{setHistory(await priceImportHistory())}catch(err){setMessage(err.message)}
   }
   useEffect(()=>{load()},[])
@@ -344,7 +345,7 @@ export function PriceImportReport(){
     <header className="flex flex-wrap items-center gap-4 px-4 py-2 text-[#005e9c] bg-[#e5e5e5]">
       <h1 className="mr-auto text-base">BẢNG KÊ IMPORT GIÁ BÁN ({list.length})</h1>
       <button onClick={()=>downloadCsv('Mau_gia_ban',priceColumns,[])}>Tải mẫu CSV</button>
-      <button onClick={()=>setOpen(true)} className="bg-[#005e9c] text-white px-3 py-1">Nhập Excel / CSV</button>
+      <button disabled={snapshotMode} onClick={()=>setOpen(true)} className="bg-[#005e9c] text-white px-3 py-1">Nhập Excel / CSV</button>
       <button disabled={!list.length} onClick={()=>downloadCsv('Gia_ban',historyColumns,list)}>Xuất bảng kê</button>
       <button onClick={load}>Làm mới</button>
     </header>

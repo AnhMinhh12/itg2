@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import * as echarts from '../dashboardCharts'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import EChart from '../EChart'
+import { useDashboardCharts } from './DashboardDataContext'
 import {
   TimeRangePicker,
   VariableDropdown,
@@ -24,6 +25,13 @@ import { buildMoldCountOption, buildMoldTimeOption } from './DashboardsPart1'
 
 /* #11 Dashboard tồn và tỷ lệ NG kho 33 */
 export function DashboardTYLEKHO33() {
+  const live = useDashboardCharts()
+  const k33 = live?.kho33
+  const periods = k33?.periods?.length ? k33.periods : BCTKHSX_PERIODS
+  const rateArr = k33?.rate?.length ? k33.rate : KHO33_RATE
+  const stockArr = k33?.stock?.length ? k33.stock : KHO33_STOCK
+  const latestArr = k33?.latest?.length ? k33.latest : KHO33_W50
+
   const rateOpt = useMemo(
     () => ({
       animationDuration: 350,
@@ -41,7 +49,7 @@ export function DashboardTYLEKHO33() {
       },
       xAxis: {
         type: 'category',
-        data: BCTKHSX_PERIODS,
+        data: periods,
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 11, color: '#464c54' },
@@ -53,8 +61,6 @@ export function DashboardTYLEKHO33() {
         nameGap: 44,
         nameTextStyle: { fontSize: 11, color: '#464c54' },
         min: 0,
-        max: 0.2,
-        interval: 0.05,
         splitLine: { lineStyle: { color: '#eff1f3' } },
         axisLabel: {
           fontSize: 10.5,
@@ -75,18 +81,18 @@ export function DashboardTYLEKHO33() {
             color: '#464c54',
             formatter: (p) => `${p.value.toFixed(2)}%`,
           },
-          data: KHO33_RATE,
+          data: rateArr,
         },
         {
           name: 'Mục tiêu',
           type: 'line',
           symbol: 'none',
           lineStyle: { color: '#8F3BB8', width: 2 },
-          data: BCTKHSX_PERIODS.map(() => 0),
+          data: periods.map(() => 0),
         },
       ],
     }),
-    []
+    [periods, rateArr]
   )
 
   const stockOpt = useMemo(
@@ -96,7 +102,7 @@ export function DashboardTYLEKHO33() {
       grid: { top: 24, right: 16, bottom: 26, left: 66 },
       xAxis: {
         type: 'category',
-        data: BCTKHSX_PERIODS,
+        data: periods,
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 10.5, color: '#464c54' },
@@ -107,9 +113,7 @@ export function DashboardTYLEKHO33() {
         nameLocation: 'middle',
         nameGap: 50,
         nameTextStyle: { fontSize: 11, color: '#464c54' },
-        min: 10000,
-        max: 40000,
-        interval: 5000,
+        min: 0,
         splitLine: { lineStyle: { color: '#eff1f3' } },
         axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => fmtVi(v) },
       },
@@ -124,14 +128,14 @@ export function DashboardTYLEKHO33() {
             color: '#464c54',
             formatter: (p) => fmtVi(p.value),
           },
-          data: KHO33_STOCK.map((v, i) => ({
+          data: stockArr.map((v, i) => ({
             value: v,
             itemStyle: { color: GF_PALETTE[i % GF_PALETTE.length] },
           })),
         },
       ],
     }),
-    []
+    [periods, stockArr]
   )
 
   const w50Opt = useMemo(
@@ -141,7 +145,7 @@ export function DashboardTYLEKHO33() {
       grid: { top: 24, right: 16, bottom: 26, left: 66 },
       xAxis: {
         type: 'category',
-        data: KHO33_W50.map((d) => d.label),
+        data: latestArr.map((d) => d.label),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 10.5, color: '#464c54' },
@@ -152,9 +156,7 @@ export function DashboardTYLEKHO33() {
         nameLocation: 'middle',
         nameGap: 50,
         nameTextStyle: { fontSize: 11, color: '#464c54' },
-        min: 10000,
-        max: 80000,
-        interval: 10000,
+        min: 0,
         splitLine: { lineStyle: { color: '#eff1f3' } },
         axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => fmtVi(v) },
       },
@@ -169,14 +171,14 @@ export function DashboardTYLEKHO33() {
             color: '#464c54',
             formatter: (p) => fmtVi(p.value),
           },
-          data: KHO33_W50.map((d, i) => ({
+          data: latestArr.map((d, i) => ({
             value: d.value,
             itemStyle: { color: GF_PALETTE[i % GF_PALETTE.length] },
           })),
         },
       ],
     }),
-    []
+    [latestArr]
   )
 
   return (
@@ -212,11 +214,16 @@ export function DashboardTYLEKHO33() {
 
 /* #12 Dashboard Cảnh báo hạn sử dụng */
 export function DashboardHSD() {
+  const live = useDashboardCharts()
   const [sortKey, setSortKey] = useState('stt')
   const [sortAsc, setSortAsc] = useState(true)
+  const hsdRows = live?.hsd?.rows?.length ? live.hsd.rows : HSD_ROWS
+  const expiringCount = live?.hsd ? live.hsd.expiringSoon : 230
+  const expiredCount = live?.hsd ? live.hsd.expired : 83
+  const totalCount = live?.hsd ? live.hsd.total : 313
 
   const sortedRows = useMemo(() => {
-    const copy = [...HSD_ROWS]
+    const copy = [...hsdRows]
     copy.sort((a, b) => {
       const va = a[sortKey]
       const vb = b[sortKey]
@@ -228,7 +235,7 @@ export function DashboardHSD() {
         : String(vb).localeCompare(String(va))
     })
     return copy
-  }, [sortKey, sortAsc])
+  }, [hsdRows, sortKey, sortAsc])
 
   const handleSort = (key) => {
     if (sortKey === key) setSortAsc((s) => !s)
@@ -245,17 +252,17 @@ export function DashboardHSD() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5 lg:w-[87%]">
         <GrafanaCard title="Số mã sắp hết hạn sử dụng" style={{ height: 84 }}>
           <div className="h-full flex items-center justify-center text-[28px] font-medium text-[#e6c200]">
-            230
+            {fmtVi(expiringCount)}
           </div>
         </GrafanaCard>
         <GrafanaCard title="Số mã hết hạn sử dụng" style={{ height: 84 }}>
           <div className="h-full flex items-center justify-center text-[28px] font-medium text-[#c4162a]">
-            83
+            {fmtVi(expiredCount)}
           </div>
         </GrafanaCard>
         <GrafanaCard title="Tổng số lô cảnh báo hạn sử dụng" style={{ height: 84 }}>
           <div className="h-full flex items-center justify-center text-[28px] font-medium text-[#37872d]">
-            313
+            {fmtVi(totalCount)}
           </div>
         </GrafanaCard>
       </div>
@@ -565,14 +572,16 @@ export function DashboardNhaMay() {
 
 /* #14 Dashboard chung toàn nhà máy cho QC */
 export function DashboardNhaMayQC() {
+  const live = useDashboardCharts()
+  const qcDefects = live?.qc?.defects?.length ? live.qc.defects : QC_NG_DEFECTS
   const ngOpt = useMemo(
     () => ({
       animationDuration: 350,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontSize: 12 } },
-      grid: { top: 24, right: 48, bottom: 28, left: 48 },
+      grid: { top: 24, right: 48, bottom: 28, left: 60 },
       xAxis: {
         type: 'category',
-        data: QC_NG_DEFECTS.map((d) => d.name),
+        data: qcDefects.map((d) => d.name),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 10, color: '#464c54', interval: 0 },
@@ -581,16 +590,14 @@ export function DashboardNhaMayQC() {
         {
           type: 'value',
           min: 0,
-          max: 4000,
-          interval: 1000,
           splitLine: { lineStyle: { color: '#eff1f3' } },
           axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => fmtVi(v) },
         },
         {
           type: 'value',
-          min: 50,
+          min: 0,
           max: 100,
-          interval: 10,
+          interval: 20,
           splitLine: { show: false },
           axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => `${v}%` },
         },
@@ -608,7 +615,7 @@ export function DashboardNhaMayQC() {
             color: '#464c54',
             formatter: (p) => fmtVi(p.value),
           },
-          data: QC_NG_DEFECTS.map((d) => d.qty),
+          data: qcDefects.map((d) => d.qty),
         },
         {
           name: 'Tỷ lệ (%)',
@@ -625,11 +632,11 @@ export function DashboardNhaMayQC() {
             color: '#2b6e2f',
             formatter: (p) => `${p.value}%`,
           },
-          data: QC_NG_DEFECTS.map((d) => d.rate),
+          data: qcDefects.map((d) => d.rate),
         },
       ],
     }),
-    []
+    [qcDefects]
   )
 
   const qcPieOpt = useMemo(
@@ -756,17 +763,19 @@ export function DashboardNhaMayQC() {
 
 /* #15 Dashboard SX – Quản lý trọng điểm */
 export function DashboardQLTD() {
-  const moldCountOpt = useMemo(() => buildMoldCountOption(true), [])
-  const moldTimeOpt = useMemo(() => buildMoldTimeOption(12500, 2500, true), [])
+  const live = useDashboardCharts()
+  const defects = live?.topSxDefects?.length ? live.topSxDefects : TOP_SX_DEFECTS
+  const moldCountOpt = useMemo(() => buildMoldCountOption(true, live), [live])
+  const moldTimeOpt = useMemo(() => buildMoldTimeOption(null, null, true, live), [live])
 
   const ngOrangeOpt = useMemo(
     () => ({
       animationDuration: 350,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      grid: { top: 24, right: 20, bottom: 28, left: 44 },
+      grid: { top: 24, right: 20, bottom: 28, left: 60 },
       xAxis: {
         type: 'category',
-        data: TOP_SX_DEFECTS.map((d) => d.name),
+        data: defects.map((d) => d.name),
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 10.5, color: '#464c54' },
@@ -774,21 +783,20 @@ export function DashboardQLTD() {
       yAxis: {
         type: 'value',
         min: 0,
-        max: 120,
-        interval: 20,
         splitLine: { lineStyle: { color: '#eff1f3' } },
+        axisLabel: { fontSize: 10.5, color: '#464c54', formatter: (v) => fmtVi(v) },
       },
       series: [
         {
           type: 'bar',
           barWidth: '52%',
           itemStyle: { color: '#EF843C' },
-          label: { show: true, position: 'top', fontSize: 10.5, color: '#464c54' },
-          data: TOP_SX_DEFECTS.map((d) => d.qty),
+          label: { show: true, position: 'top', fontSize: 10.5, color: '#464c54', formatter: (p) => fmtVi(p.value) },
+          data: defects.map((d) => d.qty),
         },
       ],
     }),
-    []
+    [defects]
   )
 
   const qcEmptyOpt = useMemo(

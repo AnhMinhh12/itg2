@@ -42,6 +42,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const LOCAL_DB_PATH = process.env.ITG_SQLITE_TEST_COPY || path.resolve(__dirname, '..', 'data', '3serp_local.db')
 
 let db = null
+let memStore = null
 let tableIndex = null // lowerName -> { name, columns: [...], colSet: Set }
 let langMap = null    // lower(name) -> Vietnamese caption
 let cmdCache = null
@@ -49,6 +50,11 @@ let listInfoCache = null
 let dmctCache = null
 let reportsCache = null
 let statsCache = null
+
+export function initMetadataFromMemory(store) {
+  memStore = store || null
+  resetLocalCache()
+}
 
 function q(ident) {
   return `"${String(ident).replace(/"/g, '""')}"`
@@ -92,6 +98,10 @@ export function resetLocalCache() {
 
 export function getTableIndex() {
   if (tableIndex) return tableIndex
+  if (memStore?.tableIndex) {
+    tableIndex = memStore.tableIndex
+    return tableIndex
+  }
   const conn = getLocalDb()
   const rows = conn
     .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name`)
@@ -119,6 +129,10 @@ export function getSyncMeta() {
 
 function getStatsMap() {
   if (statsCache) return statsCache
+  if (memStore?.stats) {
+    statsCache = memStore.stats
+    return statsCache
+  }
   const conn = getLocalDb()
   const rows = conn.prepare(`SELECT * FROM _table_stats`).all()
   statsCache = new Map(rows.map((r) => [r.table_name.toLowerCase(), r]))
@@ -127,10 +141,17 @@ function getStatsMap() {
 
 function getLangMap() {
   if (langMap) return langMap
-  const conn = getLocalDb()
   const map = new Map()
   const idx = getTableIndex()
-  if (idx.has('sys_languages_data')) {
+  if (memStore?.langRows) {
+    for (const r of memStore.langRows) {
+      const f = String(r.form || '').trim().toLowerCase()
+      const n = String(r.name || '').trim().toLowerCase()
+      if (f && n) map.set(`${f}::${n}`, String(r.value).trim())
+      if (n && !map.has(`*::${n}`)) map.set(`*::${n}`, String(r.value).trim())
+    }
+  } else if (idx.has('sys_languages_data')) {
+    const conn = getLocalDb()
     const rows = conn.prepare(`SELECT form, name, value FROM sys_languages_data WHERE value IS NOT NULL AND value != ''`).all()
     for (const r of rows) {
       const f = String(r.form || '').trim().toLowerCase()
@@ -477,9 +498,8 @@ function dedupeGridCaptions(cols, formHint) {
 
 function getCommands() {
   if (cmdCache) return cmdCache
-  const conn = getLocalDb()
-  if (!getTableIndex().has('sys_command')) return (cmdCache = [])
-  cmdCache = conn.prepare(`SELECT * FROM sys_command`).all().map((c) => ({
+  const raw = memStore?.commands ?? (getTableIndex().has('sys_command') ? getLocalDb().prepare(`SELECT * FROM sys_command`).all() : [])
+  cmdCache = raw.map((c) => ({
     ...c,
     _normText: normalizeText(c.text),
     _urlLower: String(c.url || '').trim().toLowerCase(),
@@ -491,9 +511,8 @@ function getCommands() {
 
 function getListInfo() {
   if (listInfoCache) return listInfoCache
-  const conn = getLocalDb()
-  if (!getTableIndex().has('sys_listinfo')) return (listInfoCache = [])
-  listInfoCache = conn.prepare(`SELECT * FROM sys_listinfo`).all().map((r) => ({
+  const raw = memStore?.listInfo ?? (getTableIndex().has('sys_listinfo') ? getLocalDb().prepare(`SELECT * FROM sys_listinfo`).all() : [])
+  listInfoCache = raw.map((r) => ({
     ...r,
     _stateLower: String(r.state || '').trim().toLowerCase(),
     _normTitle: normalizeText(r.title),
@@ -503,9 +522,8 @@ function getListInfo() {
 
 function getDmct() {
   if (dmctCache) return dmctCache
-  const conn = getLocalDb()
-  if (!getTableIndex().has('sys_dmct')) return (dmctCache = [])
-  dmctCache = conn.prepare(`SELECT * FROM sys_dmct`).all().map((r) => ({
+  const raw = memStore?.dmct ?? (getTableIndex().has('sys_dmct') ? getLocalDb().prepare(`SELECT * FROM sys_dmct`).all() : [])
+  dmctCache = raw.map((r) => ({
     ...r,
     _mactLower: String(r.ma_ct || '').trim().toLowerCase(),
     _normTitle: normalizeText(r.ten_ct),
@@ -515,9 +533,8 @@ function getDmct() {
 
 function getReports() {
   if (reportsCache) return reportsCache
-  const conn = getLocalDb()
-  if (!getTableIndex().has('sys_reports')) return (reportsCache = [])
-  reportsCache = conn.prepare(`SELECT * FROM sys_reports`).all().map((r) => ({
+  const raw = memStore?.reports ?? (getTableIndex().has('sys_reports') ? getLocalDb().prepare(`SELECT * FROM sys_reports`).all() : [])
+  reportsCache = raw.map((r) => ({
     ...r,
     _stateLower: String(r.state || '').trim().toLowerCase(),
     _normText: normalizeText(r.rep_text || r.rep_title),
@@ -534,21 +551,22 @@ const CENTER_STYLES = new Set([
 ])
 
 function getGridColumns(gridIds, tableInfo, formHint) {
-  const conn = getLocalDb()
   const idx = getTableIndex()
-  if (!idx.has('sys_gridconfig')) return []
+  if (!memStore?.gridConfigByLowerId && !idx.has('sys_gridconfig')) return []
 
   for (const gid of gridIds.filter(Boolean)) {
-    const rows = conn
-      .prepare(
-        `SELECT fieldname, fieldcaption, visible, hidden_yn, width_web, fieldposition, style,
-                frozen_yn, required_yn, editable_yn, footer_total_yn, summary_type,
-                groupheader_yn, grouplevel, grouplength, grouptext, opt_lookup
-         FROM sys_gridconfig
-         WHERE LOWER(gridid) = LOWER(?)
-         ORDER BY CAST(COALESCE(fieldposition, 999) AS INTEGER) ASC`
-      )
-      .all(gid)
+    const rows = memStore?.gridConfigByLowerId
+      ? (memStore.gridConfigByLowerId.get(String(gid).trim().toLowerCase()) || [])
+      : getLocalDb()
+          .prepare(
+            `SELECT fieldname, fieldcaption, visible, hidden_yn, width_web, fieldposition, style,
+                    frozen_yn, required_yn, editable_yn, footer_total_yn, summary_type,
+                    groupheader_yn, grouplevel, grouplength, grouptext, opt_lookup
+             FROM sys_gridconfig
+             WHERE LOWER(gridid) = LOWER(?)
+             ORDER BY CAST(COALESCE(fieldposition, 999) AS INTEGER) ASC`
+          )
+          .all(gid)
 
     const visibleRows = rows.filter((r) => {
       const vis = r.visible === null || r.visible === undefined ? true : Number(r.visible) !== 0
@@ -680,19 +698,21 @@ function displayGrid(gridIds, table, state, columns, voucher = false) {
 
 export function populateGridLabels(meta, rows) {
   if (!meta.displayColumns || !rows.length) return
-  const db = getLocalDb()
   const tables = getTableIndex()
   const colKeys = new Set(meta.displayColumns.map(c => c.key))
-  const statuses = tables.has('sys_status')
-    ? db.prepare('SELECT * FROM sys_status WHERE lower(state)=lower(?)').all(meta.state) : []
-  const transactions = tables.has('sys_dmmagd')
-    ? db.prepare('SELECT ma_gd,ten_gd FROM sys_dmmagd WHERE lower(ma_ct)=lower(?)').all(meta.state) : []
+  const stateLower = String(meta.state || '').toLowerCase()
+  const statuses = memStore?.statuses
+    ? memStore.statuses.filter(s => String(s.state || '').toLowerCase() === stateLower)
+    : (tables.has('sys_status') ? getLocalDb().prepare('SELECT * FROM sys_status WHERE lower(state)=lower(?)').all(meta.state) : [])
+  const transactions = memStore?.dmmagd
+    ? memStore.dmmagd.filter(g => String(g.ma_ct || '').toLowerCase() === stateLower)
+    : (tables.has('sys_dmmagd') ? getLocalDb().prepare('SELECT ma_gd,ten_gd FROM sys_dmmagd WHERE lower(ma_ct)=lower(?)').all(meta.state) : [])
 
   const lookupMap = (tableName, keyCol, valCol, codes) => {
-    if (!codes.length || !tables.has(tableName)) return new Map()
+    if (memStore || !codes.length || !tables.has(tableName)) return new Map()
     const unique = [...new Set(codes)].slice(0, 200)
     const ph = unique.map(() => '?').join(',')
-    const found = db.prepare(`SELECT ${q(keyCol)} AS k, ${q(valCol)} AS v FROM ${q(tableName)} WHERE ${q(keyCol)} IN (${ph})`).all(...unique)
+    const found = getLocalDb().prepare(`SELECT ${q(keyCol)} AS k, ${q(valCol)} AS v FROM ${q(tableName)} WHERE ${q(keyCol)} IN (${ph})`).all(...unique)
     return new Map(found.map(r => [String(r.k).trim(), r.v]))
   }
 
@@ -715,10 +735,11 @@ export function populateGridLabels(meta, rows) {
 }
 
 function getReportParams(stateId) {
-  const db = getLocalDb()
-  if (!stateId || !getTableIndex().has('sys_reportparams')) return []
-  const rows = db.prepare(`SELECT * FROM sys_reportparams WHERE lower(stateid)=lower(?) AND coalesce(show_yn,1)<>0
-    ORDER BY cast("index" as integer),rowid`).all(stateId)
+  if (!stateId || (!memStore?.reportParamsByState && !getTableIndex().has('sys_reportparams'))) return []
+  const rows = memStore?.reportParamsByState
+    ? (memStore.reportParamsByState.get(String(stateId).trim().toLowerCase()) || [])
+    : getLocalDb().prepare(`SELECT * FROM sys_reportparams WHERE lower(stateid)=lower(?) AND coalesce(show_yn,1)<>0
+        ORDER BY cast("index" as integer),rowid`).all(stateId)
   const exact = rows.some(r=>r.stateid===stateId)
   const fields = []
   for (const r of rows) {
@@ -734,17 +755,21 @@ function getReportParams(stateId) {
     if (key === 'cgroup' && stateId === 'InBCTonTheoLo') options = ['Không', 'Có']
     else if (key === 'in_tong_sl' && stateId === 'InBCTHNXT') options = ['Không in dòng tổng cộng', 'In dòng tổng cộng']
     else if (key === 'cgroup' && /^InBC/i.test(stateId)) options = ['Chọn', 'Loại vật tư', ...Array.from({ length: 5 }, (_, i) => 'Nhóm VT ' + (i + 1))]
-    else if (/^c?status/i.test(key) && getTableIndex().has('sys_status')) {
-      const stRows = db.prepare('SELECT DISTINCT statusname FROM sys_status WHERE statusname IS NOT NULL AND trim(statusname) <> \'\' ORDER BY status LIMIT 15').all()
+    else if (/^c?status/i.test(key) && (memStore?.statuses || getTableIndex().has('sys_status'))) {
+      const stRows = memStore?.statuses
+        ? [...new Set(memStore.statuses.map(s => s.statusname).filter(v => v && String(v).trim()))].slice(0, 15).map(statusname => ({ statusname }))
+        : getLocalDb().prepare('SELECT DISTINCT statusname FROM sys_status WHERE statusname IS NOT NULL AND trim(statusname) <> \'\' ORDER BY status LIMIT 15').all()
       options = ['Tất cả', ...stRows.map(s => s.statusname)]
-    } else if (/^c?(ma_gd|giaodich)/i.test(key) && getTableIndex().has('sys_dmmagd')) {
-      const gdRows = db.prepare('SELECT DISTINCT ten_gd FROM sys_dmmagd WHERE ten_gd IS NOT NULL AND trim(ten_gd) <> \'\' LIMIT 15').all()
+    } else if (/^c?(ma_gd|giaodich)/i.test(key) && (memStore?.dmmagd || getTableIndex().has('sys_dmmagd'))) {
+      const gdRows = memStore?.dmmagd
+        ? [...new Set(memStore.dmmagd.map(g => g.ten_gd).filter(v => v && String(v).trim()))].slice(0, 15).map(ten_gd => ({ ten_gd }))
+        : getLocalDb().prepare('SELECT DISTINCT ten_gd FROM sys_dmmagd WHERE ten_gd IS NOT NULL AND trim(ten_gd) <> \'\' LIMIT 15').all()
       options = ['Tất cả', ...gdRows.map(g => g.ten_gd)]
-    } else if (/^c?ma_nt$/i.test(key) && getTableIndex().has('dmnt')) {
-      const ntRows = db.prepare('SELECT ma_nt FROM dmnt ORDER BY ma_nt').all()
+    } else if (/^c?ma_nt$/i.test(key) && (memStore?.dmnt || getTableIndex().has('dmnt'))) {
+      const ntRows = memStore?.dmnt || getLocalDb().prepare('SELECT ma_nt FROM dmnt ORDER BY ma_nt').all()
       options = ['Tất cả', ...ntRows.map(n => n.ma_nt)]
-    } else if (/^c?(ma_ca|ca)$/i.test(key) && getTableIndex().has('dmca')) {
-      const caRows = db.prepare('SELECT ten_ca FROM dmca ORDER BY ma_ca').all()
+    } else if (/^c?(ma_ca|ca)$/i.test(key) && (memStore?.dmca || getTableIndex().has('dmca'))) {
+      const caRows = memStore?.dmca || getLocalDb().prepare('SELECT ten_ca FROM dmca ORDER BY ma_ca').all()
       options = ['Tất cả', ...caRows.map(c => c.ten_ca)]
     } else if (/^cgroup/i.test(key)) {
       options = ['Không nhóm', 'Mã vật tư', 'Khách hàng', 'Kho', 'Nhóm VT 1', 'Nhóm VT 2']
@@ -764,7 +789,11 @@ function getReportParams(stateId) {
     fields.splice(fields.findIndex(f=>f.key===before),0,item)
   }
   if(stateId==='SOBKLenhGiaoHang') moveBefore('dto_gh','cso_ct')
-  if(stateId==='InBKNhap') moveBefore('cma_gd','cgroup_yn')
+  if(stateId==='InBKNhap') {
+    moveBefore('cma_gd','cgroup_yn')
+    moveBefore('ctk_vt','cma_vv')
+  }
+  if(stateId==='InTHNhap') moveBefore('cma_vv','ctk_vt')
   if(stateId==='InTHXuat') moveBefore('cnh_vt7','ctk_vt')
   if(stateId==='InTHNhap') moveBefore('cma_ct','cma_dvcs')
   if (stateId==='SOBC2ChiTieu' && fields.filter(f=>f.key==='cgroup').length===1) {
@@ -775,8 +804,11 @@ function getReportParams(stateId) {
 }
 
 function searchParams(code) {
-  return getLocalDb().prepare(`SELECT * FROM sys_advance_search_params
-    WHERE stateid=? AND show_yn=1 ORDER BY ph_yn DESC, "index"`).all(code).map(r=>{
+  const rows = memStore?.advSearchByState
+    ? (memStore.advSearchByState.get(code) || [])
+    : getLocalDb().prepare(`SELECT * FROM sys_advance_search_params
+        WHERE stateid=? AND show_yn=1 ORDER BY ph_yn DESC, "index"`).all(code)
+  return rows.map(r=>{
     const key = r.column_name
     const column = r.column_compare || key
     const range = /^(ngay_ct|so_ct|t_so_luong|t_tien|t_tt)[12]$/.test(key)
@@ -1221,7 +1253,7 @@ export function deleteLocalRows(tableName, ids = []) {
 }
 
 // Store form-only fields and editable line grids separately from the sampled production schema.
-function formTable(route) {
+export function formTable(route) {
   const base = productionRoutes.find(entry => entry[3] === route && entry[4] === 'voucher')
   const mes = mesVoucherRoutes.has(route)
   if ((!base && !mes) || route === '/SO/ChiThiLoXuat') throw new Error('Chứng từ không hợp lệ')
@@ -1244,7 +1276,7 @@ export function readVoucher(route, id, preview) {
   const {table, columns} = formTable(route)
   const code=route.split('/').pop()
   const gridCode=code==='DX2'?'HDA':code
-  const config=getLocalDb().prepare('SELECT gridid_list FROM sys_dmct WHERE ma_ct=?').get(gridCode)
+  const config = getDmct().find((d) => String(d.ma_ct || '').trim() === gridCode)
   const grids=String(config?.gridid_list||'').split(',').filter(Boolean).map(grid=>{
     const names=new Set()
     const cols=getGridColumns([grid],null,grid).map(c=>{
@@ -1567,7 +1599,7 @@ export function readQualityDecisions() {
   return exists ? db.prepare('SELECT * FROM _local_oqc').all() : []
 }
 
-const qualitySearch = {
+export const qualitySearch = {
   expiry: { table: 'dmlo', fields: ['ma_vt', 'ma_lo', 'ma_kho', 'ma_kh', 'ma_lo_ncc'], date: 'ngay_hhsd' },
   oqc: { table: 'intem_log', fields: ['id_tem', 'ma_kho'], date: 'date0' },
 }
@@ -1731,7 +1763,7 @@ export const logoutUser = (token) => logoutLocalUser(getLocalDb(), token)
 export const changePassword = (token, body) => changeLocalPassword(getLocalDb(), token, body)
 export const getUsers = () => listLocalUsers(getLocalDb())
 
-const reportDate = value => {
+export const reportDate = value => {
   if (!value) return ''
   const text = String(value).trim()
   const parts = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text)

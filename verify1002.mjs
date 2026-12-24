@@ -68,7 +68,7 @@ process.env.ITG_SQLITE_TEST_COPY=target
 const {LOCAL_DB_PATH,getLocalDb,resolvePageMetadata,saveVoucher,readVoucher,deleteLocalRows,applyQualityAction,readQualityDecisions,queryQualityRows,importLocalGrid,findLocalCarton}=await import('./backend/src/localDb.js')
 assert.equal(LOCAL_DB_PATH,target)
 try {
-  assert.equal(ERP_SEARCH.filter(page=>page.route !== MES_INVENTORY_ROUTE).length,121)
+  assert.equal(ERP_SEARCH.filter(page=>page.route !== MES_INVENTORY_ROUTE).length,122)
   assert.equal(new Set(ERP_SEARCH.map(p=>p.route)).size,ERP_SEARCH.length)
   let matched=0
   for(const page of ERP_SEARCH) {
@@ -159,7 +159,7 @@ try {
   console.log('SQLite copy: CRUD passed',Object.keys(byParent).length)
   assert.equal(MES_SEARCH.filter(page=>page.sourceRoute).length,78)
   assert.equal(new Set(MES_SEARCH.map(page=>page.route)).size,MES_SEARCH.length)
-  assert(MES_SEARCH.some(page=>page.route===PRODUCTION_ROUTE))
+  assert(!MES_SEARCH.some(page=>page.route===PRODUCTION_ROUTE)) // shortcut stays reachable by direct URL only, menu mirrors 1002
   for (const page of MES_SEARCH) {
     assert.equal(MES_PAGE_MAP[page.route]?.sourceRoute,page.sourceRoute)
     if (page.kind==='report') assert(resolvePageMetadata(page).filters?.length,page.route)

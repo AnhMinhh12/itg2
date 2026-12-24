@@ -558,7 +558,7 @@ export const ERP_NAV = ERP_MODULES.filter(m => ['SO','PO','IN','NMD','DOC'].incl
     groups.get(group).items.push(page)
     ERP_PAGE_MAP[route] = page
   }
-  return {...mod, entries: [...(mod.code === 'IN' ? [mesInventoryPage] : []),
+  return {...mod, entries: [
     ...groups.values(), ...mod.entries.filter(e => e.type === 'direct')]}
 })
 export const ERP_SEARCH = ERP_NAV.flatMap(mod => mod.entries.flatMap(e => e.items || [e]))

@@ -83,6 +83,7 @@ export default [
   ["IN","Báo cáo","Tổng hợp hàng nhập kho","/IN/Report/InTHNhap","report"],
   ["IN","Báo cáo","Tổng hợp hàng xuất kho","/IN/Report/InTHXuat","report"],
   ["IN","Báo cáo","Thẻ kho/Sổ chi tiết vật tư","/IN/Report/InSO1","report"],
+  ["IN","Báo cáo","Báo cáo tồn kho theo thời gian","/IN/Report/INBCTonTheoThoiGian","report"],
   ["IN","Báo cáo","Báo cáo tồn kho","/IN/Report/InBCTonKho","report"],
   ["IN","Báo cáo","Báo cáo tồn theo kho","/IN/Report/InBCTonTheoKho","report"],
   ["IN","Báo cáo","Tổng hợp nhập xuất tồn","/IN/Report/InBCTHNXT","report"],

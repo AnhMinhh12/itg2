@@ -7,14 +7,14 @@ import DateInput from './DateInput'
 
 const topCols = [
   { key: 'line_code', label: 'Mã dây chuyền', width: 140 },
-  { key: 'oi_id1', label: 'Phiên 1', width: 190 },
+  { key: 'oi_id1', label: 'Phiên làm việc 1', width: 190 },
   { key: 'end_date', label: 'Ngày kết thúc', width: 130, align: 'center', format: 'FORMAT_DATE_GRID' },
   { key: 'end_time', label: 'Giờ kết thúc', width: 110, align: 'center', format: 'FORMAT_TIME' },
-  { key: 'oi_id2', label: 'Phiên 2', width: 190 },
+  { key: 'oi_id2', label: 'Phiên làm việc 2', width: 190 },
   { key: 'start_date', label: 'Ngày bắt đầu', width: 130, align: 'center', format: 'FORMAT_DATE_GRID' },
   { key: 'start_time', label: 'Giờ bắt đầu', width: 110, align: 'center', format: 'FORMAT_TIME' },
-  { key: 'tg_dung', label: 'TG dừng', width: 110, align: 'right', format: 'FORMAT_SL' },
-  { key: 'tg_phan_bo', label: 'TG phân bổ', width: 110, align: 'right', format: 'FORMAT_SL' },
+  { key: 'tg_dung', label: 'Thời gian dừng giữa 2 phiên(phút)', width: 110, align: 'right', format: 'FORMAT_SL' },
+  { key: 'tg_phan_bo', label: 'TG đã phân bổ', width: 110, align: 'right', format: 'FORMAT_SL' },
   { key: 'statusname', label: 'Trạng thái', width: 160 },
 ]
 
@@ -29,6 +29,8 @@ function diffMinutes(startDate, startTime, endDate, endTime) {
 export default function StopLineAllocation() {
   const [rawRows, setRawRows] = useState([])
   const [reasons, setReasons] = useState({})
+  const [sessionFilter, setSessionFilter] = useState('')
+  const [statusFilter, setStatusFilter] = useState('')
   const [lineFilter, setLineFilter] = useState('')
   const [fromDate, setFromDate] = useState('')
   const [toDate, setToDate] = useState('')
@@ -67,6 +69,8 @@ export default function StopLineAllocation() {
     for (const r of rawRows) {
       const line = String(r.line_code || '').trim()
       const dateStr = String(r.start_date || '').slice(0, 10)
+      if (sessionFilter && !String(r.oi_id1 || '').includes(sessionFilter.trim())) continue
+      if (statusFilter && (r.status || 'Đã phân bổ') !== statusFilter) continue
       if (lineFilter && !line.toLowerCase().includes(lineFilter.trim().toLowerCase())) continue
       if (fromDate && dateStr && dateStr < fromDate) continue
       if (toDate && dateStr && dateStr > toDate) continue
@@ -94,7 +98,7 @@ export default function StopLineAllocation() {
       g.items.push(r)
     }
     return [...groups.values()]
-  }, [rawRows, lineFilter, fromDate, toDate])
+  }, [rawRows, lineFilter, fromDate, toDate, sessionFilter, statusFilter])
 
   useEffect(() => {
     if (!masterRows.length) {
@@ -207,15 +211,24 @@ export default function StopLineAllocation() {
 
       {/* Filter bar */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3 px-3 py-2 bg-[#fafafa] border-b border-[#d5dbe1] shrink-0">
-        <label className="block">Từ ngày
+        <label className="block">Ngày kết thúc từ ngày
           <span className="block mt-0.5"><DateInput value={fromDate} onChange={setFromDate} /></span>
         </label>
-        <label className="block">Đến ngày
+        <label className="block">Ngày kết thúc đến ngày
           <span className="block mt-0.5"><DateInput value={toDate} onChange={setToDate} /></span>
+        </label>
+        <label className="block">Phiên làm việc 1
+          <input value={sessionFilter} onChange={e=>setSessionFilter(e.target.value)} className="mt-0.5 block w-full h-[27px] border border-[#cfd6dc] px-2"/>
         </label>
         <label className="block">Mã dây chuyền
           <input type="text" value={lineFilter} onChange={e => setLineFilter(e.target.value)} placeholder="VD: DUC-0025"
             className="mt-0.5 block w-full h-[27px] border border-[#cfd6dc] bg-white px-2 outline-none" />
+        </label>
+        <label className="block">Trạng thái
+          <select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} className="mt-0.5 block w-full h-[27px] border border-[#cfd6dc] px-2">
+            <option value="">Tất cả</option>
+            {[...new Set(rawRows.map(r=>r.status || 'Đã phân bổ'))].map(value=><option key={value}>{value}</option>)}
+          </select>
         </label>
         <div className="flex items-end gap-2">
           <button type="button" onClick={load}
@@ -231,7 +244,7 @@ export default function StopLineAllocation() {
         <table className="border-collapse min-w-full">
           <thead className="sticky top-0 z-10 bg-[#f4f6f8] border-b border-[#d5dbe1]">
             <tr>
-              <th className="w-10 py-1.5 px-2 border-r border-[#e1e5ea] text-center">Chọn</th>
+              <th className="w-10 py-1.5 px-2 border-r border-[#e1e5ea] text-center" aria-label="Chọn"></th>
               <th className="w-10 py-1.5 px-2 border-r border-[#e1e5ea] text-center">STT</th>
               {topCols.map(c => (
                 <th key={c.key} style={{ minWidth: c.width }} className="py-1.5 px-2 border-r border-[#e1e5ea] text-center font-semibold text-[12.5px]">
@@ -276,24 +289,26 @@ export default function StopLineAllocation() {
         <table className="border-collapse min-w-full">
           <thead className="sticky top-0 z-10 bg-[#f4f6f8] border-b border-[#d5dbe1]">
             <tr>
+              <th className="w-10">#</th>
               <th className="w-10 py-1.5 px-2 border-r border-[#e1e5ea] text-center">
                 <button type="button" title="Thêm dòng phân bổ" onClick={addDetailRow} disabled={!activeMaster} className="text-[#005e9c] cursor-pointer disabled:opacity-40">
                   <Plus size={15} />
                 </button>
               </th>
               <th className="min-w-[130px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Mã dây chuyền</th>
-              <th className="min-w-[140px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Mã lỗi</th>
-              <th className="min-w-[220px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Tên lỗi</th>
+              <th className="min-w-[140px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Mã nguyên nhân</th>
+              <th className="min-w-[220px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Tên nguyên nhân</th>
               <th className="min-w-[135px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Ngày bắt đầu <span className="text-red-600">*</span></th>
               <th className="min-w-[115px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Giờ bắt đầu <span className="text-red-600">*</span></th>
               <th className="min-w-[135px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Ngày kết thúc</th>
               <th className="min-w-[115px] py-1.5 px-2 border-r border-[#e1e5ea] text-center">Giờ kết thúc</th>
-              <th className="min-w-[100px] py-1.5 px-2 text-center">TG dừng</th>
+              <th className="min-w-[100px] py-1.5 px-2 text-center">Thời gian dừng giữa 2 phiên(phút)</th>
             </tr>
           </thead>
           <tbody>
             {draftDetails.map((row, idx) => (
               <tr key={idx} className="border-b border-[#e5e8ec]">
+                <td className="text-center">{idx+1}</td>
                 <td className="border-r border-[#ebeff3] text-center">
                   <button type="button" title="Xóa dòng" onClick={() => setDraftDetails(prev => prev.filter((_, i) => i !== idx))} className="text-red-600 cursor-pointer">
                     <Trash2 size={14} />

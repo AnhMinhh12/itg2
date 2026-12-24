@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { RotateCw, Save, Plus, Play, Pause, CheckCircle2, Search, FileDown, AlertTriangle } from 'lucide-react'
 import {checkParamDeviation, setupStandard, matchesSetup} from '../../data/operationsChecks'
-import { localRows, saveLocalBatch } from '../../services/api'
+import { localRows, saveLocalBatch, snapshotMode, firstTablePage } from '../../services/api'
 import { formatCellValue } from './gridFormat'
 import Lookup from './Lookup'
 import DateInput from './DateInput'
@@ -125,28 +125,30 @@ export default function MoldSetupWorkspace({ mode }) {
   async function load(preferredId) {
     setBusy(true)
     try {
-      const molds = await localRows('dmhosokhuon').catch(() => [])
+      // The full snapshot has over 100,000 records. Keep this form bounded.
+      const read = snapshotMode ? firstTablePage : localRows
+      const molds = await read('dmhosokhuon').catch(() => [])
       const mMap = {}
       for (const m of molds) if (m.ma_khuon) mMap[String(m.ma_khuon).trim()] = m
       setMoldProfiles(mMap)
 
       if (isMold) {
         const [main, pauseList] = await Promise.all([
-          localRows('mes_oi_van_hanh_khuon'),
-          localRows('mes_oi_van_hanh_khuon_pause'),
+          read('mes_oi_van_hanh_khuon'),
+          read('mes_oi_van_hanh_khuon_pause'),
         ])
         setRecords(main)
         setPauses(pauseList)
         if (main.length) selectRecord(main.find(r=>r.id===(preferredId||activeId)) || main[0], [])
       } else {
         const [main, pauseList, nvls, params, dmvt, dkepCt, dkepNvl] = await Promise.all([
-          localRows('mes_oi_setup_may'),
-          localRows('mes_oi_setup_may_pause'),
-          localRows('mes_oi_setup_may_nvl'),
-          localRows('mes_oi_setup_may_ct'),
-          localRows('dmvt'),
-          localRows('dmdieukienepct').catch(() => []),
-          localRows('dmdieukienep_nvl').catch(() => []),
+          read('mes_oi_setup_may'),
+          read('mes_oi_setup_may_pause'),
+          read('mes_oi_setup_may_nvl'),
+          read('mes_oi_setup_may_ct'),
+          read('dmvt'),
+          read('dmdieukienepct').catch(() => []),
+          read('dmdieukienep_nvl').catch(() => []),
         ])
         const vtMap = {}
         for (const v of dmvt) if (v.ma_vt) vtMap[String(v.ma_vt).trim()] = v
@@ -247,6 +249,7 @@ export default function MoldSetupWorkspace({ mode }) {
   }
 
   async function save(statusOverride) {
+    if (snapshotMode) return
     const table = isMold ? 'mes_oi_van_hanh_khuon' : 'mes_oi_setup_may'
     if (!form.machine_code) return setMessage('Vui lòng nhập hoặc chọn Mã máy.')
     setBusy(true)
@@ -338,6 +341,7 @@ export default function MoldSetupWorkspace({ mode }) {
 
   return (
     <div className="flex flex-col h-[calc(100vh-45px)] bg-white text-[13px] text-[#333]">
+      {snapshotMode && <p role="status" className="px-3 bg-amber-50">Chế độ xem · tối đa 200 dòng mỗi bảng. Chưa hỗ trợ lưu từ biểu mẫu này.</p>}
       <header className="h-[43px] bg-[#ddd] border-b border-[#d5dbe1] px-2 flex items-center justify-between shrink-0 gap-2">
         <h1 className="text-[15.5px] font-normal uppercase text-[#005e9c] truncate">
           {isMold ? `CHỨC NĂNG LÊN KHUÔN (${records.length})` : `CHỨC NĂNG SETUP, VẬN HÀNH MÁY (${records.length})`}
@@ -349,16 +353,16 @@ export default function MoldSetupWorkspace({ mode }) {
           <button type="button" onClick={newRecord} className="h-7 px-2.5 bg-white border border-[#005e9c] text-[#005e9c] inline-flex items-center gap-1 cursor-pointer">
             <Plus size={14} /> Thêm mới
           </button>
-          <button type="button" disabled={busy} onClick={() => save(isMold ? 'Đang lên khuôn' : 'Đang setup')} className="h-7 px-2.5 bg-[#005e9c] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
+          <button type="button" disabled={busy || snapshotMode} onClick={() => save(isMold ? 'Đang lên khuôn' : 'Đang setup')} className="h-7 px-2.5 bg-[#005e9c] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
             <Play size={13} /> Bắt đầu
           </button>
-          <button type="button" disabled={busy} onClick={recordPause} className="h-7 px-2.5 bg-[#e67e22] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
+          <button type="button" disabled={busy || snapshotMode} onClick={recordPause} className="h-7 px-2.5 bg-[#e67e22] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
             <Pause size={13} /> Tạm dừng
           </button>
-          <button type="button" disabled={busy} onClick={() => save('Hoàn thành')} className="h-7 px-2.5 bg-[#2e7d32] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
+          <button type="button" disabled={busy || snapshotMode} onClick={() => save('Hoàn thành')} className="h-7 px-2.5 bg-[#2e7d32] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
             <CheckCircle2 size={14} /> Hoàn thành
           </button>
-          <button type="button" disabled={busy} onClick={() => save()} className="h-7 px-2.5 bg-[#005e9c] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
+          <button type="button" disabled={busy || snapshotMode} onClick={() => save()} className="h-7 px-2.5 bg-[#005e9c] text-white inline-flex items-center gap-1 cursor-pointer disabled:opacity-50">
             <Save size={14} /> Lưu
           </button>
           <button type="button" title="Làm mới" onClick={()=>load()} className="w-8 h-8 inline-flex items-center justify-center text-[#005e9c] hover:bg-[#d5e3f0] cursor-pointer">
@@ -393,17 +397,20 @@ export default function MoldSetupWorkspace({ mode }) {
                 </label>
                 {field('ma_khuon_xuong', 'Mã khuôn xuống', { lookupKey: true })}
                 {field('ma_khuon_len', 'Mã khuôn lên', { lookupKey: true })}
+                <details className="col-span-full"><summary>Thông tin bổ sung</summary>
+                <div className="grid grid-cols-3 gap-2">
                 {field('machine_code', 'Mã máy', { required: true, lookupKey: true })}
                 {field('station_code', 'Mã trạm', { lookupKey: true })}
                 {field('create_date', 'Ngày bắt đầu', { type: 'date' })}
                 {field('create_time', 'Giờ bắt đầu')}
                 {field('end_date', 'Ngày kết thúc', { type: 'date' })}
                 {field('end_time', 'Giờ kết thúc')}
+                </div></details>
               </div>
             ) : (
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-2">
                 {field('machine_code', 'Mã dây chuyền', { required: true, lookupKey: true })}
-                {field('mes_scheduling_code', 'Phiên bản / Số W/O', { required: true, lookupKey: true })}
+                {field('mes_scheduling_code', 'Phiên bản', { required: true, lookupKey: true })}
                 {field('employee_code', 'Nhân viên kỹ thuật thực hiện', { required: true, lookupKey: true })}
                 {field('ma_sp', 'Mã sản phẩm', { lookupKey: true })}
                 {field('ma_khuon', 'Mã khuôn', { required: true, lookupKey: true })}
@@ -433,9 +440,12 @@ export default function MoldSetupWorkspace({ mode }) {
                     <option value="Đã kết thúc">Đã kết thúc</option>
                   </select>
                 </label>
+                <details className="col-span-full"><summary>Thông tin bổ sung</summary>
+                <div className="grid grid-cols-3 gap-2">
                 {field('ty_le_nhua', 'Tỷ lệ nhựa')}
                 {field('create_date', 'Ngày bắt đầu', { type: 'date' })}
                 {field('create_time', 'Giờ bắt đầu')}
+                </div></details>
               </div>
             )}
           </div>
@@ -446,7 +456,7 @@ export default function MoldSetupWorkspace({ mode }) {
             <span className="font-semibold text-[#005e9c]">Sự cố phát sinh</span>
             <button
               type="button"
-              disabled={busy}
+              disabled={busy || snapshotMode}
               onClick={recordPause}
               className="h-6 px-3 bg-[#005e9c] hover:bg-[#004c7e] text-white text-[12px] cursor-pointer disabled:opacity-50"
             >
@@ -455,8 +465,9 @@ export default function MoldSetupWorkspace({ mode }) {
           </div>
           <div className="p-2.5 grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-2">
             {field('error_code', 'Nguyên nhân tạm dừng', { required: true, lookupKey: { lookup: ['dmnndungmay', 'ma_loi', 'ten_loi'] } })}
+            {!isMold && field('pa_xu_ly', 'Phương án xử lý', { required: true })}
             {field('ma_nv_xu_ly', 'Mã nhân viên kỹ thuật xử lý', { required: true, lookupKey: true })}
-            {field('pa_xu_ly', 'Phương án xử lý', { required: true })}
+            {isMold && field('pa_xu_ly', 'Phương án xử lý', { required: true })}
             {field('ghi_chu_error', 'Ghi chú')}
           </div>
         </div>
@@ -735,7 +746,7 @@ export default function MoldSetupWorkspace({ mode }) {
                       <td className="py-1 px-2 border-r border-[#ebeff3] text-center">{formatCellValue(r.end_time, { format: 'FORMAT_TIME' })}</td>
                       <td className="py-1 px-2 border-r border-[#ebeff3]">{r.kq_len_khuon}</td>
                       <td className="py-1 px-2">{r.status}</td>
-                    </>
+              </>
                   ) : (
                     <>
                       <td className="py-1 px-2 border-r border-[#ebeff3]">{r.ma_khuon}</td>

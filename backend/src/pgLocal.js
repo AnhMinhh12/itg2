@@ -25,7 +25,10 @@ export function getLocalPgPool() {
       max: 10,
       connectionTimeoutMillis: 2500,
       idleTimeoutMillis: 30000,
-      statement_timeout: 15000,
+      statement_timeout: process.env.ITG_SNAPSHOT === '1' ? 60000 : 15000,
+      ...(process.env.ITG_SNAPSHOT === '1' && {types: {
+        getTypeParser: (oid,format) => oid === 1082 ? value => value : pg.types.getTypeParser(oid,format)
+      }}),
     })
   }
   return localPgPool
@@ -90,8 +93,15 @@ export async function callLocalPgFunction(name, args = []) {
   }
   const params = Array.isArray(args) ? args : [args]
   const placeholders = params.map((_, i) => `$${i + 1}`).join(', ')
-  const { rows } = await pool.query(`SELECT * FROM public."${exists[0].proname}"(${placeholders})`, params)
-  return { ok: true, function: exists[0].proname, count: rows.length, rows }
+  const client = await pool.connect()
+  try {
+    await client.query('DISCARD TEMP')
+    const { rows } = await client.query(`SELECT * FROM public."${exists[0].proname}"(${placeholders})`, params)
+    return { ok: true, function: exists[0].proname, count: rows.length, rows }
+  } finally {
+    await client.query('DISCARD TEMP').catch(() => {})
+    client.release()
+  }
 }
 
 function toIsoDate(val) {
@@ -123,13 +133,30 @@ async function getSingleTextArgFunctions() {
  * Attempts to execute a 3SERP / 3SMES report using its genuine exported PL/pgSQL function
  * in local PostgreSQL. Returns null if PostgreSQL is offline or no matching function exists.
  */
-export async function tryRunPgReport({ route = '', repMeta, values = {}, requestedPage = 1, template = '' } = {}) {
-  if (!repMeta?.found || repMeta.kind !== 'report') return null
+export async function tryRunPgReport({ route = '', repMeta, values = {}, requestedPage = 1, requestedLimit = 100, exportAll = false, template = '' } = {}) {
+  function unavailable(reason, error) {
+    if (process.env.ITG_SNAPSHOT !== '1') return null
+    const code = error?.code || reason
+    const messages = {
+      metadata: 'Thiếu cấu hình báo cáo.',
+      routine: 'Chưa nối được hàm báo cáo.',
+      connection: 'Không kết nối được cơ sở dữ liệu.',
+      '42501': 'Tài khoản báo cáo thiếu quyền truy cập đối tượng phụ thuộc.',
+      '57014': 'Truy vấn bị hủy hoặc quá thời gian chờ.',
+      '3F000': 'Thiếu schema phụ thuộc trên bản sao.',
+      '22007': 'Giá trị ngày hoặc giờ không hợp lệ.',
+      '22P02': 'Không chuyển được kiểu dữ liệu trong hàm báo cáo.',
+    }
+    const status = reason === 'connection' ? 503 : code === '57014' ? 504 : 422
+    console.warn('report unavailable', {route, reason, code})
+    throw Object.assign(new Error((messages[code] || messages[reason] || 'Lỗi chạy báo cáo.') + ' (' + code + ')'), { status })
+  }
+  if (!repMeta?.found || repMeta.kind !== 'report') return unavailable('metadata')
   let fnMap
   try {
     fnMap = await getSingleTextArgFunctions()
-  } catch {
-    return null // Local PostgreSQL not reachable; let caller fallback cleanly to SQLite
+  } catch (error) {
+    return unavailable('connection', error)
   }
 
   const activeTpl =
@@ -166,7 +193,7 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     state,
     gridId,
     gridId.replace(/\d+$/, ''),
-    lastSeg,
+    process.env.ITG_SNAPSHOT === '1' ? null : lastSeg,
     state.replace(/^mes/i, ''),
     state.replace(/^mf/i, ''),
     'mes' + state,
@@ -182,20 +209,27 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
       break
     }
   }
-  if (!matchedFn) return null
+  if (!matchedFn) return unavailable('routine')
 
-  const page = Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : Number(requestedPage) || 1)
-  const limit = 100
+  const MAX_EXPORT_LIMIT = 50000
+  const page = exportAll ? 1 : Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : Number(requestedPage) || 1)
+  const rawLimit = Number(requestedLimit) || 100
+  const limit = exportAll ? MAX_EXPORT_LIMIT : Math.min(Math.max(1, rawLimit), 1000)
   const offset = (page - 1) * limit
 
   const normalized = {}
   for (const [k, v] of Object.entries(values || {})) {
-    if (v === 'Tất cả' || v === 'Chọn') {
-      normalized[k] = ''
+    if (v === null || v === undefined || v === 'Tất cả' || v === 'Chọn') continue
+    if (k === 'keyword') {
+      const kw = String(v).trim().replaceAll("'", "''")
+      if (kw === '') continue
+      normalized[k] = kw
     } else if (typeof v === 'string') {
-      normalized[k] = toIsoDate(v)
+      const cleaned = toIsoDate(v)
+      if (cleaned === '') continue
+      normalized[k] = cleaned
     } else {
-      normalized[k] = v ?? ''
+      normalized[k] = v
     }
   }
 
@@ -215,6 +249,22 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     cgroup_yn: '0',
     cgroup: '',
     cloai_phieu: '0',
+    cloai_bc: '0',
+    cloai_kho: '0',
+    cloai_tem: '0',
+    cloai_chithi: '0',
+    ckieu_fc: '0',
+    status_fc: '1',
+    cempty_yn: '1',
+    cnam: String(new Date().getFullYear()),
+    cthang1: '01',
+    cthang2: '12',
+    index: String(page - 1),
+    cshow_all_yn: '1',
+    cnguon: '0',
+    ccap: '0',
+    cty_le: '0',
+    cstatus: '',
     cma_kho: '',
     cma_vt: '',
     cma_kh: '',
@@ -225,22 +275,6 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     cnh_vt1: '', cnh_vt2: '', cnh_vt3: '', cnh_vt4: '', cnh_vt5: '', cnh_vt6: '', cnh_vt7: '',
     cnhom_vt1: '', cnhom_vt2: '', cnhom_vt3: '', cnhom_vt4: '', cnhom_vt5: '', cnhom_vt6: '',
     in_tong_sl: '1',
-    cloai_bc: '0',
-    cloai_kho: '0',
-    cloai_tem: '0',
-    cloai_chithi: '0',
-    ckieu_fc: '0',
-    status_fc: '1',
-    cempty_yn: '1',
-    cnam: '2025',
-    cthang1: '01',
-    cthang2: '12',
-    index: String(offset),
-    cshow_all_yn: '1',
-    cnguon: '0',
-    ccap: '0',
-    cty_le: '0',
-    cstatus: '',
     ...normalized,
     mau_bc: repId,
     gridid: gridId || state,
@@ -289,7 +323,7 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
       engine: 'postgresql',
       pgFunction: matchedFn,
     }
-  } catch {
-    return null
+  } catch (error) {
+    return unavailable('execution', error)
   }
 }

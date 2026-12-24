@@ -15,10 +15,23 @@ if (!fs.existsSync(schemaPath)) {
   process.exit(1)
 }
 
+// Windows SE Asia Standard Time. Reverse sync-to-local's toISOString()
+// for wall-clock fields, including 0001-01-01 serialized in UTC year 0000.
+const sourceClock = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: process.env.ITG_SOURCE_TZ || 'Asia/Bangkok',
+  dateStyle: 'short', timeStyle: 'medium',
+})
+
 function coerceForPg(val, colMeta) {
   if (val === null || val === undefined) return null
   const dt = colMeta.dataType
   const udt = colMeta.udtName
+
+  if ((dt === 'date' || dt === 'timestamp without time zone') &&
+      typeof val === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(val)) {
+    const local = sourceClock.format(new Date(val)).padStart(19, '0')
+    return dt === 'date' ? local.slice(0, 10) : local + val.slice(-5, -1)
+  }
 
   const isText =
     dt === 'character varying' ||

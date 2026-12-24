@@ -22,15 +22,15 @@ const grids = {
     '#|Mã vật tư|Mã lô *|Tồn|Số lượng *|Ngày nhập'],
 }
 
-function ProductionGrid({ layout, title, rows = [], onAdd, onChange, onRemove }) {
+function ProductionGrid({ layout, title, blankNumber, rows = [], onAdd, onChange, onRemove }) {
   const cols = layout.split('|')
   const editable = Boolean(onChange)
   return <div className="overflow-x-auto gf-scroll border-b border-[#ccc] min-h-32">
     <table aria-label={title} className="min-w-full border-collapse text-[13px]">
       <thead><tr className="bg-[#f4f4f4]">
-        {cols.map(label => <th key={label}
+        {cols.map((label,i) => <th key={i}
           className="whitespace-nowrap border border-[#ddd] px-3 py-2 font-semibold">
-          {label === 'delete'
+          {label === '#' && blankNumber ? null : label === 'delete'
             ? (onAdd ? <button type="button" title="Thêm dòng" onClick={onAdd} className="text-[#005e9c] cursor-pointer"><Plus size={15}/></button> : <Trash2 size={14} aria-label="Xóa"/>)
             : label.replace(/ \*$/, '')}
           {label.endsWith(' *') && <span className="text-red-600"> *</span>}
@@ -41,7 +41,8 @@ function ProductionGrid({ layout, title, rows = [], onAdd, onChange, onRemove })
           <tr key={idx} className="border-b border-[#e5e8ec] hover:bg-[#f5f9fd]">
             {cols.map((raw, cIdx) => {
               const key = raw.replace(/ \*$/, '')
-              if (key === '#' || key === 'STT') return <td key={cIdx} className="border border-[#ddd] px-2 py-1 text-center text-[#555]">{idx + 1}</td>
+              if (!key) return <td key={cIdx} className="w-8 border border-[#ddd]" />
+              if (key === '#'  || key === 'STT') return <td key={cIdx} className="border border-[#ddd] px-2 py-1 text-center text-[#555]">{idx + 1}</td>
               if (key === 'delete') return (
                 <td key={cIdx} className="border border-[#ddd] px-2 py-1 text-center">
                   {onRemove && <button type="button" title="Xóa dòng" onClick={() => onRemove(idx)} className="text-red-600 cursor-pointer"><Trash2 size={14}/></button>}
@@ -86,7 +87,6 @@ export default function ProductionForm({page}) {
   const [index, setIndex] = useState(0)
   const [collapsed, setCollapsed] = useState(false)
   const [values, setValues] = useState({})
-  const [result, setResult] = useState(0)
   const [message, setMessage] = useState('')
   const [preview, setPreview] = useState(null)
   const [carton, setCarton] = useState(null)
@@ -100,7 +100,6 @@ export default function ProductionForm({page}) {
     setValues({})
     setCollapsed(false)
     setMessage('')
-    setResult(0)
     setPreview(null)
     setCarton(null)
     setGridRows({})
@@ -292,19 +291,14 @@ export default function ProductionForm({page}) {
         {print ? 'Xem trước' : isLot || code === 'CartonInfo' ? 'Tìm kiếm' : 'Kiểm tra'}
       </button>
     </form>
-    {isLot && <div className="flex border-b border-[#ddd]">
-      {['Lệnh giao hàng','Chi tiết lô xuất'].map((name,i) => <button key={name} onClick={() => setResult(i)}
-        className={'px-4 py-3 text-[#005e9c] ' + (result===i ? 'font-semibold border-b-2' : '')}>{name}</button>)}
-    </div>}
     {grids[code]?.map((layout, position) => {
-      if (isLot && result !== position) return null
-      if (code === 'Pallets' && index !== position) return null
       if (code === 'Products' && index !== 0) return null
       const canEdit = layout.includes('|delete|')
       return <ProductionGrid
         key={layout}
         title={page.label + ' · ' + (position + 1)}
-        layout={layout}
+        blankNumber={code !== 'Pallets' && code !== 'CartonInfo' && !isLot}
+        layout={isLot ? (position === 0 ? '|'+layout : layout.replace('#|','#||')) : layout}
         rows={gridRows[position] || []}
         onAdd={canEdit ? () => setGridRows(prev => ({ ...prev, [position]: [...(prev[position] || []), {}] })) : undefined}
         onChange={canEdit ? (rowIdx, colKey, val) => setGridRows(prev => ({

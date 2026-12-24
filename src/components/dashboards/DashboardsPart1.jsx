@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react'
 import * as echarts from '../dashboardCharts'
 import EChart from '../EChart'
+import { useDashboardCharts } from './DashboardDataContext'
 import {
   TimeRangePicker,
   VariableDropdown,
@@ -20,6 +21,7 @@ import {
 } from '../../data/dashboardData'
 
 function buildOeeOption({
+  days = OEE_DAYS,
   values,
   target,
   barName,
@@ -55,7 +57,7 @@ function buildOeeOption({
     },
     xAxis: {
       type: 'category',
-      data: OEE_DAYS,
+      data: days,
       axisLine: { lineStyle: { color: '#e5e8ec' } },
       axisTick: { show: false },
       axisLabel: {
@@ -94,7 +96,7 @@ function buildOeeOption({
         lineStyle: { color: targetColor, width: 1.5 },
         itemStyle: { color: targetColor },
         areaStyle: { color: areaColor },
-        data: OEE_DAYS.map(() => target),
+        data: days.map(() => target),
         z: 2,
       },
     ],
@@ -103,14 +105,18 @@ function buildOeeOption({
 
 /* #1 Dashboard OEE */
 export function DashboardOEE() {
+  const live = useDashboardCharts()
   const [line, setLine] = useState(
     'Dây chuyền máy đúc số 1 + Dây chuyền máy đúc số 2'
   )
-  const data = OEE_DATASETS[line] || Object.values(OEE_DATASETS)[0]
+  const datasets = live?.oeeDatasets || OEE_DATASETS
+  const days = live?.oeeDays || OEE_DAYS
+  const data = datasets[line] || Object.values(datasets)[0]
 
   const opts = useMemo(
     () => ({
       a: buildOeeOption({
+        days,
         values: data.availability,
         target: 90,
         barName: 'Availability %',
@@ -121,6 +127,7 @@ export function DashboardOEE() {
         areaColor: 'rgba(234, 184, 57, 0.09)',
       }),
       p: buildOeeOption({
+        days,
         values: data.performance,
         target: 96,
         barName: 'Performance %',
@@ -131,6 +138,7 @@ export function DashboardOEE() {
         areaColor: 'rgba(234, 184, 57, 0.09)',
       }),
       q: buildOeeOption({
+        days,
         values: data.quality,
         target: 100,
         barName: 'Quality %',
@@ -141,6 +149,7 @@ export function DashboardOEE() {
         areaColor: 'rgba(234, 184, 57, 0.09)',
       }),
       oee: buildOeeOption({
+        days,
         values: data.oee,
         target: 90,
         barName: 'OEE %',
@@ -151,7 +160,7 @@ export function DashboardOEE() {
         areaColor: 'rgba(255, 152, 48, 0.08)',
       }),
     }),
-    [data]
+    [data, days]
   )
 
   return (
@@ -198,8 +207,11 @@ export function DashboardOEE() {
 
 /* #2 Dashboard báo cáo tổng kết hàng sản xuất */
 export function DashboardBCTKHSX() {
+  const live = useDashboardCharts()
   const [group, setGroup] = useState('Khách hàng điện tử')
-  const d = BCTKHSX_BY_GROUP[group] || BCTKHSX_BY_GROUP['Khách hàng điện tử']
+  const byGroup = live?.bctkByGroup || BCTKHSX_BY_GROUP
+  const periods = live?.bctkPeriods || BCTKHSX_PERIODS
+  const d = byGroup[group] || byGroup['Khách hàng điện tử']
 
   const option = useMemo(
     () => ({
@@ -212,7 +224,7 @@ export function DashboardBCTKHSX() {
       grid: { top: 28, right: 62, bottom: 32, left: 78 },
       xAxis: {
         type: 'category',
-        data: BCTKHSX_PERIODS,
+        data: periods,
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 11, color: '#464c54' },
@@ -221,8 +233,6 @@ export function DashboardBCTKHSX() {
         {
           type: 'value',
           min: 0,
-          max: 20000000,
-          interval: 5000000,
           splitLine: { lineStyle: { color: '#eff1f3' } },
           axisLabel: {
             fontSize: 11,
@@ -237,8 +247,6 @@ export function DashboardBCTKHSX() {
           nameGap: 44,
           nameTextStyle: { fontSize: 11.5, color: '#464c54' },
           min: 0,
-          max: 0.5,
-          interval: 0.1,
           splitLine: { show: false },
           axisLabel: {
             fontSize: 11,
@@ -286,11 +294,11 @@ export function DashboardBCTKHSX() {
           yAxisIndex: 1,
           symbol: 'none',
           lineStyle: { color: '#EAB839', width: 2.5 },
-          data: BCTKHSX_PERIODS.map(() => 0),
+          data: periods.map(() => 0),
         },
       ],
     }),
-    [d]
+    [d, periods]
   )
 
   return (
@@ -331,6 +339,8 @@ export function DashboardBCTKHSX() {
 
 /* #3 Dashboard tổng kết hàng sản xuất theo nhóm KH2 */
 export function DashboardBCTKHSX2() {
+  const live = useDashboardCharts()
+  const b2 = live?.bctk2 || BCTKHSX2_DATA
   const option = useMemo(
     () => ({
       animationDuration: 350,
@@ -357,7 +367,7 @@ export function DashboardBCTKHSX2() {
       },
       xAxis: {
         type: 'category',
-        data: BCTKHSX2_DATA.periods,
+        data: b2.periods,
         axisLine: { lineStyle: { color: '#e5e8ec' } },
         axisTick: { show: false },
         axisLabel: { fontSize: 11, color: '#464c54' },
@@ -366,8 +376,6 @@ export function DashboardBCTKHSX2() {
         {
           type: 'value',
           min: 0,
-          max: 60000000,
-          interval: 10000000,
           splitLine: { lineStyle: { color: '#eff1f3' } },
           axisLabel: {
             fontSize: 11,
@@ -382,8 +390,6 @@ export function DashboardBCTKHSX2() {
           nameGap: 44,
           nameTextStyle: { fontSize: 11.5, color: '#464c54' },
           min: 0,
-          max: 0.3,
-          interval: 0.05,
           splitLine: { show: false },
           axisLabel: {
             fontSize: 11,
@@ -406,7 +412,7 @@ export function DashboardBCTKHSX2() {
             color: '#2e2e2e',
             formatter: (p) => (p.value > 2500000 ? fmtVi(p.value) : ''),
           },
-          data: BCTKHSX2_DATA.dienTu,
+          data: b2.dienTu,
         },
         {
           name: 'Khách hàng eero',
@@ -420,14 +426,14 @@ export function DashboardBCTKHSX2() {
             color: '#2e2e2e',
             formatter: (p) => (p.value > 3000000 ? fmtVi(p.value) : ''),
           },
-          data: BCTKHSX2_DATA.eero,
+          data: b2.eero,
         },
         {
           name: 'Khách hàng khác',
           type: 'bar',
           stack: 'total',
           itemStyle: { color: '#EF843C' },
-          data: BCTKHSX2_DATA.khac,
+          data: b2.khac,
         },
         {
           name: 'Khách hàng ô tô - xe máy',
@@ -441,7 +447,7 @@ export function DashboardBCTKHSX2() {
             color: '#2e2e2e',
             formatter: (p) => (p.value > 3000000 ? fmtVi(p.value) : ''),
           },
-          data: BCTKHSX2_DATA.oto,
+          data: b2.oto,
         },
         {
           name: 'Tỷ lệ (%)',
@@ -458,7 +464,7 @@ export function DashboardBCTKHSX2() {
             color: '#464c54',
             formatter: (p) => `${p.value.toFixed(2)}%`,
           },
-          data: BCTKHSX2_DATA.rate,
+          data: b2.rate,
         },
         {
           name: 'Mục tiêu',
@@ -466,11 +472,11 @@ export function DashboardBCTKHSX2() {
           yAxisIndex: 1,
           symbol: 'none',
           lineStyle: { color: '#E24D42', width: 2.5 },
-          data: BCTKHSX2_DATA.periods.map(() => 0),
+          data: b2.periods.map(() => 0),
         },
       ],
     }),
-    []
+    [b2]
   )
 
   return (
@@ -493,7 +499,9 @@ export function DashboardBCTKHSX2() {
   )
 }
 
-export function buildMoldCountOption(compact = false) {
+export function buildMoldCountOption(compact = false, live = null) {
+  const weeks = live?.moldWeeks?.length ? live.moldWeeks : MOLD_WEEKS
+  const mc = live?.moldCount?.total?.length ? live.moldCount : MOLD_COUNT
   return {
     animationDuration: 350,
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontSize: 12 } },
@@ -521,7 +529,7 @@ export function buildMoldCountOption(compact = false) {
         },
     xAxis: {
       type: 'category',
-      data: MOLD_WEEKS,
+      data: weeks,
       axisLine: { lineStyle: { color: '#e5e8ec' } },
       axisTick: { show: false },
       axisLabel: { fontSize: 11, color: '#464c54' },
@@ -529,8 +537,6 @@ export function buildMoldCountOption(compact = false) {
     yAxis: {
       type: 'value',
       min: 0,
-      max: 1000,
-      interval: 100,
       splitLine: { lineStyle: { color: '#eff1f3' } },
       axisLabel: { fontSize: 11, color: '#464c54', formatter: (v) => fmtVi(v) },
     },
@@ -542,7 +548,7 @@ export function buildMoldCountOption(compact = false) {
         barWidth: '58%',
         itemStyle: { color: '#73BF69' },
         label: { show: true, position: 'inside', fontSize: 10.5, color: '#222' },
-        data: MOLD_COUNT.planned,
+        data: mc.planned,
       },
       {
         name: 'Số khuôn sự cố phải hạ xuống lên lại',
@@ -550,7 +556,7 @@ export function buildMoldCountOption(compact = false) {
         stack: 'mold',
         itemStyle: { color: '#E24D42' },
         label: { show: true, position: 'inside', fontSize: 10, color: '#fff' },
-        data: MOLD_COUNT.incident,
+        data: mc.incident,
       },
       {
         name: 'Tổng số khuôn thay',
@@ -561,13 +567,15 @@ export function buildMoldCountOption(compact = false) {
         lineStyle: { color: '#6D1F62', width: 2 },
         areaStyle: { color: 'rgba(109, 31, 98, 0.06)' },
         label: { show: true, position: 'top', fontSize: 10.5, color: '#464c54' },
-        data: MOLD_COUNT.total,
+        data: mc.total,
       },
     ],
   }
 }
 
-export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = false) {
+export function buildMoldTimeOption(yMax = null, yInterval = null, compact = false, live = null) {
+  const weeks = live?.moldWeeks?.length ? live.moldWeeks : MOLD_WEEKS
+  const mt = live?.moldTime?.planned?.length ? live.moldTime : MOLD_TIME
   return {
     animationDuration: 350,
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, textStyle: { fontSize: 12 } },
@@ -595,7 +603,7 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
         },
     xAxis: {
       type: 'category',
-      data: MOLD_WEEKS,
+      data: weeks,
       axisLine: { lineStyle: { color: '#e5e8ec' } },
       axisTick: { show: false },
       axisLabel: { fontSize: 11, color: '#464c54' },
@@ -603,8 +611,6 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
     yAxis: {
       type: 'value',
       min: 0,
-      max: yMax,
-      interval: yInterval,
       splitLine: { lineStyle: { color: '#eff1f3' } },
       axisLabel: { fontSize: 11, color: '#464c54', formatter: (v) => fmtVi(v) },
     },
@@ -622,7 +628,7 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
           color: '#222',
           formatter: (p) => fmtVi(p.value, 1),
         },
-        data: MOLD_TIME.planned,
+        data: mt.planned,
       },
       {
         name: 'Thời gian thay khuôn do sự cố máy (phút)',
@@ -636,7 +642,7 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
           color: '#464c54',
           formatter: (p) => (p.value > 500 ? fmtVi(p.value, 1) : ''),
         },
-        data: MOLD_TIME.incident,
+        data: mt.incident,
       },
       {
         name: 'Thời gian thay khuôn trung bình do sự cố máy (phút)',
@@ -645,7 +651,7 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
         symbolSize: 4,
         itemStyle: { color: '#705DA0' },
         lineStyle: { color: '#705DA0', width: 2 },
-        data: MOLD_TIME.avgIncident,
+        data: mt.avgIncident,
       },
       {
         name: 'Thời gian thay khuôn trung bình theo kế hoạch (phút)',
@@ -654,7 +660,7 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
         symbolSize: 4,
         itemStyle: { color: '#EAB839' },
         lineStyle: { color: '#EAB839', width: 2 },
-        data: MOLD_TIME.avgPlanned,
+        data: mt.avgPlanned,
       },
     ],
   }
@@ -662,8 +668,9 @@ export function buildMoldTimeOption(yMax = 14000, yInterval = 2000, compact = fa
 
 /* #4 Dashboard tổng hợp số lần thay khuôn */
 export function DashboardTHSLTK() {
-  const countOpt = useMemo(() => buildMoldCountOption(), [])
-  const timeOpt = useMemo(() => buildMoldTimeOption(14000, 2000), [])
+  const live = useDashboardCharts()
+  const countOpt = useMemo(() => buildMoldCountOption(false, live), [live])
+  const timeOpt = useMemo(() => buildMoldTimeOption(null, null, false, live), [live])
 
   return (
     <div>
@@ -682,8 +689,10 @@ export function DashboardTHSLTK() {
 
 /* #5 Dashboard tỷ lệ lỗi khi thay khuôn */
 export function DashboardTLLKTK() {
+  const live = useDashboardCharts()
+  const pieItems = live?.moldErrorPie?.length ? live.moldErrorPie : MOLD_ERROR_PIE
   const option = useMemo(() => {
-    const shadedData = MOLD_ERROR_PIE.map((item) => ({
+    const shadedData = pieItems.map((item) => ({
       name: item.name,
       value: item.value,
       itemStyle: {
@@ -734,7 +743,7 @@ export function DashboardTLLKTK() {
         },
       ],
     }
-  }, [])
+  }, [pieItems])
 
   return (
     <div>

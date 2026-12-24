@@ -1,6 +1,6 @@
 import { ArrowRightCircle, Globe, Home, KeyRound, User } from 'lucide-react'
 import { useState } from 'react'
-import { loginLocal } from '../services/api'
+import { loginLocal, snapshotMode } from '../services/api'
 
 const diamonds = [
   [12, -25, 74, .42], [60, 40, 68, .42], [-28, 73, 54, .46],
@@ -33,7 +33,7 @@ function Brand({iot}) {
 export default function LoginScreen({ app, onLogin }) {
   const iot = app === 'IOTHUB'
   const [username, setUsername] = useState('IT.ERP')
-  const [password, setPassword] = useState('123456')
+  const [password, setPassword] = useState(snapshotMode ? '' : '123456')
   const [unit,setUnit] = useState('001')
   const [lang,setLang] = useState('vi')
   const [error, setError] = useState('')
@@ -46,6 +46,7 @@ export default function LoginScreen({ app, onLogin }) {
     setBusy(true)
     try {
       const res = await loginLocal({ username, password, ma_dvcs: unit || '001' })
+      if(snapshotMode && res.user.role!=='ADMIN') throw Error('Bản sao đầy đủ chỉ dành cho quản trị viên ITG2.')
       if (res?.token && typeof localStorage !== 'undefined') {
         localStorage.setItem('itg_local_token', res.token)
         localStorage.setItem('itg_local_user', JSON.stringify(res.user))

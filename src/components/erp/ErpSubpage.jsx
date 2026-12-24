@@ -1,3 +1,6 @@
+import {gridColumnsFor, reportHeaders} from '../../data/grid1002'
+import { reportDefaults, reportView } from '../../data/reportView'
+import {snapshotMode} from '../../services/api'
 import {
   formatCellValue,
   isCheckboxColumn,
@@ -12,6 +15,7 @@ import {localDocumentReports, localTableReports} from '../../data/localDocumentR
 import {LocalQr, IndustrialLabelCard, printLocalLabel} from './LocalQr'
 import {importGridRows, localRows, saveLocalBatch} from '../../services/api'
 import DateInput from './DateInput'
+import TimeInput from './TimeInput'
 import MoldSetupWorkspace from './MoldSetupWorkspace'
 import StopLineAllocation from './StopLineAllocation'
 import BomComponentsReport from './BomComponentsReport'
@@ -121,9 +125,10 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
   const advanced = liveMeta?.advanced?.length ? liveMeta.advanced : null
   const overview = byParent[page.route]
   const code = page.route.split('/').pop()
-  const hasImport = !overview || ['SQ1','TO2','SO1'].includes(code)
-  const canEdit = !['PR1','ActivityStamp','ActivityStampTO2'].includes(code)
-  const canAdd = !['DMLo','UpdateTemLog','ActivityStamp','UpdatePallet','ActivityStampTO2'].includes(code)
+  const isReadOnly = Boolean(liveMeta?.readOnly)
+  const hasImport = !isReadOnly && (!overview || ['SQ1','TO2','SO1'].includes(code))
+  const canEdit = !isReadOnly && !['PR1','ActivityStamp','ActivityStampTO2'].includes(code)
+  const canAdd = !isReadOnly && !['DMLo','UpdateTemLog','ActivityStamp','UpdatePallet','ActivityStampTO2'].includes(code)
   const [importing,setImporting] = useState(false)
   const [columnSearch,setColumnSearch] = useState('')
   const openForm = (id, mode) => {
@@ -135,7 +140,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
   }
   const [columnDialog, setColumnDialog] = useState(false)
   const [hidden, setHidden] = useState([])
-  const displayColumns = liveMeta?.displayColumns ?? config.columns
+  const displayColumns = useMemo(() => gridColumnsFor(page.route, liveMeta?.displayColumns ?? config.columns), [page.route, liveMeta?.displayColumns, config.columns])
   const visibleColumns = displayColumns.filter(c => !hidden.includes(c.key))
   const isVoucher = config.kind === 'voucher'
   const isLive = Boolean(liveMeta?.table)
@@ -305,7 +310,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
         count={config.totalCount}
         showCaret
         badge={
-          isLive ? (
+          isLive && !snapshotMode ? (
             <span
               title={`Dữ liệu thật đang đọc/ghi từ SQLite local (${liveMeta.localTotal} dòng local / ~${liveMeta.remoteApproxRows ?? '?'} dòng trên server gốc)`}
               className="hidden sm:inline-flex items-center gap-1 ml-2 px-2 py-0.5 text-[11px] font-medium bg-[#e6f4ea] text-[#1e6e2e] border border-[#b7dfc0] rounded-[2px] shrink-0"
@@ -339,11 +344,11 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
               setFormData(copy)
               setModalMode('add')
             }} />}
-            {isVoucher && isLive && <IconBtn icon={CheckCircle2} title="Duyệt chứng từ đang chọn (hạch toán sổ kho)" onClick={async () => {
+            {!isReadOnly && isVoucher && isLive && <IconBtn icon={CheckCircle2} title="Duyệt chứng từ đang chọn" onClick={async () => {
               if (!selected.size) return onNotify('Vui lòng chọn ít nhất 1 chứng từ để duyệt.')
               try {
                 const res = await approveVouchers(page.route, [...selected], true)
-                onNotify(`Đã duyệt ${res.count} chứng từ${res.postedMovements ? ` (${res.postedMovements} bút toán kho)` : ''} trong Local DB.`)
+                onNotify(`Đã duyệt ${res.count ?? res.changes ?? selected.size} chứng từ${res.postedMovements ? ` (${res.postedMovements} bút toán kho)` : ''}.`)
                 setSelected(new Set())
                 onReloadLive?.({ search: keyword, filters: colFilters })
               } catch (err) { onNotify('Lỗi duyệt: ' + err.message) }
@@ -360,7 +365,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
                 <IconBtn icon={Upload} title="Xuất CSV để mở bằng Excel" onClick={exportGrid} />
               </>
             )}
-            <IconBtn icon={Trash2} title="Xóa" danger onClick={handleDelete} />
+            {!isReadOnly && <IconBtn icon={Trash2} title="Xóa" danger onClick={handleDelete} />}
             <IconBtn icon={Settings} title="Tùy chỉnh cột" onClick={() => setColumnDialog(true)} />
           </>
         }
@@ -549,7 +554,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
                 <tr
                   key={row.id}
                   onDoubleClick={() => {
-                    if (!canEdit) return
+                    if (!canEdit && !(snapshotMode && overview && isLive)) return
                     if (overview && isLive) return openForm(row.id, 'view')
                     setFormData({ ...row })
                     setModalMode('edit')
@@ -634,7 +639,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
       {isLive && (
         <div className="h-[34px] bg-[#f4f6f8] border-t border-[#d5dbe1] px-3 flex items-center justify-between text-[12px] text-[#464c54] shrink-0">
           <span>
-            Đang hiển thị <strong>{rows.length}</strong> / <strong>{liveMeta.localTotal}</strong> dòng trong Local DB (<code>{liveMeta.table}</code>)
+            Đang hiển thị <strong>{rows.length}</strong> / <strong>{liveMeta.localTotal}</strong> dòng trong {snapshotMode ? "erp_full" : "Local DB"} (<code>{liveMeta.table}</code>)
             {liveMeta.remoteApproxRows ? ` · Gốc: ~${Number(liveMeta.remoteApproxRows).toLocaleString('vi-VN')}` : ''}
           </span>
           <div className="flex items-center gap-1.5">
@@ -800,17 +805,9 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
 }
 
 /* ---------------- REPORT VIEW (Điều kiện lọc -> Kết quả) ---------------- */
-const mesTitleFields = new Set(['MESBKThayKhuon', 'MESBKSetup', 'MESBKPhatSinh', 'MESBCNSVH', 'QcBcTHLoiTP'])
+const mesTitleFields = new Set(['MESBKThayKhuon', 'MESBKSetup', 'MESBKPhatSinh', 'MESBCNSVH', 'MfBCNVL', 'QcBcTHLoiTP'])
 const erpWithoutTitle = new Set(['SOBKDuBaoTieuThu', 'BCCanhBaoHSD', 'INBCTonKhoTheoSoKhuon',
   'INBCViTriKhoTrong', 'INBCTKTheoTTTem', 'MfBcCauTrucSP'])
-function reportDefaults(fields) {
-  const today=new Date()
-  const date=(day)=>[day,today.getMonth()+1,today.getFullYear()].map(v=>String(v).padStart(2,'0')).join('/')
-  return Object.fromEntries(fields.map(f=>{
-    const v=f.defaultValue
-    return [f.key,v==='START_MONTH'?date(1):v==='CURRENT_DATE'?date(today.getDate()):v||'']
-  }))
-}
 function ErpReportView({ page, config, onNotify }) {
   const [tab, setTab] = useState('filter') // 'filter' | 'result'
   const [lookup,setLookup] = useState(null)
@@ -820,36 +817,104 @@ function ErpReportView({ page, config, onNotify }) {
   const [chipVal, setChipVal] = useState('HTMP QM')
   const [result, setResult] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [exporting, setExporting] = useState(false)
+  const [keyword, setKeyword] = useState('')
+  const [colFilters, setColFilters] = useState({})
   const local = Object.hasOwn(localDocumentReports, page.route) || Object.hasOwn(localTableReports, page.route) || Boolean(config.dbBacked)
   const templateColumns = config.templates?.find(item => item.name === template)?.columns
   const gridColumns = templateColumns?.length ? templateColumns : config.reportColumns
-  const resultRows = local ? result?.rows || [] : gridColumns?.length ? [] : config.rows
-  const resultColumns = gridColumns?.length ? gridColumns : local ? result?.columns || [] : config.columns
+  const rawResultRows = local ? result?.rows || [] : gridColumns?.length ? [] : config.rows
+  const [layoutMessage,setLayoutMessage] = useState('')
+  const defaultTemplate = config.defaultTemplate || config.templates?.[0]?.name || 'Mẫu in chỉ số lượng'
+  const headers = template === defaultTemplate && reportHeaders[page.route]
+  const [detail, setDetail] = useState(false)
+  const sourceDetail = result?.engine?.startsWith('snapshot-')
+  const view = !detail && reportView(page.route, gridColumns || [], headers, values)
+  const resultColumns = view?.columns || (sourceDetail ? result.columns : gridColumns?.length ? gridColumns : local ? result?.columns || [] : config.columns)
   const ordinalKeys = new Set(['stt', 'rownum', 'row_number'])
-  const hasOrdinal = resultColumns.some(column => ordinalKeys.has(column.key.toLowerCase()))
-  const ignoredFields = result?.ignored.map(key => config.filters.find(field => field.key === key)?.label || key)
+  const hasOrdinal = view ? !view.offset : resultColumns.some(c => ordinalKeys.has(c.key.toLowerCase()))
+  const numberGutter = view?.offset === 2
+  const ignoredFields = result?.ignored?.map(key => config.filters.find(field => field.key === key)?.label || key)
+  const resultRows = useMemo(() => {
+    const activeCols = Object.entries(colFilters).filter(([, v]) => String(v || '').trim() !== '')
+    const kw = !local ? keyword.trim().toLowerCase() : ''
+    if (!activeCols.length && !kw) return rawResultRows
+    return rawResultRows.filter(row => {
+      if (kw && !resultColumns.some(c => String(row[c.key] ?? '').toLowerCase().includes(kw))) return false
+      for (const [k, v] of activeCols) {
+        const needle = String(v).trim().toLowerCase()
+        const cell = String(row[k] ?? '').toLowerCase()
+        if (!cell.includes(needle)) return false
+      }
+      return true
+    })
+  }, [rawResultRows, colFilters, keyword, local, resultColumns])
 
-  async function runReport(number = 1) {
+  async function runReport(number = 1, overrideKeyword) {
     if (!local) {
       setTab('result')
       return
     }
     setBusy(true)
     const units = config.filters.find(field => field.type === 'chip')
-    const query = units && chipVal && !values[units.key] ? { ...values, [units.key]: '001' } : { ...values }
+    const baseQuery = units && chipVal && !values[units.key] ? { ...values, [units.key]: '001' } : { ...values }
+    const kw = (overrideKeyword !== undefined ? overrideKeyword : keyword).trim()
+    const query = kw ? { ...baseQuery, keyword: kw } : baseQuery
     try {
-      setResult(await fetchDocumentReport(page.route, query, number, template))
+      const response = await fetchDocumentReport(page.route, query, number, template)
+      setResult(response)
+      setDetail(tab === 'result' && detail)
+      setLayoutMessage('')
       setTab('result')
     } catch (error) {
-      onNotify(error.message)
+      setResult(null)
+      setDetail(false)
+      setLayoutMessage(error.message)
+      if (gridColumns?.length && error.status >= 400 && ![401,403].includes(error.status)) setTab('result')
+      else { setTab('filter'); onNotify(error.message) }
     } finally {
       setBusy(false)
+    }
+  }
+
+  async function exportReportCsv() {
+    const fileTitle = (printTitle || config.title) + (snapshotMode ? ' - erp_full' : local ? ' - SQLite local' : ' - Du lieu mau')
+    const activeCols = Object.entries(colFilters).filter(([, v]) => String(v || '').trim() !== '')
+    const canExportAll = local && result?.engine === 'postgresql' && (result.total > (result.rows?.length || 0))
+    if (!canExportAll) {
+      downloadCsv(fileTitle, resultColumns, resultRows)
+      return
+    }
+    setExporting(true)
+    onNotify(`Đang tải toàn bộ ${result.total} dòng để xuất CSV…`)
+    try {
+      const units = config.filters.find(field => field.type === 'chip')
+      const baseQuery = units && chipVal && !values[units.key] ? { ...values, [units.key]: '001' } : { ...values }
+      const kw = keyword.trim()
+      const query = kw ? { ...baseQuery, keyword: kw } : baseQuery
+      const fullRes = await fetchDocumentReport(page.route, query, 1, template, { exportAll: true })
+      let rowsToExport = fullRes.rows || []
+      if (activeCols.length) {
+        rowsToExport = rowsToExport.filter(row =>
+          activeCols.every(([k, v]) => String(row[k] ?? '').toLowerCase().includes(String(v).trim().toLowerCase()))
+        )
+      }
+      downloadCsv(fileTitle, resultColumns, rowsToExport)
+      onNotify(`Đã xuất ${rowsToExport.length} dòng.`)
+    } catch (error) {
+      onNotify(`Không xuất được toàn bộ dữ liệu: ${error.message}`)
+    } finally {
+      setExporting(false)
     }
   }
 
   useEffect(() => {
     setTab('filter')
     setResult(null)
+    setLayoutMessage('')
+    setDetail(false)
+    setKeyword('')
+    setColFilters({})
     setValues(reportDefaults(config.filters))
     setTemplate(config.defaultTemplate || config.templates?.[0]?.name || 'Mẫu in chỉ số lượng')
     setPrintTitle(config.printTitle?.toUpperCase())
@@ -859,7 +924,11 @@ function ErpReportView({ page, config, onNotify }) {
   return (
     <div className="flex flex-col h-[calc(100vh-45px)] bg-white">
       <SubHeaderBar
-        title={config.title}
+        title={
+          tab === 'result' && !layoutMessage
+            ? `${config.title} (${result?.total ?? resultRows.length})`
+            : config.title
+        }
         actions={
           <>
             <IconBtn
@@ -870,9 +939,9 @@ function ErpReportView({ page, config, onNotify }) {
             />
             <IconBtn
               icon={Upload}
-              title={local ? "Xuất CSV trang hiện tại" : "Xuất CSV kết quả mẫu"}
-              disabled={tab === 'filter' || !resultRows.length}
-              onClick={() => downloadCsv((printTitle || config.title) + (local ? ' - SQLite local' : ' - Du lieu mau'), resultColumns, resultRows)}
+              title={local ? "Xuất CSV toàn bộ kết quả" : "Xuất CSV kết quả mẫu"}
+              disabled={tab !== 'result' || !resultRows.length || exporting}
+              onClick={exportReportCsv}
             />
             <IconBtn
               icon={Printer}
@@ -895,34 +964,29 @@ function ErpReportView({ page, config, onNotify }) {
         }
       />
 
-      {/* Tab bar */}
+      {/* Tab bar: shown on filter view; hidden on result view to match 1002 */}
+      {tab === 'filter' && (
       <div className="h-[36px] border-b border-[#d5dbe1] bg-white flex items-stretch justify-between px-0 shrink-0">
         <div className="flex items-stretch">
-          <button
+          <button data-tab="filter"
             type="button"
             onClick={() => setTab('filter')}
-            className={`px-2 text-[14px] border-r border-[#d5dbe1] cursor-pointer ${
-              tab === 'filter'
-                ? 'bg-[#e9e9e9] text-[#005e9c] font-semibold'
-                : 'bg-white text-[#464c54] hover:bg-[#f4f6f8]'
-            }`}
+            className="px-2 text-[14px] border-r border-[#d5dbe1] cursor-pointer bg-[#e9e9e9] text-[#005e9c] font-semibold"
           >
             Điều kiện lọc
           </button>
-          {tab === 'result' && (
-            <button
-              type="button"
-              className="px-2 text-[14px] border-r border-[#d5dbe1] bg-[#e9e9e9] text-[#005e9c] font-semibold"
-            >
-              Kết quả báo cáo ({result?.total ?? resultRows.length})
-            </button>
-          )}
         </div>
         <button
           type="button"
           title="Đặt lại điều kiện lọc"
           onClick={() => {
             setChipVal('HTMP QM')
+            setLayoutMessage('')
+            setDetail(false)
+            setKeyword('')
+            setColFilters({})
+            setResult(null)
+            setTab('filter')
             setValues(reportDefaults(config.filters))
             setTemplate(config.defaultTemplate || config.templates?.[0]?.name || 'Mẫu in chỉ số lượng')
             setPrintTitle(config.printTitle?.toUpperCase())
@@ -933,6 +997,7 @@ function ErpReportView({ page, config, onNotify }) {
           <RefreshCw className="w-4 h-4" />
         </button>
       </div>
+      )}
 
       {tab === 'filter' ? (
         <div className="flex-1 overflow-auto px-[12px] pt-[5px]">
@@ -945,11 +1010,23 @@ function ErpReportView({ page, config, onNotify }) {
                   <DateInput format="vn" value={values[f.key] ?? ''} onChange={v => setValues({ ...values, [f.key]: v })} />
                 )}
                 {f.type === 'lookup' && (
-                  <div className="flex items-stretch h-[27px] border border-[#cfd6dc]">
-                    <input type="text" value={values[f.key]||''} onChange={e=>setValues({...values,[f.key]:e.target.value})} className="flex-1 px-2 text-[13px] outline-none min-w-0" />
+                  <div className="flex items-stretch h-[27px] border border-[#cfd6dc] focus-within:border-[#005e9c]">
+                    <input
+                      type="text"
+                      value={values[f.key] || ''}
+                      onChange={(e) => setValues({ ...values, [f.key]: e.target.value })}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault()
+                          setLookup({ ...f, value: values[f.key], initialQuery: String(values[f.key] || '').trim() })
+                        }
+                      }}
+                      className="flex-1 px-2 text-[13px] outline-none min-w-0"
+                    />
                     <button
                       type="button"
-                      title={'Chọn '+f.label} onClick={() => setLookup({...f,value:values[f.key]})}
+                      title={'Chọn ' + f.label}
+                      onClick={() => setLookup({ ...f, value: values[f.key], initialQuery: String(values[f.key] || '').trim() })}
                       className="w-[36px] shrink-0 bg-[#eee] hover:bg-[#e3e7eb] border-l border-[#cfd6dc] inline-flex items-center justify-center text-[#555] cursor-pointer"
                     >
                       <Search className="w-3.5 h-3.5" />
@@ -981,14 +1058,21 @@ function ErpReportView({ page, config, onNotify }) {
                     </button>
                   </div>
                 )}
-                {f.type === 'select' && (
+                {/^cthang[12]$/.test(f.key) ? (
+                  <select value={values[f.key]} onChange={e=>setValues({...values,[f.key]:e.target.value})} className="w-full h-[27px] px-2 border border-[#cfd6dc]">
+                    {Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=><option key={m}>{m}</option>)}
+                  </select>
+                ) : f.type === 'select' && (
                   <select value={f.options.includes(values[f.key])?values[f.key]:f.options[Number(values[f.key])]||f.options[0]} onChange={e=>setValues({...values,[f.key]:e.target.value})} className="w-full h-[27px] px-2 border border-[#cfd6dc] bg-white text-[13px] outline-none">
                     {f.options.map((o) => (
                       <option key={o}>{o}</option>
                     ))}
                   </select>
                 )}
-                {['text','time','number'].includes(f.type) && (
+                {f.type === 'time' && (
+                  <TimeInput value={values[f.key] ?? ''} onChange={(val) => setValues({ ...values, [f.key]: val })} />
+                )}
+                {['text','number'].includes(f.type) && (
                   <input type={f.type} value={values[f.key]??''} onChange={e=>setValues({...values,[f.key]:e.target.value})} className="w-full h-[27px] px-2 border border-[#cfd6dc] text-[13px] outline-none" />
                 )}
               </div>
@@ -1041,49 +1125,134 @@ function ErpReportView({ page, config, onNotify }) {
         </div>
       ) : (
         <div className="flex-1 overflow-auto gf-scroll">
-          <div className="px-4 py-2 bg-[#f7f9fb] border-b border-[#e5e8ec] flex items-center justify-between text-[12.5px] text-[#555]">
-            <span>
-              <strong>{printTitle}</strong> · Đơn vị: {chipVal || 'Tất cả'} · Mẫu: {template}
-            </span>
-            <button
-              type="button"
-              onClick={() => setTab('filter')}
-              className="text-[#005e9c] hover:underline cursor-pointer"
-            >
-              ← Quay lại điều kiện lọc
-            </button>
-          </div>
-          <div className="flex items-center gap-3 border-b border-[#ddd] px-4 py-1.5 text-[12px]">
-            <span className="mr-auto flex items-center gap-2">
-              {result?.engine === 'postgresql' ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#e6f6ec] text-[#146c2e] font-medium">
-                  PostgreSQL PL/pgSQL: {result.pgFunction}()
-                </span>
-              ) : local ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#eef5fc] text-[#005e9c] font-medium">
-                  SQLite cục bộ{result?.pgFunction ? ` (đã ánh xạ ${result.pgFunction})` : ''}
-                </span>
-              ) : gridColumns?.length ? (
-                'Cột theo cấu hình báo cáo 1002 · chưa có dữ liệu báo cáo'
-              ) : (
-                'Dữ liệu mẫu · chưa có truy vấn nghiệp vụ tương ứng'
+          {(layoutMessage || ignoredFields?.length > 0 || (sourceDetail && headers)) && (
+            <div className="flex items-center gap-3 border-b border-[#e5e8ec] bg-[#f7f9fb] px-3 py-1 text-[12px]">
+              <span className="mr-auto flex items-center gap-2">
+                {layoutMessage && <span role="alert" className="text-red-700">Không tải được dữ liệu. {layoutMessage}</span>}
+                {ignoredFields?.length > 0 && <span className="text-[#804500]">Chưa áp dụng: {ignoredFields.join(', ')}</span>}
+              </span>
+              {sourceDetail && headers && (
+                <button type="button" className="text-[#005e9c] hover:underline cursor-pointer" onClick={() => setDetail(!detail)}>
+                  {detail ? 'Mẫu báo cáo' : 'Xem dữ liệu chi tiết'}
+                </button>
               )}
-              {ignoredFields?.length > 0 && <span className="ml-1 text-[#804500]">Chưa áp dụng: {ignoredFields.join(', ')}</span>}
-            </span>
-            {local && result && <>
-              <button disabled={busy || result.page <= 1} onClick={()=>runReport(result.page-1)} className="disabled:opacity-40">Trang trước</button>
-              <span>{result.page} / {Math.max(1,Math.ceil(result.total/result.limit))}</span>
-              <button disabled={busy || result.page*result.limit >= result.total} onClick={()=>runReport(result.page+1)} className="disabled:opacity-40">Trang sau</button>
-            </>}
+            </div>
+          )}
+          <div className="flex items-center gap-2 px-2 py-1.5 bg-white border-b border-[#d5dbe1]">
+            <div className="flex items-center flex-1 h-[32px] border border-[#cfd6dc] bg-white focus-within:border-[#005e9c]">
+              <input
+                type="text"
+                placeholder="Nhập từ khóa tìm kiếm"
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') runReport(1)
+                }}
+                className="flex-1 h-full px-2.5 text-[13px] outline-none bg-transparent"
+              />
+              {keyword && (
+                <button
+                  type="button"
+                  title="Xóa từ khóa"
+                  onClick={() => {
+                    setKeyword('')
+                    if (local) runReport(1, '')
+                  }}
+                  className="px-2 text-[#9aa2a9] hover:text-[#333] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                title="Tìm kiếm"
+                disabled={busy}
+                onClick={() => runReport(1)}
+                className="w-[34px] h-full bg-[#005e9c] hover:bg-[#004a7c] text-white inline-flex items-center justify-center cursor-pointer disabled:opacity-50"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+            </div>
+            {Object.values(colFilters).some((v) => String(v || '').trim() !== '') && (
+              <button
+                type="button"
+                onClick={() => setColFilters({})}
+                className="h-[32px] px-2.5 border border-[#cfd6dc] text-[12px] text-[#005e9c] hover:bg-[#f0f4f8] whitespace-nowrap cursor-pointer"
+              >
+                Xóa lọc cột
+              </button>
+            )}
+            {local && result && result.total > result.limit && (
+              <div className="flex items-center gap-2 text-[12px] text-[#333] whitespace-nowrap pl-1">
+                <button
+                  type="button"
+                  disabled={busy || result.page <= 1}
+                  onClick={() => runReport(result.page - 1)}
+                  className="px-2 h-[32px] border border-[#cfd6dc] hover:bg-[#f0f4f8] disabled:opacity-40 cursor-pointer"
+                >
+                  Trang trước
+                </button>
+                <span>{result.page} / {Math.max(1, Math.ceil(result.total / result.limit))}</span>
+                <button
+                  type="button"
+                  disabled={busy || result.page * result.limit >= result.total}
+                  onClick={() => runReport(result.page + 1)}
+                  className="px-2 h-[32px] border border-[#cfd6dc] hover:bg-[#f0f4f8] disabled:opacity-40 cursor-pointer"
+                >
+                  Trang sau
+                </button>
+              </div>
+            )}
           </div>
           {(() => {
             const repGroups = buildHeaderGroups(resultColumns)
-            const repFrozen = computeFrozenOffsets(resultColumns, hasOrdinal ? 0 : 40)
+            const repFrozen = computeFrozenOffsets(resultColumns, (numberGutter ? 40 : 0) + (hasOrdinal ? 0 : 40))
             const repTotals = computeColumnTotals(resultColumns, resultRows, true)
+            const renderColFilterCell = (c) => {
+              if (ordinalKeys.has(c.key.toLowerCase()) || isCheckboxColumn(c) || isDateColumn(c)) {
+                return (
+                  <th
+                    key={`flt-${c.key}`}
+                    style={repFrozen.has(c.key) ? { position: 'sticky', left: repFrozen.get(c.key), zIndex: 25 } : undefined}
+                    className="py-1 px-1 border-r border-[#e1e5ea] bg-[#f4f6f8]"
+                  />
+                )
+              }
+              const val = colFilters[c.key] || ''
+              return (
+                <th
+                  key={`flt-${c.key}`}
+                  style={repFrozen.has(c.key) ? { position: 'sticky', left: repFrozen.get(c.key), zIndex: 25 } : undefined}
+                  className="py-1 px-1 border-r border-[#e1e5ea] bg-[#f4f6f8] font-normal"
+                >
+                  <div className="flex items-center h-[24px] bg-white border border-[#cfd6dc] px-1 focus-within:border-[#005e9c]">
+                    <input
+                      type="text"
+                      value={val}
+                      onChange={(e) => setColFilters((prev) => ({ ...prev, [c.key]: e.target.value }))}
+                      aria-label={`Lọc ${c.label}`}
+                      className="w-full min-w-0 text-[12px] outline-none bg-transparent"
+                    />
+                    {val && (
+                      <button
+                        type="button"
+                        onClick={() => setColFilters((prev) => ({ ...prev, [c.key]: '' }))}
+                        className="text-[#9aa2a9] hover:text-[#333] ml-0.5 cursor-pointer"
+                        title="Xóa lọc"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+                </th>
+              )
+            }
             return (
           <table className="border-collapse text-[13px] min-w-full">
             <thead className="sticky top-0 z-20 bg-[#f4f6f8] border-b border-[#d5dbe1]">
-              {repGroups ? (
+              {view ? view.rows.map((row,r) => <tr key={r}>{row.map((label,i) =>
+                <th key={i} colSpan={r ? 1 : view.spans[i]} rowSpan={!r && view.spans[i] === 1 ? view.rows.length : 1}
+                  className="bg-[#f4f6f8] border border-[#d5dbe1] px-3 py-2 whitespace-nowrap">{label}</th>)}</tr>) : repGroups ? (
                 <>
                   <tr>
                     {!hasOrdinal && <th rowSpan={2} className="sticky left-0 z-30 bg-[#f4f6f8] w-10 py-2 px-2 text-center border-r border-[#e1e5ea]">STT</th>}
@@ -1117,6 +1286,7 @@ function ErpReportView({ page, config, onNotify }) {
                 </>
               ) : (
                 <tr>
+                  {numberGutter && <th className="w-10 bg-[#f4f6f8]">#</th>}
                   {!hasOrdinal && <th className="sticky left-0 z-30 bg-[#f4f6f8] w-10 py-2 px-2 text-center border-r border-[#e1e5ea]">STT</th>}
                   {resultColumns.map((c) => (
                     <th
@@ -1132,10 +1302,18 @@ function ErpReportView({ page, config, onNotify }) {
                   ))}
                 </tr>
               )}
+              {resultColumns.length > 0 && (
+                <tr className="border-t border-[#d5dbe1] bg-[#f4f6f8]">
+                  {numberGutter && <th className="bg-[#f4f6f8] border-r border-[#e1e5ea]" />}
+                  {!hasOrdinal && <th className="sticky left-0 z-30 bg-[#f4f6f8] border-r border-[#e1e5ea]" />}
+                  {resultColumns.map(renderColFilterCell)}
+                </tr>
+              )}
             </thead>
             <tbody>
               {resultRows.map((r, i) => (
                 <tr key={r.id ?? i} className="border-b border-[#e5e8ec] hover:bg-[#f5f9fd]">
+                  {numberGutter && <td className="text-center">{i+1}</td>}
                   {!hasOrdinal && <td className="sticky left-0 z-10 bg-white py-1.5 px-2 text-center border-r border-[#ebeff3]">{i + 1 + (result ? (result.page - 1) * result.limit : 0)}</td>}
                   {resultColumns.map((c) => {
                     const isFrozen = repFrozen.has(c.key)
@@ -1160,6 +1338,7 @@ function ErpReportView({ page, config, onNotify }) {
             {repTotals && (
               <tfoot className="sticky bottom-0 z-10 bg-[#eef3f8] border-t-2 border-[#c7d3e0] font-semibold text-[12.5px]">
                 <tr>
+                  {numberGutter && <td/>}
                   {!hasOrdinal && <td className="sticky left-0 z-20 bg-[#eef3f8] py-1.5 px-2 text-center border-r border-[#d5dbe1] text-[#005e9c]">Tổng</td>}
                   {resultColumns.map((c, idx) => (
                     <td
@@ -1179,7 +1358,7 @@ function ErpReportView({ page, config, onNotify }) {
           </table>
             )
           })()}
-          {!resultRows.length && <p className="p-4">Không có dòng dữ liệu phù hợp.</p>}
+          {!layoutMessage && !resultRows.length && <p className="p-4">Không có dòng dữ liệu phù hợp.</p>}
         </div>
       )}
     </div>
@@ -1559,6 +1738,7 @@ function InstantStock({ page }) {
   }
   async function calculate(event) {
     event.preventDefault()
+    if (snapshotMode) return
     if (!values.ma_kho.trim()) return setMessage('Nhập mã kho.')
     setBusy(true)
     try {
@@ -1592,7 +1772,7 @@ function InstantStock({ page }) {
       </fieldset>
       <footer className="flex items-center justify-end gap-3 border-t border-[#ccc] bg-[#e1edf9] p-[15px]">
         <span role="status">{message}</span>
-        <button disabled={busy} className="h-[27px] bg-[#005e9c] px-3 text-white" title="Tính trên sổ MES cục bộ">Thực hiện</button>
+        <button disabled={busy || snapshotMode} className="h-[27px] bg-[#005e9c] px-3 text-white disabled:opacity-50" title={snapshotMode?'Chưa hỗ trợ tính lại trên bản sao':'Tính trên sổ MES cục bộ'}>Thực hiện</button>
       </footer>
     </form>
     {lookup && <Lookup field={lookup} close={()=>setLookup(null)} select={value=>{change(lookup.key,value);setLookup(null)}}/>}
@@ -1600,6 +1780,8 @@ function InstantStock({ page }) {
 }
 
 export default function ErpSubpage({ page }) {
+  if(snapshotMode && ['/MES/Production','/IN/MesInventory'].includes(page.route))
+    return <StandardPage page={{...page,kind:page.route.includes('/Vouchers/')?'voucher':'list'}}/>
   if (page.route === '/IN/List/INTonKhoTucThoi') return <InstantStock page={page}/>
   if (page.route === '/MF/Reports/MfBcCauTrucSP') return <BomComponentsReport />
   if (page.route === '/MES/PhanBoTGDung') return <StopLineAllocation />
@@ -1618,6 +1800,7 @@ export default function ErpSubpage({ page }) {
 
 function StandardPage({ page }) {
   const fallbackConfig = useMemo(() => getPageConfig(page), [page])
+  const [loadError,setLoadError]=useState('')
   const [liveData, setLiveData] = useState(null)
   const [toast, setToast] = useState('')
   const app = page.app || (page.route.startsWith('/MES') ? 'MES' : 'ERP')
@@ -1636,11 +1819,14 @@ function StandardPage({ page }) {
           filters: opts.filters ?? {},
         })
         if (res && res.found && (page.kind !== 'report' || res.kind === 'report') && (page.app !== 'ERP' || res.kind === page.kind)) {
+          setLoadError('')
           setLiveData(res)
         } else {
+          setLoadError('Màn hình này chưa có dữ liệu tương ứng trên erp_full.')
           setLiveData(null)
         }
-      } catch {
+      } catch (error) {
+        setLoadError(error.message)
         setLiveData(null)
       }
     },
@@ -1649,7 +1835,7 @@ function StandardPage({ page }) {
 
   useEffect(() => {
     setLiveData(null)
-    if (fallbackConfig.kind === 'list' || fallbackConfig.kind === 'voucher' || fallbackConfig.kind === 'report') {
+    if (snapshotMode || fallbackConfig.kind === 'list' || fallbackConfig.kind === 'voucher' || fallbackConfig.kind === 'report') {
       loadLive({ page: 1 })
     }
   }, [loadLive, fallbackConfig.kind])
@@ -1687,6 +1873,8 @@ function StandardPage({ page }) {
     }
     return fallbackConfig
   }, [fallbackConfig, liveData])
+
+  if(snapshotMode && !liveData)return <p className="p-5">{loadError || 'Đang đọc erp_full…'}</p>
 
   return (
     <>

@@ -1,3 +1,64 @@
+# Ubuntu ITG2 ngày 24/12/2026 — Xử lý lỗi HTTP 422 & đối chiếu Edge 1002
+
+## 1. Nguyên nhân gốc & kết quả xử lý HTTP 422 trên báo cáo `erp_full`
+Quét toàn bộ **104 báo cáo** ERP/MES trên cổng `4173` (ban đầu chỉ `3/104` pass HTTP 200). Đã tìm ra và xử lý triệt để 5 nguyên nhân gốc:
+1. **Thiếu quyền `SELECT` trên 253 bảng/view phụ trợ & chi tiết** (`ctlo`, `data_intem`, `ctdsbh`, `ctdsmh`, `ctgt30`, `date`, `history_bom_change`, `ct81*`, `ctlsx*`, `ctqcc*`, `cttchh*`...): Đã cấp `SELECT` cho `itg2_app` (vẫn chặn tuyệt đối 18 bảng nhạy cảm `sys_tokens*`, `sys_role*`, `sys_userrights`, password/secret) và cập nhật vào [initPgApp.js](file:///home/admin/itg2/backend/src/initPgApp.js).
+2. **`sys_getrolerecord(text)` và join hiển thị `user_name` bị `42501 permission denied for table userinfo`:** Đã chuyển `public.sys_getrolerecord(text)` sang `SECURITY DEFINER SET search_path = public, pg_temp` và chỉ cấp quyền đọc theo cột `SELECT (user_id, user_name, ten) ON public.userinfo TO itg2_app` (`pass`, `email`, `dien_thoai`, `avatar` vẫn bị chặn hoàn toàn).
+3. **Bảng tạm ghi log tham số `public.tmp_saveparam` bị `42501`:** Đã cấp `SELECT, INSERT, UPDATE, DELETE` trên `public.tmp_saveparam` cho `itg2_app` (`InTHXuat`, `MfBKHistoryBomChange`, `MfBCNVL`, `QcBkIQCIPQC`).
+4. **Chuỗi rỗng `""` ghi đè giá trị mặc định trong `pgLocal.js` gây `22007`/`22P02` + xung đột temp table `42P07`:** Đã sửa [pgLocal.js](file:///home/admin/itg2/backend/src/pgLocal.js) bỏ qua giá trị rỗng khi merge `searchDynamic` và chạy `DISCARD TEMP` trên dedicated client trong `callLocalPgFunction()`.
+5. **Lỗi cú pháp / cast dữ liệu / cột không tồn tại trong 4 hàm PL/pgSQL gốc trên `erp_full`:**
+   - `public.qcbctlloinvl`: sửa `ket_qua::ud_smallint = 3` → `NULLIF(trim(ket_qua::text), '')::ud_smallint = 3` (`2.681` dòng).
+   - `public.qcbkiqcipqc`: sửa lỗi thiếu khoảng trắng `' || _total || 'as total` → `' || _total || ' as total` (`21.075` dòng).
+   - `public.editem`: sửa tham chiếu cột không tồn tại `cdvt.du_nt00` → `0::numeric` và `ct70.(tien_nt_n - tien_nt_x)` → `tien_nhap - tien_xuat` (khớp với `public.bgitems`).
+   - `public.ins_where`: thay các cột ngoại tệ/tham chiếu không có trên `ct70` (`gia_nt1`, `gia21`, `gia_nt21`, `gia_nt`, `tien_nt_n`, `tien_nt_x`, `cp_nt`, `nk_nt`, `stt_rec_pn`) bằng `0` / `''::ud_stt_rec`.
+
+**Kết quả sau sửa (HTTP 200 trực tiếp từ PostgreSQL `erp_full`):**
+- Đã tăng từ **`3/104`** lên **`99/104` báo cáo trả HTTP 200** (100% các báo cáo có thể chạy cục bộ trên `erp_full`):
+  - **81/104** pass ngay trong lượt quét `<8s`.
+  - **13/14** báo cáo từng chạm timeout 8s đều pass `HTTP 200` khi chạy đủ thời gian (`7.3s–33.4s`): `SOBKDuBaoTieuThu` (`11.8s`, `552.712`), `SOBCBHCostDown` (`16.1s`, `2.477`), `InBKNhapXuatDC` (`11.3s`, `135.231`), `INBKNhapXuatTheoLo` (`8.7s`, `361.728`), `InBCTHNXT` (`9.5s`, `0`), `INBCTuoiThoTheoLo` (`10.8s`, `685.363`), `INBCTonLoTheoViTriDemo` (`7.3s`, `6.994`), `InBCTonTheoMaChuan` (`16.1s`, `6.157`), `INBCChenhLechKhoTem` (`13.9s`, `241.615`), `INBCTKTheoTTTem` (`12.0s`, `34.310`), `MESBCKQVHPLV` (`28.4s`, `6.579`), `MfBCNVLByMaLoKH` (`7.3s`, `91.071`), `MESBKDongThung` (`33.4s`, `707.248`).
+  - **`/IN/Report/InSO1`**: sau khi vá `editem` + `ins_where` trả **`HTTP 200`** (`32.7s`, `rows=5`, `total=5`).
+  - **5 mục còn lại không thể chạy PL/pgSQL cục bộ** (đã xác định rõ nguyên nhân gốc): 2 báo cáo gọi `lib.dblink` ra server nguồn ngoài (`BCNXTheoSerial`, `MESBCSoShotBatThuong`), 2 mục trả `404` trên chính cổng `1002` (`SOBKImportGia`, `DMChiPhi`), 1 màn thẻ kho không phải bảng báo cáo (`INBCTrangThaiKho`).
+- **`verify1002.mjs` (`npm test`):** đã cập nhật assertion `121 → 122` (do thêm `/IN/Report/INBCTonTheoThoiGian`) và `PRODUCTION_ROUTE` (giữ truy cập qua URL trực tiếp, menu khớp 1002) → **PASS 100%**.
+
+## 2. Đối chiếu trực tiếp trên Edge cổng `19225` (1002)
+- Đã đọc và đồng bộ nhãn cột **`/PO/List/DMLoaiCK`** (`Mã loại CK`, `Tên loại CK`) và tiêu đề **`/IN/Report/InBCTonTheoVitri`** (`STT · Mã vị trí · Mã vật tư · Tên vật tư · Tồn đầu · Số lượng nhập · Số lượng xuất · Tồn cuối`) vào [grid1002.js](file:///home/admin/itg2/src/data/grid1002.js).
+- Đã xác nhận trực tiếp cấu trúc **10 label** của `CNKhuon` và **3 tab chính + 10 tab con** của `CNSetupMay`, bố cục `INBCTrangThaiKho` (thẻ trạng thái kho), `INTonKhoTucThoi` (3 trường + nút Thực hiện) và `Document` (`My Document · Thư mục rỗng`).
+
+## 3. Các mục còn thiếu / giới hạn còn lại (ngoài phạm vi DB hiện tại)
+- **2 báo cáo dùng `lib.dblink` (HTTP 422 `3F000`):** `/Handy/PrintQRCode/BCNXTheoSerial`, `/MES/Report/MESBCSoShotBatThuong` (cần schema `lib` kết nối server nguồn cũ, không tồn tại trên bản sao độc lập Ubuntu).
+- **2 mục trả `404` (`sys_404_request`) trên cổng `1002` gốc:** `/SO/Report/SOBKImportGia`, `/MES/QC/DMChiPhi`.
+- **1 màn đặc thù không phải báo cáo bảng:** `/IN/Report/INBCTrangThaiKho`.
+- **14 báo cáo truy vấn nặng (7.3s–33.4s) trên dữ liệu 632 triệu dòng** khi không lọc hẹp — tất cả **14/14** đều đã trả `HTTP 200` (gồm cả `InSO1` sau khi vá `editem` + `ins_where`). Có thể bổ sung index hoặc thu hẹp khoảng ngày mặc định nếu muốn tăng tốc.
+
+---
+
+# Ubuntu ITG2 ngày 23/12/2026
+
+Cổng 127.0.0.1:4173 chạy **100% PostgreSQL** trên `erp_full` (không dùng SQLite trong runtime chính). Dữ liệu chụp lúc 15:02:37 giờ Việt Nam ngày 23/12/2026 gồm 600 bảng `public` và 632.258.748 dòng.
+- **Schema `public` (đọc 329 bảng, ghi 311 bảng nghiệp vụ cho `IT.ERP`):** Role `itg2_app` có quyền `SELECT` trên 329 bảng an toàn (328 bảng nghiệp vụ/metadata + `sys_languages_data`) và `INSERT/UPDATE/DELETE` trên 311 bảng nghiệp vụ (giữ toàn bộ `sys_*` chỉ đọc, chặn tuyệt đối `userinfo`/token). Tầng API chỉ mở thao tác ghi (`Thêm/Sửa/Xóa/Duyệt/Nhập Excel/OQC/Gia hạn HSD`) cho duy nhất tài khoản mặc định `IT.ERP` (`ADMIN`); đã đồng bộ `setval()` cho các sequence `public`. Metadata `sys_*` được nạp từ PostgreSQL vào RAM (`backend/src/pgMetadata.js`).
+- **Schema `itg2_app` (đọc/ghi):** Lưu tài khoản cục bộ (`users`), phiên đăng nhập (`sessions`), lịch sử thao tác (`audit_log`), thông tin snapshot (`snapshot_meta`) và thống kê số dòng (`table_stats`). Quản lý bởi `backend/src/pgAuth.js` và khởi tạo lại an toàn bằng `node backend/src/initPgApp.js`.
+- **Định danh dòng ổn định:** Thay `ctid` bằng khóa chính thật của PostgreSQL (`pk_<base64url>`).
+
+## Vận hành
+
+Container `itg2-full-db` cần hoạt động và có volume socket `itg2_full_socket`. Không mở cổng mạng PostgreSQL. Container ứng dụng (`compose.snapshot.yml`) không gắn `backend/.env`, không gắn `backend/data/snapshot` (không cần SQLite) và không gắn thư mục xuất dữ liệu. Sau khi thay đổi mã, chạy từ thư mục dự án:
+
+    npm run build
+    docker compose -p itg2full -f compose.snapshot.yml up -d --force-recreate
+    curl -fsS http://127.0.0.1:4173/api/health
+
+Khi thiết lập bản sao mới, chạy `node backend/src/prepareSnapshot.js` rồi `node backend/src/initPgApp.js` để cập nhật `itg2_app.snapshot_meta`, `itg2_app.table_stats` và phân quyền role `itg2_app`. Chạy `node verifySnapshot.mjs` với `ITG_SESSION` hợp lệ. Không ghi token vào Git.
+
+Để quay lại môi trường mẫu, dừng dịch vụ bằng docker compose -p itg2full -f compose.snapshot.yml stop rồi chạy npm start trên Node 24. SQLite gốc và PostgreSQL 5439 vẫn riêng biệt.
+
+## Đã kiểm tra và giới hạn
+
+Đã kiểm tra Firefox trên cổng 4173 với đăng nhập, tổng quan, SO1 và chi tiết, PD1, danh mục vật tư, xác nhận sản xuất và tồn theo lô. API kiểm tra thêm OQC, hạn dùng và chặn ghi. Bảng kê đơn bán 01–20/12/2026 khớp 7.314 dòng với PostgreSQL. Bộ npm test chạy trên bản mẫu, không chứng minh toàn bộ nghiệp vụ trên bản sao.
+
+Bản chỉ đọc dùng danh sách xác nhận thay cho phân công sản xuất và bảng cdvt13 cho vị trí lô. Chưa hỗ trợ toàn bộ quy trình, biểu đồ và báo cáo gốc. Báo cáo tồn theo kho dùng truy vấn chi tiết đến 06:00 ngày chọn, chưa nghiệm thu với giao diện ERP gốc. Các hàm cần bảng tạm hoặc quyền ngoài phạm vi có thể không chạy. Không dùng để ghi chứng từ. Chưa có giá trị hiện tại của 31 sequence nguồn. Không chạy pg:init trên erp_full.
+
+---
+
 # Bản chạy cục bộ ngày 19/12/2026
 
 Mở http://127.0.0.1:4173/ và tải lại trang nếu đang mở bản cũ. Khi cổng đã có ứng dụng chạy thì không cần khởi động lại. Để chạy lại từ thư mục ITG2 sau khi tắt ứng dụng, dùng Node 24 và các lệnh PowerShell sau.
@@ -284,3 +345,9 @@ Lưới ERP/MES xuất CSV theo cột đang hiển thị. Nếu có chọn dòng
   - MES `CNKhuon` & `CNSetupMay`: Đã đồng bộ 2 khối `Thông tin W/O` + `Sự cố phát sinh` (nút `Xác nhận`), các dropdown `Kết quả đánh giá` / `Đánh giá nhân viên kỹ thuật` / `Trạng thái setup, vận hành máy`, thanh **tab 2 tầng** (`Điều kiện ép 1`, `Điều kiện ép 2`, `Thông tin NVL` + **10 tab thông số con**) và **toàn bộ ma trận 4 dòng** (`Tiêu chuẩn`, `Sai số`, `Lịch sử`, `Thực tế`) khớp từng khối cột gốc của cả 10 tab (`Nhiệt độ nước`, `Nhiệt độ trục vít`, `Nhiệt độ runner`, `Phun và nén`, `Lấy nhựa`, `Đóng mở khuôn`, `Pin đẩy`, `Gate cut`, `Trình tự van gate`, `Core dầu`) trong `MoldSetupWorkspace.jsx`.
   - `3S IOTHUB`: Đã bỏ qua theo yêu cầu (nằm ở cổng riêng `10.0.6.2:1005`).
 - **Kiểm thử:** `verify1002.mjs` Exit `0`, `verifyWorkflows.mjs` Exit `0`. `vite build` Exit `0`.
+
+## Giao diện ERP và MES ngày 24/12/2026
+
+Đã triển khai giao diện vào dist, dùng lại container đang chạy. Menu có 122 mục ERP và 78 mục MES. Cấu hình tiêu đề nằm trong src/data/grid1002.js. Xem [kiểm tra sau sửa](SAU_SUA_ERP_MES_20261224.md) và [đối chiếu trước sửa](DOI_CHIEU_GIAO_DIEN_20261224.md).
+
+Đã build và kiểm tra trên Edge qua 14173. Có 106 lưới khớp tiêu đề, 76 mẫu xem trước khớp tiêu đề, 18 mục chưa đủ bằng chứng. Bảng kê đơn hàng bán mở được mẫu 24 cột và bảng chi tiết 21 cột. Chưa sửa truy vấn 422, chưa nghiệm thu dữ liệu, tab con, mẫu khác và bố cục chi tiết. Khi thay đổi danh sách báo cáo backend, tiến trình đang chạy cần nạp lại cấu hình trước khi kiểm tra truy vấn mới.

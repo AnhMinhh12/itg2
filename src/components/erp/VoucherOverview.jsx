@@ -1,3 +1,4 @@
+import {snapshotMode} from '../../services/api'
 import {useState, useEffect} from 'react'
 import {Search, Save, FilePlus, Plus, SquarePen, X, ChevronUp, ChevronDown, Trash2, Download, Printer, Copy, CheckCircle2, FileDown, ArrowRight, ExternalLink} from 'lucide-react'
 import {readVoucher, saveVoucher, itemBalances, localRows} from '../../services/api'
@@ -174,7 +175,7 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
   useEffect(()=>{
     let active=true
     setPrices(null)
-    if (priced) {
+    if (priced && !snapshotMode) {
       const sale = view.code==='SO1'
       Promise.all([localRows(sale?'dmbanggiact':'dmgiamuact'), sale?localRows('dmbanggia'):[],localRows('dmthue'),localRows('dmmack')])
         .then(([rows,headers,taxes,discounts])=>{if(active)setPrices({rows,headers,taxes,discounts,code:view.code})})
@@ -217,6 +218,7 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
   // Cache master catalogs (dmvt, cdvt, dmkh) for instant auto-fill when picking SKU or Customer
   useEffect(()=>{
     let active=true
+    if(snapshotMode)return
     Promise.all([
       localRows('dmvt').catch(()=>[]),
       itemBalances().catch(()=>localRows('cdvt').catch(()=>[])),

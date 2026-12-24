@@ -32,6 +32,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 dotenv.config({ path: path.resolve(__dirname, '..', '.env') })
 
 const app = express()
+const snapshot = process.env.ITG_SNAPSHOT === '1'
 const PORT = Number(process.env.PORT || 4000)
 const HOST = process.env.HOST || '127.0.0.1'
 
@@ -50,6 +51,16 @@ app.use(
   })
 )
 app.use(express.json({ limit: '2mb' }))
+
+if (snapshot) {
+  const { snapshotRouter } = await import('./snapshot.js')
+  app.use('/api', await snapshotRouter())
+  const {readFileSync} = await import('node:fs')
+  app.get(['/', '/index.html'], (_req,res) => {
+    const html = readFileSync(path.resolve(__dirname,'../../dist/index.html'),'utf8')
+    res.set('Cache-Control','no-store').send(html.replace('<html ', '<html data-snapshot="true" '))
+  })
+}
 
 app.get('/api/health', (_req, res) => {
   if (!hasLocalDb()) {
@@ -354,6 +365,6 @@ if (process.env.ITG_SERVE_DIST === '1') {
 }
 
 app.listen(PORT, HOST, () => {
-  console.log(`3SERP Local SQLite API running at http://${HOST}:${PORT} (Read/Write safe copy)`)
-  console.log(`Database file: ${LOCAL_DB_PATH}`)
+  console.log(`ITG2 ${snapshot ? 'erp_full (PostgreSQL native)' : 'SQLite'} at http://${HOST}:${PORT}`)
+  console.log(snapshot ? 'PostgreSQL: erp_full (public read-only + schema itg2_app, zero SQLite)' : `Database file: ${LOCAL_DB_PATH}`)
 })
