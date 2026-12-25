@@ -1,4 +1,5 @@
 import { calculateLabDemand } from './pgDemandLab.js'
+import { readPgMesInventory, readPgMachineReport, readPgSalesDemand, readPgLotTrace, readPgMaterialPlan } from './pgProduction.js'
 import { mesTrace } from './pgMesTrace.js'
 import { priceHistoryPg, importPricesPg } from './pgPrices.js'
 import { previewStock } from './pgInstantStock.js'
@@ -494,6 +495,11 @@ export async function snapshotRouter() {
   if (process.env.ITG_VOUCHER_LAB === '1') api.post('/mes/demand', send(req => calculateLabDemand(pool, req.user)))
   api.get('/mes/trace', send(req => mesTrace(pool, req.query, req.user)))
   api.get('/production/stock-report', send(req => previewStock(pool, req.query, req.user, captured)))
+  api.get('/production/inventory', send(req => readPgMesInventory(pool, req.user, req.query)))
+  api.get('/production/machine-report', send(req => readPgMachineReport(pool, req.user, req.query)))
+  api.get('/production/demand', send(req => readPgSalesDemand(pool, req.user, req.query)))
+  api.get('/production/trace', send(req => readPgLotTrace(pool, req.user, req.query)))
+  api.get('/production/material-plan', send(req => readPgMaterialPlan(pool, req.user, req.query)))
   api.get('/production', send((req) => pageData('mes_oi_confirm', { ...req.query, _canWrite: isDefaultAdmin(req.user) })))
   api.get('/voucher', send((req) => voucher(req.query)))
   api.post('/voucher', send((req) => savePgVoucher(pool, table, req.body || {}, req.user)))

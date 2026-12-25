@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import {parse} from '@babel/parser'
 import assert from 'node:assert/strict'
-const {sources,menu,relations,constraints,triggers,routines}=JSON.parse(fs.readFileSync(0,'utf8'))
+const apiOnly=process.argv.includes('--api-only')
+const {sources,menu,relations,constraints,triggers,routines}=apiOnly?{sources:{}}:JSON.parse(fs.readFileSync(0,'utf8'))
 const read=f=>fs.readFileSync(f,'utf8')
 for(const [f,s] of Object.entries(sources)) assert(read(f)===s,'Container khác workspace '+f)
 const date=new Date().toISOString().slice(0,10)
@@ -39,6 +40,8 @@ const missing=clients.filter(c=>!api.some(a=>a.snapshot&&matches(a,c)))
 const active=api.filter(a=>a.snapshot)
 doc('API_INVENTORY','API ITG2',`Quét AST của snapshot.js, server.js, api.js và Shell.jsx. Có ${active.length} đăng ký snapshot, ${api.length-active.length} đăng ký nhánh server khác và ${clients.length} lời gọi HTTP tĩnh. Hàm phía client có thể chưa được UI sử dụng. Dòng nguồn tính từ 1.
 
+Đếm riêng từng cặp phương thức và đường dẫn. Trong ${active.length} đăng ký có ${active.filter(a=>a.path==='/api/mes/demand').length} chỉ dùng trong lab (POST /api/mes/demand), một ALL bị chặn và hai đường dẫn GET /api/meta/page và GET /api/page cùng handler. Đây là số đăng ký trong mã ITG2. Chưa xác định tổng số API của 1002.
+
 Snapshot dùng JSON và Bearer. Sau middleware xác thực, tài khoản phải có vai trò ADMIN (401/403). Ghi yêu cầu quản trị mặc định, trừ POST /api/reports/documents là truy vấn. /api/pg/call/:name bị chặn 403. Đường dẫn chưa hỗ trợ đi tới 501 sau kiểm tra quyền. Báo cáo không hỗ trợ hoặc chạy lỗi có thể trả 422. Lỗi client đọc data.error. Xem handler để xác định cấu trúc trả về từng nhánh. Chưa thu request/response từ 1002.
 
 ## Đăng ký theo chế độ
@@ -48,6 +51,11 @@ ${table(['Chế độ','HTTP','Nguồn','Đầu handler','Client khớp'],api.ma
 ## Lời gọi và tham số
 
 ${table(['Nguồn','Hàm / biến','Snapshot','Biểu thức request'],clients.map(c=>[c.line,c.owner,missing.includes(c)?'Thiếu':'Có route',c.request]))}`)
+if(apiOnly){
+ fs.writeFileSync('API_INVENTORY.md',docs.API_INVENTORY)
+ console.log('Snapshot',active.length,'Client',clients.length,'Missing',missing.length)
+ process.exit(0)
+}
 doc('DATABASE_INVENTORY','Catalog erp_full',`Đọc pg_catalog trong một giao dịch REPEATABLE READ READ ONLY bằng itg2_app. Loại schema hệ thống. Không lưu bản ghi nghiệp vụ hay thân hàm. Tên bảng và lời gọi trong thân hàm chỉ là ứng viên theo từ khóa SQL và tên catalog. Có thể trùng tên, khớp chú thích hoặc bỏ sót SQL động. Dấu dblink chỉ phản ánh tham chiếu văn bản.
 
 ## Quan hệ (${relations.length})

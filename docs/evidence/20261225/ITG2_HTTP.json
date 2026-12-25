@@ -1,0 +1,4911 @@
+{
+  "run": "T166218114",
+  "date": "2026-12-25",
+  "codes": {
+    "/IN/Report/InSO1": "42703",
+    "/IN/Report/InBCTonKho": "42601",
+    "/Handy/PrintQRCode/BCNXTheoSerial": "3F000",
+    "/MES/Report/MESBCSoShotBatThuong": "3F000"
+  },
+  "screens": [
+    {
+      "route": "/Document",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/ActivityStamp",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/ActivityStampTO2",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/BCNXTheoSerial",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          422
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/CartonInfo",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/Materials",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/MergeCartons",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/Pallets",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/Products",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/Productss",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/SplitCarton",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/UpdatePallet",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/Handy/PrintQRCode/UpdateTemLog",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/DNV",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/DXV",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/KK0",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMDVT",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMKhoHang",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMLo",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMNhomVT",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMQdDVT",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMVatTu",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/DMViTri",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/List/INTonKhoTucThoi",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/PND",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/PXA",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/PXB",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/BCCanhBaoHSD",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCChenhLechKhoTem",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCGoiYLayHang",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCHangDaChiThi",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCTKTheoTTTem",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCTonKhoTheoSoKhuon",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCTonLoTheoViTriDemo",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCTonTheoThoiGian",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCTrangThaiKho",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmkho",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmday",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmvitri",
+          200
+        ],
+        [
+          "GET",
+          "/api/warehouse/balances",
+          200
+        ],
+        [
+          "GET",
+          "/api/warehouse/catalog",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCTuoiThoTheoLo",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBCViTriKhoTrong",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBKKiemKe",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/INBKNhapXuatTheoLo",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBCTHNXT",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBCTonKho",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          422
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoKho",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoLo",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoMaChuan",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoVitri",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBKNhap",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBKNhapXuatDC",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InBKXuat",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InSO1",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          422
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InTHNhap",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/IN/Report/InTHXuat",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/ITG/DSTinhTrangMay",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/machines/latest",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mflist_line",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mflist_machine",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/iot_data_state_machine_realtime_v2",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/iot_data_production_realtime",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/DMDieuKienEp",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/DMHoSoKhuon",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/DMMayDuc",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/DMNhomNNDungMay",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/ListDMKhuon",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfBomBop",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfListLine",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfListLineGr",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfListMachine",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfListNNDungMay",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfListProcessGroup",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Lists/MfListStation",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/MF/PD1",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/MF/PD2",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/MF/Reports/BKCLTK",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/PhanBoTGDung",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_allocation_stop_line",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmnndungmay",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/DMChiPhi",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/DMDungCuDo",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/DMTaiLieuAPQP",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/GiaHanHSD",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/quality",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/IQC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/List/QcDmVt",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/OQC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/quality",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/PQC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/PSR",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/QCC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/QcDmLoi",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/QcDmNhChiTieu",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/QcDmNhLoi",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/BKCTQCDmvt",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QCBKTemTheoPhieuTCHH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTHLoiNVL",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTHLoiTP",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTLLoiNVL",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTLLoiTP",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QcBkIQCIPQC",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Report/QcBkctloi",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCLPSTPYC",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCTCHH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCTHSLMLSPTT",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCTKCDXL",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/QLT",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/BKDGDT",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/BKDSNVDM",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCDangKyNGByIdOI",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCKQVHPLV",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCNSVH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCOEE",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCSoShotBatThuong",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          422
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCTTSPTHSK",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCThuHoiNVL",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCThuKhuon",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBCVersionOI",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKBoSungShot",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKCBSX",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKCTBoShot",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKCapNVL",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKDKep",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKDTDG",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKDangKyNG",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKDongThung",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKGopTachThung",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKNGLinhKien",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKPhanBoTGDung",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKPhatSinh",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKSetup",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKTDCavity",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKThayKhuon",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MESBKWO",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MfBCNVL",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MfBCNVLByMaLoKH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Report/MfBCTGDC",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Reports/BCTHLDC",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Reports/BCTKHSX",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/SO/List/QcDmChiTieu",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/SO/List/QcDmDVDL",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Vouchers/CNKhuon",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmhosokhuon",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_van_hanh_khuon",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_van_hanh_khuon_pause",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/Vouchers/CNSetupMay",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmhosokhuon",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_setup_may",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_setup_may_pause",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_setup_may_nvl",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/mes_oi_setup_may_ct",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmvt",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmdieukienepct",
+          200
+        ],
+        [
+          "GET",
+          "/api/data/dmdieukienep_nvl",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MES/WO2",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MF/Lists/MfBOM",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MF/Lists/MfDmCongDoan",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MF/Lists/MfDmFc",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MF/Lists/MfListRouting",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MF/Reports/MfBKHistoryBomChange",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/MF/Reports/MfBcCauTrucSP",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/reports/bom-components",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/BG0",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMCP",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMDKThuongMai",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMGiaMuaKH",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMLoaiCK",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMNCC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMNhomNCC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMQuocTich",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/List/DMThueNK",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/PO1",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/PR0",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/PR1",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/PXC",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/RQ2",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBCDSMuaHangNCC",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBCLSGia",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBKDonHang",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBKHoaDon",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBKXuatTra",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBKYCDoiTra",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBKYCMua",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBkYcnhap",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POBknhap",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POStatus",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POTHXuatTra",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/Report/POThNhap",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/PO/YCN",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/QC/DMTaiLieuPPAP",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/ChiThiLoXuat",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/DX2",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/HDA",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/HDF",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMBangGia",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMHTTT",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMKhachHang",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMNhanVien",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMNhomKH",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMThanhToan",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/List/DMThueGTGT",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/RQ1",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBC2ChiTieu",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCBHCostDown",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCDSTheoKH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCDSTheoNhomVT",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCLSGia",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCPTThoiGian",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCQuyTrinhBH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCTienDoGH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBCTinhTrangDoiHang",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKBaoGia",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKCTHangTraLai",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKDonHang",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKDuBaoTieuThu",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKHoaDonBH",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKImportGia",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/import/prices",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKLenhGiaoHang",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOBKYCDoiTra",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOTH1",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/Report/SOTongHopHangTraLai",
+      "clicked": true,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "POST",
+          "/api/reports/documents",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/SO1",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/SQ1",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    },
+    {
+      "route": "/SO/TO2",
+      "clicked": false,
+      "matched": true,
+      "calls": [
+        [
+          "GET",
+          "/api/auth/me",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ],
+        [
+          "GET",
+          "/api/page",
+          200
+        ]
+      ]
+    }
+  ],
+  "trial": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/SO1",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/SO/SO1",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/SO1",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/SO/SO1",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/SO1",
+      "action": "",
+      "status": 400,
+      "expected": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/SO1",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/SO1",
+      "action": "0",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/SO1",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mes/demand",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mes/demand",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/MES/MF/PD1",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/MES/MF/PD1",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/MES/MF/PD1",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/local/batch",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/IN/PXA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/IN/PXA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/IN/PXA",
+      "action": "1",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/IN/PXA",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/local/batch",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/qr/generate",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/local/batch",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quality",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/quality",
+      "route": "",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/IN/PND",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/IN/PND",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/IN/PND",
+      "action": "1",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/IN/PND",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/local/batch",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mes/demand",
+      "route": "",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "1",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/data/ph81",
+      "route": "",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/local/batch",
+      "route": "",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/IN/PND",
+      "action": "0",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "0",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "2",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mes/trace",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/mes/trace",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mes/demand",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/IN/PND",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/IN/PND",
+      "action": "2",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/data/ph74",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "2",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "GET",
+      "path": "/api/voucher",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "2",
+      "status": 404,
+      "expected": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "15",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/voucher/approve",
+      "route": "/SO/HDA",
+      "action": "2",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "GET",
+      "path": "/api/production/stock-report",
+      "route": "",
+      "action": "",
+      "status": 200,
+      "expected": "2xx"
+    },
+    {
+      "method": "POST",
+      "path": "/api/mes/demand",
+      "route": "",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "PUT",
+      "path": "/api/data/ph81/:rowid",
+      "route": "",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    },
+    {
+      "method": "POST",
+      "path": "/api/import/grid",
+      "route": "/SO/HDA",
+      "action": "",
+      "status": 409,
+      "expected": 409
+    }
+  ]
+}

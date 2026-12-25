@@ -9,16 +9,23 @@ const query=async(sql,args)=>(await db.query(sql,args)).rows
 const run='T'+Date.now().toString().slice(-9)
 const user='IT.ERP'
 let token
+const trialCalls=[]
 async function api(path,body,status,method){
  const r=await fetch('http://127.0.0.1:14825/api/'+path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)})
  const data=await r.json()
+ if(process.env.ITG_SCREEN_AUDIT==='1'){
+   const url=new URL(r.url)
+   const route=body?.route||url.searchParams.get('route')||''
+   const action=path==='voucher/approve' ? (body.targetStatus || (body.approve===false?'0':'2')) : ''
+   trialCalls.push({method:method||(body?'POST':'GET'),path:url.pathname.replace(/^(\/api\/data\/[^/]+)\/.+$/,'$1/:rowid'),route,action,status:r.status,expected:status||'2xx'})
+ }
  if(status) assert.equal(r.status,status,JSON.stringify(data).slice(0,150))
  else if(!r.ok) throw Error(path+' '+r.status+' '+data.error)
  return data
 }
 const day='2026-12-25', sku='LAB-FG', material='TEST-RM', warehouse='WH-'+run
-const routes={SO1:'/SO/SO1',PD1:'/MES/MF/PD1',PXA:'/IN/PXA',PND:'/IN/PND',HDA:'/SO/HDA'}
-const names={SO1:'ct64',PD1:'ctlsx',PXA:'ct84',PND:'ct74',HDA:'ct81'}
+const routes={SO1:'/SO/SO1',PD1:'/MES/MF/PD1',PXA:'/IN/PXA',PND:'/IN/PND',HDA:'/SO/HDA',PO1:'/PO/PO1'}
+const names={SO1:'ct64',PD1:'ctlsx',PXA:'ct84',PND:'ct74',HDA:'ct81',PO1:'ct94'}
 async function voucher(code,qty,extra={},detail={},id){
  const item=code==='PXA'?material:sku
  const fields={ma_kho:warehouse,ma_dvcs:'001',so_ct:run+code,ngay_ct:day,ngay_lct:day,status:'0',ma_nt:'VND',ty_gia:1,ma_kh:'TEST-CUSTOMER',t_so_luong:qty,ma_gd:'1',...extra}
@@ -166,6 +173,64 @@ try{
  assert.deepEqual(await query('SELECT so_luong::int qty FROM mfkhsx_po_fc'),[{qty:4}])
  await api('data/ph81/'+sale.id,{status:'0'},409,'PUT')
  await api('import/grid',{route:sale.route,rows:[sale.payload.fields]},409)
+ // Downstream ref guard: SO1 cannot be unapproved or deleted while active HDA references it
+ await api('voucher/approve',{route:so.route,ids:[so.id],approve:false},409)
+ await api('data/ph64',{ids:[so.id]},409,'DELETE')
+ // Multi-level workflow guard: PO1 must follow 0 -> 1 -> 2 -> 3 -> 4 (no skipping)
+ const po=await voucher('PO1',5,{so_ct:run+'PO1',ma_kh:'TEST-CUSTOMER'})
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'4'},409)
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'1'})
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'2'})
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'3'})
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'4'})
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'0'},409)
+ await api('voucher/approve',{route:po.route,ids:[po.id],targetStatus:'3'})
+ console.log('Lifecycle guards (SO1 ref + PO1 multi-level) passed')
+ // QC Gate test: PND linked to an OI with non-PASS OQC tag (status_qc=1 or 5) must be blocked with 409
+ const badOi = run + 'BADOI'
+ const badTag = (await api('qr/generate',{maVt:sku,maKho:warehouse,maLo:run+'BADLOT',kind:'Products',ngayIn:day,copies:1,quantity:5})).labels[0]
+ await query(`UPDATE intem_log SET status_qc=1 WHERE id_tem=$1`,[badTag.serial])
+ await api('local/batch',[{table:'mes_oi_dong_thung',values:{id_oi:badOi,product_code:sku,serial_tem_thung:badTag.serial,so_luong:5,so_ct_lsx:pd.row.so_ct,line_code:'TEST-LINE'}}])
+ const blockedPnd = await voucher('PND',5,{so_ct:run+'PNDBAD',id_oi:badOi})
+ await api('voucher/approve',{route:blockedPnd.route,ids:[blockedPnd.id]},409)
+ const badRow = (await query(`SELECT id_tem FROM intem_log WHERE id_tem=$1`,[badTag.serial]))[0]
+ const badRowId = 'pk_' + Buffer.from(JSON.stringify([badRow.id_tem]),'utf8').toString('base64url')
+ await api('quality',{kind:'oqc',ids:[badRowId],decision:'Không đạt'})
+ await api('voucher/approve',{route:blockedPnd.route,ids:[blockedPnd.id]},409)
+ await api('data/ph74',{ids:[blockedPnd.id]},409,'DELETE')
+ console.log('QC gate (pending & NG blocked on PND) passed')
+ // Warehouse change on draft PND: edit warehouse A -> B before approval, verify ledger hits B only
+ const wh2 = warehouse + 'B'
+ await query(`INSERT INTO dmkho(ma_kho,ten_kho,ma_dvcs,ql_vi_tri_yn,status) VALUES($1,'Lab WH2','001',false,'1')`,[wh2])
+ const swapPnd = await voucher('PND',3,{so_ct:run+'SWAP'})
+ await voucher('PND',3,{so_ct:run+'SWAP',ma_kho:wh2},{ma_kho:wh2},swapPnd.id)
+ await approve(swapPnd,true)
+ const [balA] = await query(`SELECT coalesce(sum(ton13),0)::int AS q FROM cdvt13 WHERE ma_kho=$1 AND ma_vt=$2`,[warehouse,sku])
+ const [balB] = await query(`SELECT coalesce(sum(ton13),0)::int AS q FROM cdvt13 WHERE ma_kho=$1 AND ma_vt=$2`,[wh2,sku])
+ assert.equal(balA.q,4)
+ assert.equal(balB.q,3)
+ console.log('Draft warehouse swap (WH -> WH2) passed')
+ // Downstream ref guard on PXA -> PND: unapproving PXA referenced by active PND must return 409
+ const refPnd = await voucher('PND',2,{so_ct:run+'REFPND'},{stt_rec_pxa:issue.stt_rec})
+ await api('voucher/approve',{route:issue.route,ids:[issue.id],approve:false},409)
+ console.log('Downstream ref guard (PXA -> PND) passed')
+ // Line key (ln/stt_rec0) preservation on SO1 draft: edit line 1 with ln=1 and append line 2
+ const so2 = await voucher('SO1',4,{so_ct:run+'LNTEST'})
+ const savedSo2 = await api('voucher',{
+   route:so2.route,
+   id:so2.id,
+   fields:so2.payload.fields,
+   lines:{
+     SO1ct64:[
+       {ln:1,ma_vt:sku,dvt:'PCS',ma_kho:warehouse,so_luong:4,so_luong1:4,he_so:1,gia:10,gia_nt:10,tien:40,tien_nt:40,tk_vt:'155',ma_nx:'154'},
+       {ma_vt:material,dvt:'PCS',ma_kho:warehouse,so_luong:2,so_luong1:2,he_so:1,gia:5,gia_nt:5,tien:10,tien_nt:10,tk_vt:'152',ma_nx:'154'},
+     ],
+   },
+ })
+ const lnRows = await query(`SELECT ln::int, ma_vt, so_luong::int AS q FROM ct64 WHERE stt_rec=$1 ORDER BY ln`,[savedSo2.stt_rec])
+ assert.deepEqual(lnRows,[{ln:1,ma_vt:sku,q:4},{ln:2,ma_vt:material,q:2}])
+ console.log('Line key preservation (ln/stt_rec0) passed')
+ if(process.env.ITG_LAB_BUILD && process.env.ITG_SCREEN_AUDIT==='1') execFileSync('python3',['scripts/labScreenAudit.py'],{input:JSON.stringify({token,run,trialCalls}),stdio:['pipe','inherit','inherit']})
  if(process.env.ITG_LAB_BUILD) execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token}),stdio:['pipe','inherit','inherit']})
  console.log('PASS',run,warehouse,tag.serial)
 } finally {await db.end()}

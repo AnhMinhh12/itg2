@@ -1,6 +1,7 @@
 // Local PostgreSQL engine for running the real 1,197+ exported 3SERP / 3SMES PL/pgSQL functions.
 // Connects to local Docker PostgreSQL (127.0.0.1:5439/3serp_local) or a server via LOCAL_PG_* env vars.
 import pg from 'pg'
+import { runSerialCartonReport, runAbnormalShotReport } from './pgDblinkReplacements.js'
 
 const { Pool } = pg
 let localPgPool = null
@@ -216,6 +217,16 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
   const rawLimit = Number(requestedLimit) || 100
   const limit = exportAll ? MAX_EXPORT_LIMIT : Math.min(Math.max(1, rawLimit), 1000)
   const offset = (page - 1) * limit
+
+  // Native PostgreSQL replacements for reports that originally used lib.dblink
+  if (matchedFn === 'bcnxtserialcarton') {
+    const res = await runSerialCartonReport(getLocalPgPool(), { values, limit, offset })
+    return { ...res, page, limit }
+  }
+  if (matchedFn === 'bcsoshotbatthuong') {
+    const res = await runAbnormalShotReport(getLocalPgPool(), { values, limit, offset })
+    return { ...res, page, limit }
+  }
 
   const normalized = {}
   for (const [k, v] of Object.entries(values || {})) {

@@ -32,7 +32,7 @@ docker exec itg2-full-db pg_dump -U postgres -d erp_full -n public -n itg2_app -
   sed 's/^CREATE SCHEMA public;$/CREATE SCHEMA IF NOT EXISTS public;/' | target_psql
 tables=()
 for t in sys_command sys_listinfo sys_dmct sys_reports sys_gridconfig sys_reportparams sys_advance_search_params \
-  sys_status sys_dmmagd sys_languages_data sys_dmtt schema_columns sys_options sys_optionsdvcs sys_dmnamtc \
+  sys_status sys_dmmagd sys_languages_data sys_dmtt sys_listoptions start_date schema_columns sys_options sys_optionsdvcs sys_dmnamtc \
   dmnt dmca itg2_app.snapshot_meta itg2_app.table_stats; do tables+=(-t "$t"); done
 docker exec itg2-full-db pg_dump -U postgres -d erp_full --data-only --no-owner "${tables[@]}" | target_psql
 target_psql <<'SQL'

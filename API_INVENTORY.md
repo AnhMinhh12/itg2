@@ -1,6 +1,8 @@
-# API ITG2 · 2026-12-24
+# API ITG2 · 2026-12-25
 
-Quét AST của snapshot.js, server.js, api.js và Shell.jsx. Có 41 đăng ký snapshot, 51 đăng ký nhánh server khác và 49 lời gọi HTTP tĩnh. Hàm phía client có thể chưa được UI sử dụng. Dòng nguồn tính từ 1.
+Quét AST của snapshot.js, server.js, api.js và Shell.jsx. Có 42 đăng ký snapshot, 51 đăng ký nhánh server khác và 49 lời gọi HTTP tĩnh. Hàm phía client có thể chưa được UI sử dụng. Dòng nguồn tính từ 1.
+
+Đếm riêng từng cặp phương thức và đường dẫn. Trong 42 đăng ký có 1 chỉ dùng trong lab (POST /api/mes/demand), một ALL bị chặn và hai đường dẫn GET /api/meta/page và GET /api/page cùng handler. Đây là số đăng ký trong mã ITG2. Chưa xác định tổng số API của 1002.
 
 Snapshot dùng JSON và Bearer. Sau middleware xác thực, tài khoản phải có vai trò ADMIN (401/403). Ghi yêu cầu quản trị mặc định, trừ POST /api/reports/documents là truy vấn. /api/pg/call/:name bị chặn 403. Đường dẫn chưa hỗ trợ đi tới 501 sau kiểm tra quyền. Báo cáo không hỗ trợ hoặc chạy lỗi có thể trả 422. Lỗi client đọc data.error. Xem handler để xác định cấu trúc trả về từng nhánh. Chưa thu request/response từ 1002.
 
@@ -8,47 +10,48 @@ Snapshot dùng JSON và Bearer. Sau middleware xác thực, tài khoản phải 
 
 | Chế độ | HTTP | Nguồn | Đầu handler | Client khớp |
 | --- | --- | --- | --- | --- |
-| Snapshot | GET /api/health | snapshot.js#L402 | send(async () => { const status = await checkLocalPgHealth() return { ok: status | api.js#L19 |
-| Snapshot | POST /api/auth/login | snapshot.js#L421 | send((req) => loginPgUser(pool, req.body \|\| {})) | api.js#L119 |
-| Snapshot | POST /api/auth/logout | snapshot.js#L422 | send((req) => logoutPgUser(pool, bearer(req))) | api.js#L120 |
-| Snapshot | GET /api/auth/me | snapshot.js#L423 | send(async (req) => ({ user: await getPgSessionUser(pool, bearer(req)) })) | api.js#L128 |
-| Snapshot | POST /api/auth/change-password | snapshot.js#L427 | send((req) => changePgPassword(pool, bearer(req), req.body \|\| {})) | api.js#L121, Shell.jsx#L771 |
-| Snapshot | GET /api/auth/users | snapshot.js#L446 | send(async () => ({ users: await listPgUsers(pool) })) | — |
-| Snapshot | GET /api/audit-log | snapshot.js#L447 | send(async (req) => { const limit = Math.max(1, Math.min(200, parseInt(req.query.limit, 10) \|\| | — |
-| Snapshot | GET /api/pg/health | snapshot.js#L455 | send(checkLocalPgHealth) | — |
-| Snapshot | ALL /api/pg/call/:name | snapshot.js#L456 | (_req, res) => res.status(403).json({ error: 'Không cho phép gọi trực tiếp hàm PostgreSQL tùy ý.' }) | — |
-| Snapshot | GET /api/schema/tables | snapshot.js#L457 | send(() => ({ count: tables.size, tables: [...tables.values()].map((t) => ({ name: t.name, columnCou | — |
-| Snapshot | GET /api/meta/page | snapshot.js#L461 | send(async (req) => { const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) } if | — |
-| Snapshot | GET /api/page | snapshot.js#L461 | send(async (req) => { const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) } if | api.js#L49 |
-| Snapshot | GET /api/data/:table | snapshot.js#L475 | send((req) => pageData(req.params.table, { ...req.query, _canWrite: isDefaultAdmin(req.user) })) | api.js#L86, api.js#L96, Shell.jsx#L752 |
-| Snapshot | POST /api/data/:table | snapshot.js#L476 | async (req, res, next) => { try { res.status(201).json(await insertPgRow(pool, table(req.p | api.js#L53 |
-| Snapshot | PUT /api/data/:table/:rowid | snapshot.js#L483 | send((req) => updatePgRow(pool, table(req.params.table), req.params.rowid, req.body, req.user)) | api.js#L60 |
-| Snapshot | DELETE /api/data/:table | snapshot.js#L484 | send((req) => deletePgRows(pool, table(req.params.table), req.body?.ids \|\| [], req.user)) | api.js#L67 |
-| Snapshot | POST /api/local/batch | snapshot.js#L485 | send((req) => savePgBatch(pool, table, req.body, req.user)) | api.js#L83 |
-| Snapshot | POST /api/import/grid | snapshot.js#L486 | async (req, res, next) => { try { res.status(201).json(await importPgGrid(pool, table, req | api.js#L111 |
-| Snapshot | GET /api/mes/trace | snapshot.js#L493 | send(req => mesTrace(pool, req.query, req.user)) | api.js#L131 |
-| Snapshot | GET /api/production/stock-report | snapshot.js#L494 | send(req => previewStock(pool, req.query, req.user, captured)) | api.js#L28 |
-| Snapshot | GET /api/production | snapshot.js#L495 | send((req) => pageData('mes_oi_confirm', { ...req.query, _canWrite: isDefaultAdmin(req.user) })) | api.js#L22 |
-| Snapshot | GET /api/voucher | snapshot.js#L496 | send((req) => voucher(req.query)) | api.js#L73 |
-| Snapshot | POST /api/voucher | snapshot.js#L497 | send((req) => savePgVoucher(pool, table, req.body \|\| {}, req.user)) | api.js#L74 |
-| Snapshot | POST /api/voucher/approve | snapshot.js#L498 | send((req) => approvePgVouchers(pool, table, req.body \|\| {}, req.user)) | api.js#L75 |
-| Snapshot | GET /api/dashboards/summary | snapshot.js#L499 | send(dashboard) | api.js#L76 |
-| Snapshot | GET /api/dashboards/charts | snapshot.js#L500 | send(() => getPgDashboardCharts(pool, captured)) | api.js#L77 |
-| Snapshot | GET /api/quality | snapshot.js#L501 | send((req) => { const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) } if (!Obj | api.js#L106 |
-| Snapshot | POST /api/quality | snapshot.js#L509 | send((req) => applyPgQualityAction(pool, table, req.body \|\| {}, req.user)) | api.js#L103 |
-| Snapshot | GET /api/import/prices | snapshot.js#L510 | send(req => priceHistoryPg(pool, req.user)) | api.js#L81 |
-| Snapshot | POST /api/import/prices | snapshot.js#L511 | send(req => importPricesPg(pool, req.body, req.user)) | api.js#L82 |
-| Snapshot | POST /api/qr/generate | snapshot.js#L512 | send(req => packagePg(pool, 'GENERATE', req.body, req.user)) | api.js#L114 |
-| Snapshot | POST /api/carton/split | snapshot.js#L513 | send(req => packagePg(pool, 'SPLIT', req.body, req.user)) | api.js#L115 |
-| Snapshot | POST /api/carton/merge | snapshot.js#L514 | send(req => packagePg(pool, 'MERGE', req.body, req.user)) | api.js#L116 |
-| Snapshot | POST /api/pallet/pack | snapshot.js#L515 | send(req => packagePg(pool, 'PACK', req.body, req.user)) | api.js#L117 |
-| Snapshot | GET /api/carton | snapshot.js#L516 | send(async req => { const serial = req.query.serial?.trim() if (!serial) fail(400, 'Nhập số  | api.js#L113 |
-| Snapshot | GET /api/warehouse/items | snapshot.js#L529 | send(() => query('SELECT ma_kho,ma_vt,round(sum(ton00)::numeric,6) ton00 FROM cdvt WHERE nam=e | api.js#L79 |
-| Snapshot | GET /api/machines/latest | snapshot.js#L537 | send(() => Promise.all( ['mes_scheduling_output', 'mes_oi_confirm'].map((name) => {  | api.js#L129 |
-| Snapshot | GET /api/warehouse/catalog | snapshot.js#L554 | send(() => Promise.all([ query( 'SELECT ma_kho,ma_vt,ma_lo,ngay_hhsd FROM dm | api.js#L130 |
-| Snapshot | GET /api/warehouse/balances | snapshot.js#L565 | send(() => query(`SELECT ma_kho,ma_vi_tri,ma_vt,ma_lo,string_agg(nullif(so_seri_vt,''),',') so | api.js#L80 |
-| Snapshot | GET /api/reports/bom-components | snapshot.js#L576 | send(async ({ query: p }) => ({ rows: await query( ` SELECT DISTINCT b.product_cod | api.js#L108 |
-| Snapshot | POST /api/reports/documents | snapshot.js#L591 | send(async ({ body }) => { const route = String(body.route \|\| '') if (Object.hasOwn(loca | api.js#L123 |
+| Snapshot | GET /api/health | snapshot.js#L403 | send(async () => { const status = await checkLocalPgHealth() return { ok: status | api.js#L19 |
+| Snapshot | POST /api/auth/login | snapshot.js#L422 | send((req) => loginPgUser(pool, req.body \|\| {})) | api.js#L119 |
+| Snapshot | POST /api/auth/logout | snapshot.js#L423 | send((req) => logoutPgUser(pool, bearer(req))) | api.js#L120 |
+| Snapshot | GET /api/auth/me | snapshot.js#L424 | send(async (req) => ({ user: await getPgSessionUser(pool, bearer(req)) })) | api.js#L128 |
+| Snapshot | POST /api/auth/change-password | snapshot.js#L428 | send((req) => changePgPassword(pool, bearer(req), req.body \|\| {})) | api.js#L121, Shell.jsx#L771 |
+| Snapshot | GET /api/auth/users | snapshot.js#L447 | send(async () => ({ users: await listPgUsers(pool) })) | — |
+| Snapshot | GET /api/audit-log | snapshot.js#L448 | send(async (req) => { const limit = Math.max(1, Math.min(200, parseInt(req.query.limit, 10) \|\| | — |
+| Snapshot | GET /api/pg/health | snapshot.js#L456 | send(checkLocalPgHealth) | — |
+| Snapshot | ALL /api/pg/call/:name | snapshot.js#L457 | (_req, res) => res.status(403).json({ error: 'Không cho phép gọi trực tiếp hàm PostgreSQL tùy ý.' }) | — |
+| Snapshot | GET /api/schema/tables | snapshot.js#L458 | send(() => ({ count: tables.size, tables: [...tables.values()].map((t) => ({ name: t.name, columnCou | — |
+| Snapshot | GET /api/meta/page | snapshot.js#L462 | send(async (req) => { const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) } if | — |
+| Snapshot | GET /api/page | snapshot.js#L462 | send(async (req) => { const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) } if | api.js#L49 |
+| Snapshot | GET /api/data/:table | snapshot.js#L476 | send((req) => pageData(req.params.table, { ...req.query, _canWrite: isDefaultAdmin(req.user) })) | api.js#L86, api.js#L96, Shell.jsx#L752 |
+| Snapshot | POST /api/data/:table | snapshot.js#L477 | async (req, res, next) => { try { res.status(201).json(await insertPgRow(pool, table(req.p | api.js#L53 |
+| Snapshot | PUT /api/data/:table/:rowid | snapshot.js#L484 | send((req) => updatePgRow(pool, table(req.params.table), req.params.rowid, req.body, req.user)) | api.js#L60 |
+| Snapshot | DELETE /api/data/:table | snapshot.js#L485 | send((req) => deletePgRows(pool, table(req.params.table), req.body?.ids \|\| [], req.user)) | api.js#L67 |
+| Snapshot | POST /api/local/batch | snapshot.js#L486 | send((req) => savePgBatch(pool, table, req.body, req.user)) | api.js#L83 |
+| Snapshot | POST /api/import/grid | snapshot.js#L487 | async (req, res, next) => { try { res.status(201).json(await importPgGrid(pool, table, req | api.js#L111 |
+| Snapshot | POST /api/mes/demand | snapshot.js#L494 | send(req => calculateLabDemand(pool, req.user)) | — |
+| Snapshot | GET /api/mes/trace | snapshot.js#L495 | send(req => mesTrace(pool, req.query, req.user)) | api.js#L131 |
+| Snapshot | GET /api/production/stock-report | snapshot.js#L496 | send(req => previewStock(pool, req.query, req.user, captured)) | api.js#L28 |
+| Snapshot | GET /api/production | snapshot.js#L497 | send((req) => pageData('mes_oi_confirm', { ...req.query, _canWrite: isDefaultAdmin(req.user) })) | api.js#L22 |
+| Snapshot | GET /api/voucher | snapshot.js#L498 | send((req) => voucher(req.query)) | api.js#L73 |
+| Snapshot | POST /api/voucher | snapshot.js#L499 | send((req) => savePgVoucher(pool, table, req.body \|\| {}, req.user)) | api.js#L74 |
+| Snapshot | POST /api/voucher/approve | snapshot.js#L500 | send((req) => approvePgVouchers(pool, table, req.body \|\| {}, req.user)) | api.js#L75 |
+| Snapshot | GET /api/dashboards/summary | snapshot.js#L501 | send(dashboard) | api.js#L76 |
+| Snapshot | GET /api/dashboards/charts | snapshot.js#L502 | send(() => getPgDashboardCharts(pool, captured)) | api.js#L77 |
+| Snapshot | GET /api/quality | snapshot.js#L503 | send((req) => { const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) } if (!Obj | api.js#L106 |
+| Snapshot | POST /api/quality | snapshot.js#L511 | send((req) => applyPgQualityAction(pool, table, req.body \|\| {}, req.user)) | api.js#L103 |
+| Snapshot | GET /api/import/prices | snapshot.js#L512 | send(req => priceHistoryPg(pool, req.user)) | api.js#L81 |
+| Snapshot | POST /api/import/prices | snapshot.js#L513 | send(req => importPricesPg(pool, req.body, req.user)) | api.js#L82 |
+| Snapshot | POST /api/qr/generate | snapshot.js#L514 | send(req => packagePg(pool, 'GENERATE', req.body, req.user)) | api.js#L114 |
+| Snapshot | POST /api/carton/split | snapshot.js#L515 | send(req => packagePg(pool, 'SPLIT', req.body, req.user)) | api.js#L115 |
+| Snapshot | POST /api/carton/merge | snapshot.js#L516 | send(req => packagePg(pool, 'MERGE', req.body, req.user)) | api.js#L116 |
+| Snapshot | POST /api/pallet/pack | snapshot.js#L517 | send(req => packagePg(pool, 'PACK', req.body, req.user)) | api.js#L117 |
+| Snapshot | GET /api/carton | snapshot.js#L518 | send(async req => { const serial = req.query.serial?.trim() if (!serial) fail(400, 'Nhập số  | api.js#L113 |
+| Snapshot | GET /api/warehouse/items | snapshot.js#L531 | send(() => query('SELECT ma_kho,ma_vt,round(sum(ton00)::numeric,6) ton00 FROM cdvt WHERE nam=e | api.js#L79 |
+| Snapshot | GET /api/machines/latest | snapshot.js#L539 | send(() => Promise.all( ['mes_scheduling_output', 'mes_oi_confirm'].map((name) => {  | api.js#L129 |
+| Snapshot | GET /api/warehouse/catalog | snapshot.js#L556 | send(() => Promise.all([ query( 'SELECT ma_kho,ma_vt,ma_lo,ngay_hhsd FROM dm | api.js#L130 |
+| Snapshot | GET /api/warehouse/balances | snapshot.js#L567 | send(() => query(`SELECT ma_kho,ma_vi_tri,ma_vt,ma_lo,string_agg(nullif(so_seri_vt,''),',') so | api.js#L80 |
+| Snapshot | GET /api/reports/bom-components | snapshot.js#L578 | send(async ({ query: p }) => ({ rows: await query( ` SELECT DISTINCT b.product_cod | api.js#L108 |
+| Snapshot | POST /api/reports/documents | snapshot.js#L593 | send(async ({ body }) => { const route = String(body.route \|\| '') if (Object.hasOwn(loca | api.js#L123 |
 | Khác | GET /api/health | server.js#L65 | (_req, res) => { if (!hasLocalDb()) { return res.json({ ok: true, dbReady: false,  | api.js#L19 |
 | Khác | GET /api/schema/tables | server.js#L92 | (_req, res, next) => { try { const idx = getTableIndex() const tables = [...idx.values()]  | — |
 | Khác | GET /api/meta/page | server.js#L104 | (req, res, next) => { try { const meta = resolvePageMetadata({ route: req.query.route,  | — |

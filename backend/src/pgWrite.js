@@ -1,4 +1,5 @@
 import { postLabVoucher } from './pgVoucherPosting.js'
+import { assertNoDownstreamRefs, MULTI_LEVEL_WORKFLOWS, validateMultiLevelTransition } from './pgVoucherLifecycle.js'
 // Native PostgreSQL Write Engine for `erp_full` (business tables in `public` + audit/stats in `itg2_app`).
 // Restricted at the API layer to the default ADMIN account (`IT.ERP`).
 import crypto from 'node:crypto'
@@ -269,7 +270,14 @@ export async function deletePgRows(pool, t, ids = [], user, clientArg = null) {
         const detail = {ph74:'ct74',ph81:'ct81',ph84:'ct84'}[t.name]
         if ((await client.query(`SELECT 1 FROM ${detail} WHERE stt_rec=$1 LIMIT 1`,[row.stt_rec])).rowCount)
           fail(409,'Chỉ xóa nháp trống trong lab.')
-      } else guardGeneric(t)
+        await assertNoDownstreamRefs(client, t.name, row.stt_rec)
+      } else {
+        guardGeneric(t)
+        if (process.env.ITG_VOUCHER_LAB === '1' && t.cols.has('stt_rec')) {
+          const row = await lockLabHeader(client, t, id)
+          await assertNoDownstreamRefs(client, t.name, row.stt_rec)
+        }
+      }
       const where = buildWhereById(t, id, 1)
       const res = await client.query(`DELETE FROM ${t.sql} WHERE ${where.sql}`, where.params)
       changes += res.rowCount || 0
@@ -385,19 +393,33 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
         }
         assertWritable(child)
 
-        const delRes = await client.query(`DELETE FROM ${child.sql} WHERE stt_rec = $1`, [sttRec])
-        if (delRes.rowCount) await adjustStat(client, child, -delRes.rowCount)
-
         const colByLabel = new Map(cols.map((c) => [c.label, c.key]))
-        let ln = 1
-        for (const r of gridRows) {
+        const hasLn = child.cols.has('ln')
+        const existingByLn = new Map()
+        let maxLn = 0
+        if (hasLn) {
+          const { rows: oldRows } = await client.query(`SELECT * FROM ${child.sql} WHERE stt_rec = $1`, [sttRec])
+          for (const o of oldRows) {
+            const n = Number(o.ln)
+            if (Number.isFinite(n) && n > 0) {
+              existingByLn.set(n, o)
+              if (n > maxLn) maxLn = n
+            }
+          }
+        } else {
+          const delRes = await client.query(`DELETE FROM ${child.sql} WHERE stt_rec = $1`, [sttRec])
+          if (delRes.rowCount) await adjustStat(client, child, -delRes.rowCount)
+        }
+
+        const keptLns = new Set()
+        let seqLn = 1
+        for (let idx = 0; idx < gridRows.length; idx++) {
+          const r = gridRows[idx]
           if (!r || typeof r !== 'object') continue
           const mapped = { stt_rec: sttRec }
           if (child.cols.has('ma_ct')) mapped.ma_ct = saved.row.ma_ct || meta.state || code
           if (child.cols.has('ngay_ct') && saved.row.ngay_ct) mapped.ngay_ct = saved.row.ngay_ct
           if (child.cols.has('so_ct') && saved.row.so_ct) mapped.so_ct = saved.row.so_ct
-          if (child.cols.has('ln')) mapped.ln = ln
-          if (child.cols.has('stt_rec0')) mapped.stt_rec0 = String(ln).padStart(3, '0')
           for (const [k, v] of Object.entries(r)) {
             const key = colByLabel.get(k) || k
             if (['stt_rec','ma_ct','so_ct','ngay_ct'].includes(key.toLowerCase())) continue
@@ -405,8 +427,54 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
           }
           const hasData = Object.keys(mapped).some((k) => !['stt_rec', 'ma_ct', 'ngay_ct', 'so_ct', 'ln', 'stt_rec0'].includes(k) && mapped[k] !== '' && mapped[k] != null)
           if (!hasData) continue
-          await insertPgRow(pool, child, mapped, user, client)
-          ln++
+
+          if (hasLn) {
+            const reqLn = Number(mapped.ln)
+            let matchedLn = null
+            if (Number.isFinite(reqLn) && reqLn > 0 && existingByLn.has(reqLn) && !keptLns.has(reqLn)) {
+              matchedLn = reqLn
+            } else if (!Number.isFinite(reqLn) || reqLn <= 0) {
+              // Match unkeyed edits by item code first (when unambiguous), else by original slot
+              if (child.cols.has('ma_vt') && mapped.ma_vt != null && mapped.ma_vt !== '') {
+                for (const [oldLn, orig] of existingByLn.entries()) {
+                  if (!keptLns.has(oldLn) && String(orig.ma_vt ?? '') === String(mapped.ma_vt)) {
+                    matchedLn = oldLn
+                    break
+                  }
+                }
+              }
+              if (matchedLn === null && existingByLn.has(idx + 1) && !keptLns.has(idx + 1)) {
+                matchedLn = idx + 1
+              }
+            }
+
+            if (matchedLn !== null) {
+              const orig = existingByLn.get(matchedLn)
+              mapped.ln = matchedLn
+              if (child.cols.has('stt_rec0')) mapped.stt_rec0 = orig.stt_rec0 || String(matchedLn).padStart(3, '0')
+              const origId = encodeRowId(child, orig)
+              await updatePgRow(pool, child, origId, mapped, user, client)
+              keptLns.add(matchedLn)
+            } else {
+              const nextLn = ++maxLn
+              mapped.ln = nextLn
+              if (child.cols.has('stt_rec0')) mapped.stt_rec0 = String(nextLn).padStart(3, '0')
+              await insertPgRow(pool, child, mapped, user, client)
+              keptLns.add(nextLn)
+            }
+          } else {
+            if (child.cols.has('stt_rec0')) mapped.stt_rec0 = String(seqLn).padStart(3, '0')
+            await insertPgRow(pool, child, mapped, user, client)
+            seqLn++
+          }
+        }
+        if (hasLn) {
+          for (const [oldLn, orig] of existingByLn.entries()) {
+            if (!keptLns.has(oldLn)) {
+              const delOne = await client.query(`DELETE FROM ${child.sql} WHERE stt_rec = $1 AND ln = $2`, [sttRec, oldLn])
+              if (delOne.rowCount) await adjustStat(client, child, -delOne.rowCount)
+            }
+          }
         }
       }
     }
@@ -430,9 +498,17 @@ export async function approvePgVouchers(pool, getTable, { route, ids = [], appro
   if (!t.cols.has('status')) fail(400, 'Chứng từ không có cột trạng thái.')
 
   const lab = labHeader(t)
+  const isLabMode = process.env.ITG_VOUCHER_LAB === '1'
+  const isMultiLevel = isLabMode && Object.hasOwn(MULTI_LEVEL_WORKFLOWS, t.name)
   if (lab && typeof approve !== 'boolean') fail(400,'Sai kiểu thao tác duyệt.')
-  if (targetStatus !== undefined && (!lab || !['1','15'].includes(targetStatus))) fail(400,'Trạng thái không hỗ trợ.')
-  const nextStatus = targetStatus ?? (approve ? '2' : '0')
+  if (targetStatus !== undefined) {
+    if (isMultiLevel) {
+      if (!/^\d+$/.test(String(targetStatus))) fail(400,'Trạng thái không hỗ trợ.')
+    } else if (!lab || !['1','15'].includes(targetStatus)) {
+      fail(400,'Trạng thái không hỗ trợ.')
+    }
+  }
+  const nextStatus = targetStatus !== undefined ? String(targetStatus) : (approve ? '2' : '0')
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
@@ -445,6 +521,18 @@ export async function approvePgVouchers(pool, getTable, { route, ids = [], appro
         if (row.status === nextStatus) continue
         if (targetStatus && row.status !== '0') fail(409,'Chỉ thử chờ hoặc hủy từ nháp.')
         if (!['0','1','2'].includes(row.status)) fail(409,'Trạng thái không hỗ trợ.')
+        if (nextStatus === '0' || nextStatus === '15') {
+          await assertNoDownstreamRefs(client, t.name, row.stt_rec)
+        }
+      } else if (isLabMode && t.cols.has('stt_rec')) {
+        const row = await lockLabHeader(client, t, id)
+        if (isMultiLevel) {
+          validateMultiLevelTransition(t.name, row.status, nextStatus)
+        }
+        if (row.status === nextStatus) continue
+        if (nextStatus === '0' || nextStatus === '15') {
+          await assertNoDownstreamRefs(client, t.name, row.stt_rec)
+        }
       }
       const where = buildWhereById(t, id, 2)
       const res = await client.query(`UPDATE ${t.sql} SET status = $1 WHERE ${where.sql} RETURNING *`, [nextStatus, ...where.params])
@@ -491,16 +579,13 @@ export async function applyPgQualityAction(pool, getTable, { kind, ids = [], day
         )
         if (rows[0]) {
           changes++
-          try {
-            const hist = getTable('dmloupdatehsd')
-            await client.query(
-              `INSERT INTO ${hist.sql} (ma_vt, ma_lo, ngay_hhsd, date0, time0, user_id0)
-               VALUES ($1, $2, $3, $4, $5, 78)`,
-              [rows[0].ma_vt, rows[0].ma_lo, rows[0].ngay_hhsd, nowDateStr(), nowTimeStr()]
-            )
-          } catch {
-            // Non-fatal if history schema differs
-          }
+          const hist = getTable('dmloupdatehsd')
+          await client.query(
+            `INSERT INTO ${hist.sql} (ma_vt, ma_lo, ngay_hhsd, date0, time0, user_id0)
+             VALUES ($1, $2, $3, $4, $5, 78)`,
+            [rows[0].ma_vt, rows[0].ma_lo, rows[0].ngay_hhsd, nowDateStr(), nowTimeStr()]
+          )
+          await adjustStat(client, hist, 1)
         }
       }
     } else if (kind === 'oqc') {
@@ -509,10 +594,13 @@ export async function applyPgQualityAction(pool, getTable, { kind, ids = [], day
       // sys_listoptions: OQC / TYPE_ST
       const statusVal = new Map([['Đạt',3],['Không đạt',5]]).get(decision)
       if (!statusVal) fail(400, 'Kết quả OQC không hợp lệ.')
+      const checkUnit = intem.cols.has('ma_dvcs') && Boolean(user?.ma_dvcs)
       for (const id of ids) {
         const where = buildWhereById(intem, id, 2)
-        const res = await client.query(`UPDATE ${intem.sql} SET status_qc = $1 WHERE ${where.sql} AND status_qc=1`, [statusVal, ...where.params])
-        if (res.rowCount !== 1) fail(409, 'Chỉ xác nhận tem đang chờ QC. Đã hủy toàn bộ lựa chọn.')
+        const unitCond = checkUnit ? ` AND ma_dvcs = $${2 + where.params.length}` : ''
+        const unitParams = checkUnit ? [user.ma_dvcs] : []
+        const res = await client.query(`UPDATE ${intem.sql} SET status_qc = $1 WHERE ${where.sql} AND status_qc=1${unitCond}`, [statusVal, ...where.params, ...unitParams])
+        if (res.rowCount !== 1) fail(409, 'Chỉ xác nhận tem đang chờ QC trong đơn vị hiện tại. Đã hủy toàn bộ lựa chọn.')
         changes += res.rowCount || 0
       }
     } else {

@@ -355,3 +355,7 @@ Lưới ERP/MES xuất CSV theo cột đang hiển thị. Nếu có chọn dòng
 ## 25/12/2026 · Bổ sung lab
 
 Xem [kết quả ghi sổ, kiểm soát giao dịch và nhu cầu SO1](VOUCHER_TRIAL.md#tiếp-quản-ngày-25122026--lab-t161007619). Chưa triển khai 4173.
+
+## 25/12/2026 · Kiểm kê HTTP trên lab
+
+[Excel 200 màn](docs/evidence/20261225/ITG2_HTTP.xlsx) · [Phạm vi, lỗi và tái hiện](docs/evidence/20261225/README.md). Lượt T166218114 ghi 589 yêu cầu Chromium trên 10 mẫu HTTP và 69 yêu cầu thử chứng từ trên 13 mẫu khác. Trong 42 đăng ký snapshot có 1 route chỉ dùng trong lab và 1 route chặn. 101 màn gọi reports/documents, 97 trả 200 và 4 trả 422. Chưa thu HTTP từ 1002. Đã chạy npm test, build riêng và lab sạch.
