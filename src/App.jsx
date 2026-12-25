@@ -61,6 +61,8 @@ import { PRODUCTION_ROUTE } from './data/mesMenu'
 const ProductionWorkspace = lazy(() => import('./components/erp/ProductionWorkspace'))
 const MesInventoryWorkspace = lazy(() => import('./components/erp/ProductionOperations')
   .then(module => ({ default: module.MesInventoryWorkspace })))
+const MrpSchedulingPanel = lazy(() => import('./components/erp/ProductionOperations')
+  .then(module => ({ default: module.MrpSchedulingPanel })))
 const loadPart1 = () => import('./components/dashboards/DashboardsPart1')
 const loadPart2 = () => import('./components/dashboards/DashboardsPart2')
 const loadPart3 = () => import('./components/dashboards/DashboardsPart3')
@@ -115,6 +117,7 @@ export default function App() {
     if(snapshotMode) currentUser().then(({user})=>setAuthenticated(Boolean(user?.username))).catch(()=>setAuthenticated(false))
   },[])
   const [route, setRoute] = useState(readHashRoute)
+  const [prodTab, setProdTab] = useState('list')
   const [activeTabId, setActiveTabId] = useState(null)
   const [showTop, setShowTop] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -271,7 +274,33 @@ export default function App() {
       ) : activePage ? (
         <div style={{ marginLeft: leftOffset }} className="pt-[45px]">
           <PageErrorBoundary resetKey={route}>
-            {snapshotMode && (route===PRODUCTION_ROUTE || activePage.kind==='mes-inventory') ? <ErpSubpage key={route} page={{...activePage,kind:'list'}}/> : route === PRODUCTION_ROUTE ? (
+            {snapshotMode && route === PRODUCTION_ROUTE ? (
+              <div>
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-[#f4f6f9] border-b border-[#d5dbe1] text-[13px]">
+                  <button
+                    type="button"
+                    onClick={() => setProdTab('list')}
+                    className={`px-3 py-1 rounded-[2px] cursor-pointer ${prodTab === 'list' ? 'bg-[#005e9c] text-white font-medium' : 'bg-white text-[#333] border border-[#cfd6dc]'}`}
+                  >
+                    Xác nhận sản xuất
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setProdTab('mrp')}
+                    className={`px-3 py-1 rounded-[2px] cursor-pointer ${prodTab === 'mrp' ? 'bg-[#005e9c] text-white font-medium' : 'bg-white text-[#333] border border-[#cfd6dc]'}`}
+                  >
+                    MRP &amp; Lập lịch máy
+                  </button>
+                </div>
+                {prodTab === 'mrp' ? (
+                  <div className="p-4">
+                    <Suspense fallback={<p className="p-4">Đang tải MRP &amp; Lập lịch máy…</p>}><MrpSchedulingPanel /></Suspense>
+                  </div>
+                ) : (
+                  <ErpSubpage key={route} page={{...activePage,kind:'list'}}/>
+                )}
+              </div>
+            ) : snapshotMode && activePage.kind==='mes-inventory' ? <ErpSubpage key={route} page={{...activePage,kind:'list'}}/> : route === PRODUCTION_ROUTE ? (
               <Suspense fallback={<p className="p-4">Đang mở điều hành sản xuất…</p>}><ProductionWorkspace /></Suspense>
             ) : activePage.kind === 'mes-inventory' ? (
               <Suspense fallback={<p className="p-4">Đang mở tồn kho theo lô…</p>}><MesInventoryWorkspace /></Suspense>

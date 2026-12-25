@@ -46,7 +46,7 @@ export default function LoginScreen({ app, onLogin }) {
     setBusy(true)
     try {
       const res = await loginLocal({ username, password, ma_dvcs: unit || '001' })
-      if(snapshotMode && res.user.role!=='ADMIN') throw Error('Bản sao đầy đủ chỉ dành cho quản trị viên ITG2.')
+      if(snapshotMode && !res.user?.username) throw Error('Không xác thực được tài khoản ITG2.')
       if (res?.token && typeof localStorage !== 'undefined') {
         localStorage.setItem('itg_local_token', res.token)
         localStorage.setItem('itg_local_user', JSON.stringify(res.user))

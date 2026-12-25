@@ -250,7 +250,7 @@ function MaterialPlan({ item }) {
   </div>
 }
 
-function MrpSchedulingPanel() {
+export function MrpSchedulingPanel() {
   const [mrp, setMrp] = useState(null)
   const [pd1Form, setPd1Form] = useState({ stt_rec_so1: '', ma_vt: '', ma_kho: '', so_luong: '' })
   const [schedForm, setSchedForm] = useState({

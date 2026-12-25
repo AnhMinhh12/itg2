@@ -15,6 +15,7 @@ services:
       PORT: 4173
       ITG_SERVE_DIST: "1"
       ITG_SNAPSHOT: "1"
+      ITG_ENABLE_RBAC: "${ITG_ENABLE_RBAC:-1}"
       LOCAL_PG_HOST: /var/run/postgresql
       LOCAL_PG_PORT: 5432
       LOCAL_PG_USER: itg2_app
