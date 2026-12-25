@@ -31,6 +31,22 @@ BEGIN
     PERFORM public.post_pxc(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
   ELSIF v_code = 'PXB' THEN
     PERFORM public.post_pxb(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'YCN' THEN
+    PERFORM public.post_ycn(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'SQ1' THEN
+    PERFORM public.post_sq1(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'SO1' THEN
+    PERFORM public.post_so1(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'TO2' THEN
+    PERFORM public.post_to2(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'BG0' THEN
+    PERFORM public.post_bg0(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'PO1' THEN
+    PERFORM public.post_po1(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
+  ELSIF v_code = 'IQC' THEN
+    PERFORM public.post_iqc(v_stt::varchar);
+  ELSIF v_code = 'PQC' THEN
+    PERFORM public.post_pqc(json_build_object('stt_rec', v_stt, 'ct_data_del', '[]'::json));
   ELSE
     RAISE EXCEPTION 'Unsupported voucher code: %', v_code;
   END IF;

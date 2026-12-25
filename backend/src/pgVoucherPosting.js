@@ -1,6 +1,8 @@
 // Pilot restricted to the disposable lab. No arbitrary routine names from requests.
-// Supports 7 inventory vouchers with lot (lo_yn=1), serial (seri_yn=1), bin location (ql_vi_tri_yn),
-// UOM conversions (dmqddvt), foreign currency (dmnt/ty_gia), QC gate on PND, and independent ledger checks.
+// Supports 8 inventory vouchers (PND, PXA, HDA, HDF, PR1, PXC, PXB, YCN) with lot (lo_yn=1),
+// serial (seri_yn=1), bin location (ql_vi_tri_yn), UOM conversions (dmqddvt), foreign currency (dmnt/ty_gia),
+// QC gate on PND, and independent ledger checks; plus 7 non-inventory workflow/price/QC vouchers
+// (SQ1, SO1, TO2, BG0, PO1, IQC, PQC). Note: post_qcc is an upstream no-op.
 const targets = {
   ph74: ['PND', 'ct74', 'sl_nhap'],
   ph84: ['PXA', 'ct84', 'sl_xuat'],
@@ -9,10 +11,36 @@ const targets = {
   ph77: ['PR1', 'ct77', 'sl_nhap'],
   ph86: ['PXC', 'ct86', 'sl_xuat'],
   ph85: ['PXB', 'ct85', 'transfer'],
+  phycn: ['YCN', 'ctycn', 'sl_nhap'],
+}
+
+const workflowTargets = {
+  ph61: ['SQ1', 'json'],
+  ph64: ['SO1', 'json'],
+  ph96: ['TO2', 'json'],
+  phbgncc: ['BG0', 'json'],
+  ph94: ['PO1', 'json'],
+  phiqc: ['IQC', 'varchar'],
+  phpqc: ['PQC', 'json'],
 }
 
 export async function postLabVoucher(client, table, row, status) {
-  if (process.env.ITG_VOUCHER_LAB !== '1' || !Object.hasOwn(targets, table)) return
+  if (process.env.ITG_VOUCHER_LAB !== '1') return
+  if (Object.hasOwn(workflowTargets, table)) {
+    const [code, argMode] = workflowTargets[table]
+    const { rows: [guard] } = await client.query("SELECT current_setting('itg2.lab',true) AS lab")
+    const sttRec = String(row.stt_rec || '').trim()
+    if (guard.lab !== 'itg2_voucher_lab' || row.ma_ct !== code || !/^[A-Z0-9]+$/.test(sttRec)) {
+      throw Error('Sai môi trường thử hoặc loại chứng từ.')
+    }
+    if (argMode === 'varchar') {
+      await client.query(`SELECT public.post_${code.toLowerCase()}($1::varchar)`, [sttRec])
+    } else {
+      await client.query(`SELECT public.post_${code.toLowerCase()}(json_build_object('stt_rec',$1::text,'ct_data_del','[]'::json))`, [sttRec])
+    }
+    return
+  }
+  if (!Object.hasOwn(targets, table)) return
   const [code, detail, qty] = targets[table]
   const { rows: [guard] } = await client.query("SELECT current_setting('itg2.lab',true) AS lab")
   if (guard.lab !== 'itg2_voucher_lab' || row.ma_ct !== code || !/^[A-Z0-9]+$/.test(row.stt_rec.trim()))
@@ -116,8 +144,8 @@ export async function postLabVoucher(client, table, row, status) {
 
   await client.query(`SELECT public.post_${code.toLowerCase()}(json_build_object('stt_rec',$1::text,'ct_data_del','[]'::json))`, [row.stt_rec.trim()])
 
-  // post_pnd/post_hdf/post_pr1 refresh ctlo only. Non-lot/non-serial/non-location items have no ctlo row.
-  if (['PND', 'HDF', 'PR1'].includes(code)) {
+  // post_pnd/post_hdf/post_pr1/post_ycn refresh ctlo only. Non-lot/non-serial/non-location items have no ctlo row.
+  if (['PND', 'HDF', 'PR1', 'YCN'].includes(code)) {
     await client.query(`
       SELECT public.inrecalcurrstock_v2(json_build_object('ct_name',$2::text,'ct_data',json_agg(x)))
       FROM (SELECT DISTINCT d.ma_vt,d.ma_kho FROM ${detail} d JOIN dmvt v USING(ma_vt)
