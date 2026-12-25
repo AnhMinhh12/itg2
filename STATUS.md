@@ -351,3 +351,7 @@ Lưới ERP/MES xuất CSV theo cột đang hiển thị. Nếu có chọn dòng
 Đã triển khai giao diện vào dist, dùng lại container đang chạy. Menu có 122 mục ERP và 78 mục MES. Cấu hình tiêu đề nằm trong src/data/grid1002.js. Xem [kiểm tra sau sửa](SAU_SUA_ERP_MES_20261224.md) và [đối chiếu trước sửa](DOI_CHIEU_GIAO_DIEN_20261224.md).
 
 Đã build và kiểm tra trên Edge qua 14173. Có 106 lưới khớp tiêu đề, 76 mẫu xem trước khớp tiêu đề, 18 mục chưa đủ bằng chứng. Bảng kê đơn hàng bán mở được mẫu 24 cột và bảng chi tiết 21 cột. Chưa sửa truy vấn 422, chưa nghiệm thu dữ liệu, tab con, mẫu khác và bố cục chi tiết. Khi thay đổi danh sách báo cáo backend, tiến trình đang chạy cần nạp lại cấu hình trước khi kiểm tra truy vấn mới.
+
+## 25/12/2026 · Bổ sung lab
+
+Xem [kết quả ghi sổ, kiểm soát giao dịch và nhu cầu SO1](VOUCHER_TRIAL.md#tiếp-quản-ngày-25122026--lab-t161007619). Chưa triển khai 4173.

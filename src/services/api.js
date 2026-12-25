@@ -128,3 +128,4 @@ export const snapshotMode = typeof document !== 'undefined' && document.document
 export const currentUser = () => reqJson('/api/auth/me')
 export const latestMachines = () => reqJson('/api/machines/latest')
 export const warehouseCatalog = () => reqJson('/api/warehouse/catalog')
+export const fetchMesTrace = filters => reqJson('/api/mes/trace?' + new URLSearchParams(filters))

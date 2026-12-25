@@ -10,7 +10,7 @@ function normalizeCell(value) {
   return value ?? ''
 }
 
-export default function ImportDialog({ columns, close, onImport, detail = false }) {
+export default function ImportDialog({ columns, close, onImport, detail = false, submitLabel = 'Nhập vào SQLite local' }) {
   const [file, setFile] = useState(null)
   const [rows, setRows] = useState(null)
   const [status, setStatus] = useState('')
@@ -73,7 +73,7 @@ export default function ImportDialog({ columns, close, onImport, detail = false 
       <footer className="flex flex-wrap items-center gap-3 border-t border-gray-200 p-3">
         <button className="mr-auto text-[#005e9c]" disabled={busy} onClick={() => downloadCsv('MauImport', columns.map(c => ({ ...c, label: c.key })), [])}>Tạo mẫu file Import</button>
         <button disabled={!file || busy || parsing} className={button} onClick={inspect}>{parsing ? 'Đang đọc…' : 'Kiểm tra'}</button>
-        <button disabled={!rows?.length || busy || parsing || !onImport} className={button} onClick={apply}>{detail ? 'Thêm vào dòng chi tiết' : 'Nhập vào SQLite local'}</button>
+        <button disabled={!rows?.length || busy || parsing || !onImport} className={button} onClick={apply}>{detail ? 'Thêm vào dòng chi tiết' : submitLabel}</button>
         <button disabled={busy} onClick={close}>Hủy</button>
       </footer>
     </section>

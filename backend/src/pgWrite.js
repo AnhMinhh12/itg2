@@ -1,3 +1,4 @@
+import { postLabVoucher } from './pgVoucherPosting.js'
 // Native PostgreSQL Write Engine for `erp_full` (business tables in `public` + audit/stats in `itg2_app`).
 // Restricted at the API layer to the default ADMIN account (`IT.ERP`).
 import crypto from 'node:crypto'
@@ -40,7 +41,7 @@ export function decodePkValues(id, pkLength) {
 }
 
 function assertWritable(t) {
-  if (!t || isDeniedTable(t.name) || t.name.startsWith('sys_') || t.name.startsWith('_')) {
+  if (!t || ['data_intem','palletct','intem_carton_log'].includes(t.name.toLowerCase()) || isDeniedTable(t.name) || t.name.startsWith('sys_') || t.name.startsWith('_')) {
     fail(403, `Bảng "${t?.name || ''}" không được phép ghi.`)
   }
 }
@@ -146,17 +147,43 @@ function preparePayload(t, body, isInsert, user) {
   return entries
 }
 
+// Publish cached totals only after all detail and audit writes commit.
+const pendingCounts = new WeakMap()
+async function commitWrite(client) {
+  const pending = pendingCounts.get(client)
+  await client.query('COMMIT')
+  pendingCounts.delete(client)
+  for (const [table,delta] of pending || []) table.total = Math.max(0,(table.total || 0) + delta)
+}
+
 async function adjustStat(client, t, delta) {
   if (!delta) return
-  t.total = Math.max(0, (t.total || 0) + delta)
+  if (!pendingCounts.has(client)) pendingCounts.set(client,new Map())
+  const counts = pendingCounts.get(client)
+  counts.set(t,(counts.get(t)||0)+delta)
   await client.query(
     `UPDATE itg2_app.table_stats SET row_count = GREATEST(0, row_count + $1), updated_at = now() WHERE table_name = $2`,
     [delta, t.name]
   )
 }
 
+const labHeader = t => process.env.ITG_VOUCHER_LAB === '1' && ['ph74','ph84','ph81'].includes(t.name)
+function guardGeneric(t) {
+  if (labHeader(t) || (process.env.ITG_VOUCHER_LAB === '1' &&
+      ['ct74','ct84','ct81','ct70','ct70bsp','ct00','cdvt13','ctlo','ctdsbh'].includes(t.name)))
+    fail(409,'Dùng luồng chứng từ để cập nhật sổ kho.')
+}
+
+async function lockLabHeader(client,t,id) {
+  const where = buildWhereById(t,id)
+  const {rows:[row]} = await client.query(`SELECT * FROM ${t.sql} WHERE ${where.sql} FOR UPDATE`,where.params)
+  if (!row) fail(404,'Không tìm thấy chứng từ.')
+  return row
+}
+
 export async function insertPgRow(pool, t, body, user, clientArg = null) {
   assertWritable(t)
+  if (!clientArg) guardGeneric(t)
   const own = !clientArg
   const client = clientArg || (await pool.connect())
   try {
@@ -172,25 +199,26 @@ export async function insertPgRow(pool, t, body, user, clientArg = null) {
     row._rowid = rid
     row.id = rid
     await adjustStat(client, t, 1)
-    if (own) await client.query('COMMIT')
-    await writePgAuditLog(pool, {
+    await writePgAuditLog(client, {
       action: 'INSERT',
       entity: t.name,
       refId: rid,
       summary: `Thêm mới bản ghi vào ${t.name}`,
       userName: user?.username,
-    })
+    }, true)
+    if (own) await commitWrite(client)
     return { ok: true, id: rid, row }
   } catch (err) {
     if (own) await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
-    if (own) client.release()
+    if (own) { pendingCounts.delete(client); client.release() }
   }
 }
 
 export async function updatePgRow(pool, t, id, body, user, clientArg = null) {
   assertWritable(t)
+  if (!clientArg) guardGeneric(t)
   const own = !clientArg
   const client = clientArg || (await pool.connect())
   try {
@@ -209,20 +237,20 @@ export async function updatePgRow(pool, t, id, body, user, clientArg = null) {
     const rid = encodeRowId(t, row)
     row._rowid = rid
     row.id = rid
-    if (own) await client.query('COMMIT')
-    await writePgAuditLog(pool, {
+    await writePgAuditLog(client, {
       action: 'UPDATE',
       entity: t.name,
       refId: rid,
       summary: `Cập nhật bản ghi trong ${t.name}`,
       userName: user?.username,
-    })
+    }, true)
+    if (own) await commitWrite(client)
     return { ok: true, id: rid, row }
   } catch (err) {
     if (own) await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
-    if (own) client.release()
+    if (own) { pendingCounts.delete(client); client.release() }
   }
 }
 
@@ -235,25 +263,32 @@ export async function deletePgRows(pool, t, ids = [], user, clientArg = null) {
     if (own) await client.query('BEGIN')
     let changes = 0
     for (const id of ids) {
+      if (labHeader(t)) {
+        const row = await lockLabHeader(client,t,id)
+        if (row.status !== '0') fail(409,'Chỉ xóa phiếu nháp.')
+        const detail = {ph74:'ct74',ph81:'ct81',ph84:'ct84'}[t.name]
+        if ((await client.query(`SELECT 1 FROM ${detail} WHERE stt_rec=$1 LIMIT 1`,[row.stt_rec])).rowCount)
+          fail(409,'Chỉ xóa nháp trống trong lab.')
+      } else guardGeneric(t)
       const where = buildWhereById(t, id, 1)
       const res = await client.query(`DELETE FROM ${t.sql} WHERE ${where.sql}`, where.params)
       changes += res.rowCount || 0
     }
     await adjustStat(client, t, -changes)
-    if (own) await client.query('COMMIT')
-    await writePgAuditLog(pool, {
+    await writePgAuditLog(client, {
       action: 'DELETE',
       entity: t.name,
       refId: String(ids.length),
       summary: `Xóa ${changes} dòng trong ${t.name}`,
       userName: user?.username,
-    })
+    }, true)
+    if (own) await commitWrite(client)
     return { ok: true, changes }
   } catch (err) {
     if (own) await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
-    if (own) client.release()
+    if (own) { pendingCounts.delete(client); client.release() }
   }
 }
 
@@ -265,6 +300,7 @@ export async function savePgBatch(pool, getTable, operations = [], user) {
     const results = []
     for (const op of operations) {
       const t = getTable(op.table)
+      guardGeneric(t)
       if (op.deleteIds?.length) {
         results.push(await deletePgRows(pool, t, op.deleteIds, user, client))
       } else if (op.id) {
@@ -273,12 +309,13 @@ export async function savePgBatch(pool, getTable, operations = [], user) {
         results.push(await insertPgRow(pool, t, op.values, user, client))
       }
     }
-    await client.query('COMMIT')
+    await commitWrite(client)
     return { ok: true, results }
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
+    pendingCounts.delete(client)
     client.release()
   }
 }
@@ -300,6 +337,17 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
   try {
     await client.query('BEGIN')
     const header = { ...fields }
+    if (labHeader(parent)) {
+      if (id && (await lockLabHeader(client,parent,id)).status !== '0') fail(409,'Chỉ sửa phiếu nháp.')
+      if (Object.keys(header).some(k=>k.toLowerCase()==='status' && String(header[k])!=='0'))
+        fail(409,'Chuyển trạng thái qua API duyệt.')
+      header.status='0'
+    }
+    if (id) {
+      for (const key of Object.keys(header)) {
+        if (['stt_rec','ma_ct'].includes(key.toLowerCase())) delete header[key]
+      }
+    }
     if (!id) {
       if (parent.cols.has('stt_rec') && !header.stt_rec) header.stt_rec = generateSttRec(code)
       if (parent.cols.has('ma_ct') && !header.ma_ct) header.ma_ct = meta.state || code
@@ -316,6 +364,10 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
 
     const sttRec = saved.row.stt_rec
     if (sttRec && lines && typeof lines === 'object') {
+      for (const [grid,rows] of Object.entries(lines)) {
+        if (!Array.isArray(rows) || (rows.length && !template.grids.some(g=>g.grid===grid)))
+          fail(400, 'Lưới chi tiết không hợp lệ: '+grid)
+      }
       for (const { grid, cols } of template.grids) {
         const gridRows = lines[grid]
         if (!Array.isArray(gridRows)) continue
@@ -323,10 +375,14 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
         let child
         try {
           child = getTable(childName)
-        } catch {
+        } catch (error) {
+          if (gridRows.length) throw error
           continue
         }
-        if (!child?.name.startsWith('ct') || !child.cols.has('stt_rec')) continue
+        if (!child?.name.startsWith('ct') || !child.cols.has('stt_rec')) {
+          if (gridRows.length) fail(400,'Không thể lưu lưới '+grid)
+          continue
+        }
         assertWritable(child)
 
         const delRes = await client.query(`DELETE FROM ${child.sql} WHERE stt_rec = $1`, [sttRec])
@@ -344,6 +400,7 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
           if (child.cols.has('stt_rec0')) mapped.stt_rec0 = String(ln).padStart(3, '0')
           for (const [k, v] of Object.entries(r)) {
             const key = colByLabel.get(k) || k
+            if (['stt_rec','ma_ct','so_ct','ngay_ct'].includes(key.toLowerCase())) continue
             if (child.cols.has(key.toLowerCase())) mapped[key] = v
           }
           const hasData = Object.keys(mapped).some((k) => !['stt_rec', 'ma_ct', 'ngay_ct', 'so_ct', 'ln', 'stt_rec0'].includes(k) && mapped[k] !== '' && mapped[k] != null)
@@ -354,46 +411,61 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
       }
     }
 
-    await client.query('COMMIT')
+    await commitWrite(client)
     return { ok: true, id: saved.id, stt_rec: sttRec, row: saved.row }
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
+    pendingCounts.delete(client)
     client.release()
   }
 }
 
-export async function approvePgVouchers(pool, getTable, { route, ids = [], approve = true }, user) {
+export async function approvePgVouchers(pool, getTable, { route, ids = [], approve = true, targetStatus }, user) {
   const meta = formTable(route)
   const t = getTable(meta.table)
   assertWritable(t)
   if (!Array.isArray(ids) || !ids.length) fail(400, 'Chọn ít nhất một chứng từ.')
   if (!t.cols.has('status')) fail(400, 'Chứng từ không có cột trạng thái.')
 
-  const nextStatus = approve ? '2' : '0'
+  const lab = labHeader(t)
+  if (lab && typeof approve !== 'boolean') fail(400,'Sai kiểu thao tác duyệt.')
+  if (targetStatus !== undefined && (!lab || !['1','15'].includes(targetStatus))) fail(400,'Trạng thái không hỗ trợ.')
+  const nextStatus = targetStatus ?? (approve ? '2' : '0')
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
     let changes = 0
+    // Serialize inventory changes across documents in the disposable pilot.
+    if (lab) await client.query('SELECT pg_advisory_xact_lock(14825,1)')
     for (const id of ids) {
+      if (lab) {
+        const row = await lockLabHeader(client,t,id)
+        if (row.status === nextStatus) continue
+        if (targetStatus && row.status !== '0') fail(409,'Chỉ thử chờ hoặc hủy từ nháp.')
+        if (!['0','1','2'].includes(row.status)) fail(409,'Trạng thái không hỗ trợ.')
+      }
       const where = buildWhereById(t, id, 2)
-      const res = await client.query(`UPDATE ${t.sql} SET status = $1 WHERE ${where.sql}`, [nextStatus, ...where.params])
+      const res = await client.query(`UPDATE ${t.sql} SET status = $1 WHERE ${where.sql} RETURNING *`, [nextStatus, ...where.params])
+      if (res.rowCount !== 1) fail(404, 'Không tìm thấy chứng từ cần duyệt.')
+      await postLabVoucher(client, t.name, res.rows[0], nextStatus)
       changes += res.rowCount || 0
     }
-    await client.query('COMMIT')
-    await writePgAuditLog(pool, {
-      action: approve ? 'APPROVE' : 'UNAPPROVE',
+    if (changes) await writePgAuditLog(client, {
+      action: targetStatus ? (targetStatus==='1'?'SUBMIT':'CANCEL') : approve ? 'APPROVE' : 'UNAPPROVE',
       entity: t.name,
       refId: String(ids.length),
-      summary: `${approve ? 'Duyệt' : 'Hủy duyệt'} ${changes} chứng từ (${meta.state})`,
+      summary: `${targetStatus ? 'Chuyển trạng thái '+targetStatus : approve ? 'Duyệt' : 'Hủy duyệt'} ${changes} chứng từ (${meta.state})`,
       userName: user?.username,
-    })
+    }, true)
+    await commitWrite(client)
     return { ok: true, changes, status: nextStatus }
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
+    pendingCounts.delete(client)
     client.release()
   }
 }
@@ -434,28 +506,32 @@ export async function applyPgQualityAction(pool, getTable, { kind, ids = [], day
     } else if (kind === 'oqc') {
       const intem = getTable('intem_log')
       assertWritable(intem)
-      const statusVal = String(decision || 'OK').trim()
+      // sys_listoptions: OQC / TYPE_ST
+      const statusVal = new Map([['Đạt',3],['Không đạt',5]]).get(decision)
+      if (!statusVal) fail(400, 'Kết quả OQC không hợp lệ.')
       for (const id of ids) {
         const where = buildWhereById(intem, id, 2)
-        const res = await client.query(`UPDATE ${intem.sql} SET status_qc = $1 WHERE ${where.sql}`, [statusVal, ...where.params])
+        const res = await client.query(`UPDATE ${intem.sql} SET status_qc = $1 WHERE ${where.sql} AND status_qc=1`, [statusVal, ...where.params])
+        if (res.rowCount !== 1) fail(409, 'Chỉ xác nhận tem đang chờ QC. Đã hủy toàn bộ lựa chọn.')
         changes += res.rowCount || 0
       }
     } else {
       fail(400, 'Loại thao tác QC không hợp lệ.')
     }
-    await client.query('COMMIT')
-    await writePgAuditLog(pool, {
+    await writePgAuditLog(client, {
       action: kind === 'expiry' ? 'EXTEND_EXPIRY' : 'OQC_DECISION',
       entity: kind,
       refId: String(changes),
       summary: kind === 'expiry' ? `Gia hạn HSD +${days} ngày cho ${changes} lô` : `Xác nhận OQC (${decision}) cho ${changes} tem`,
       userName: user?.username,
-    })
-    return { ok: true, changes }
+    }, true)
+    await commitWrite(client)
+    return { ok: true, changes, updated: changes }
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
+    pendingCounts.delete(client)
     client.release()
   }
 }
@@ -467,6 +543,7 @@ export async function importPgGrid(pool, getTable, { route, rows = [] }, user) {
   if (!meta.table) fail(400, 'Không xác định được bảng đích.')
   const t = getTable(meta.table)
   assertWritable(t)
+  guardGeneric(t)
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
@@ -475,19 +552,20 @@ export async function importPgGrid(pool, getTable, { route, rows = [] }, user) {
       await insertPgRow(pool, t, r, user, client)
       inserted++
     }
-    await client.query('COMMIT')
-    await writePgAuditLog(pool, {
+    await writePgAuditLog(client, {
       action: 'IMPORT_GRID',
       entity: t.name,
       refId: String(inserted),
       summary: `Nhập ${inserted} dòng vào ${t.name}`,
       userName: user?.username,
-    })
+    }, true)
+    await commitWrite(client)
     return { ok: true, inserted }
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {})
     throw err
   } finally {
+    pendingCounts.delete(client)
     client.release()
   }
 }

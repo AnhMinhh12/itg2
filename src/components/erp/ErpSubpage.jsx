@@ -1,3 +1,4 @@
+import MesTrace from './MesTrace'
 import {gridColumnsFor, reportHeaders} from '../../data/grid1002'
 import { reportDefaults, reportView } from '../../data/reportView'
 import {snapshotMode} from '../../services/api'
@@ -115,6 +116,8 @@ function isMasterForm(route,liveMeta) {
 }
 
 function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
+  const [trace,setTrace] = useState(null)
+  const traceKind = snapshotMode && (page.route==='/MES/Production' ? 'production' : page.route==='/SO/SO1' ? 'sales' : null)
   const master = isMasterForm(page.route,liveMeta)
   const detailSpec = masterDetailSpecs[page.route]
   const childGridRef = useRef(null)
@@ -305,6 +308,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
 
   return (
     <div className="flex flex-col h-[calc(100vh-45px)] bg-white">
+      {trace && <MesTrace initial={trace} close={()=>setTrace(null)}/>}
       <SubHeaderBar
         title={config.title}
         count={config.totalCount}
@@ -322,6 +326,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
         }
         actions={
           <>
+            {traceKind && <button className="shrink-0 bg-[#005e9c] px-3 py-1 text-white" onClick={()=>setTrace({kind:traceKind,number:''})}>Truy xuất ERP/MES</button>}
             <IconBtn
               icon={RotateCw}
               title="Làm mới"
@@ -595,7 +600,10 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
                         }`}
                         title={formatted}
                       >
-                        {isCheckboxColumn(col) ? (
+                         {traceKind && col.key===(traceKind==='production'?'production_order':'so_ct') && row[col.key] ? (
+                          <button className="text-[#005e9c] underline" onDoubleClick={e=>e.stopPropagation()}
+                            onClick={()=>setTrace({kind:traceKind,number:String(row[col.key]).trim()})}>{formatted}</button>
+                        ) : isCheckboxColumn(col) ? (
                           <input type="checkbox" readOnly checked={isTruthyFlag(row[col.key])} className="align-middle pointer-events-none" />
                         ) : (
                           formatted
@@ -1732,16 +1740,25 @@ function InstantStock({ page }) {
   const [lookup, setLookup] = useState(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+  const [report, setReport] = useState(null)
   function change(key, value) {
+    setReport(null)
     setValues(previous => ({...previous, [key]: value}))
     setMessage('')
   }
-  async function calculate(event) {
-    event.preventDefault()
-    if (snapshotMode) return
+  async function calculate(event, page = 1) {
+    event?.preventDefault()
+    if (busy) return
     if (!values.ma_kho.trim()) return setMessage('Nhập mã kho.')
     setBusy(true)
+    setMessage('')
     try {
+      if (snapshotMode) {
+        const data = await fetchStockReport({warehouse: values.ma_kho.trim(), product: values.ma_vt.trim(), page})
+        setReport(data)
+        if (!data.total) setMessage('Không có tồn khác 0 theo bộ lọc.')
+        return
+      }
       const {rows} = await fetchStockReport({warehouse: values.ma_kho, product: values.ma_vt})
       setMessage(rows.length ? `Sổ MES cục bộ có ${rows.length} dòng tồn kho.` : 'Sổ MES cục bộ chưa có giao dịch phù hợp.')
     } catch (error) {
@@ -1752,7 +1769,7 @@ function InstantStock({ page }) {
   }
   return <section className="min-h-[calc(100vh-45px)] bg-white text-[13px] text-[#333]">
     <SubHeaderBar title={page.label} actions={<div className="flex items-center gap-4 px-2 text-[#005e9c]">
-      <button title="Làm mới" disabled={busy} onClick={() => {setValues({ma_kho:'',ma_vt:''}); setMessage('')}}><RefreshCw size={16}/></button>
+      <button title="Làm mới" disabled={busy} onClick={() => {setReport(null); setValues({ma_kho:'',ma_vt:''}); setMessage('')}}><RefreshCw size={16}/></button>
       {[Plus, Copy, SquarePen, Upload, Trash2, Settings].map((Icon, index) =>
         <Icon key={index} size={16} aria-hidden="true" className={Icon === Trash2 ? 'text-red-500' : ''}/>)}
     </div>}/>
@@ -1772,9 +1789,35 @@ function InstantStock({ page }) {
       </fieldset>
       <footer className="flex items-center justify-end gap-3 border-t border-[#ccc] bg-[#e1edf9] p-[15px]">
         <span role="status">{message}</span>
-        <button disabled={busy || snapshotMode} className="h-[27px] bg-[#005e9c] px-3 text-white disabled:opacity-50" title={snapshotMode?'Chưa hỗ trợ tính lại trên bản sao':'Tính trên sổ MES cục bộ'}>Thực hiện</button>
+        <button disabled={busy} className="h-[27px] bg-[#005e9c] px-3 text-white disabled:opacity-50" title={snapshotMode?'Tính thử, không ghi dữ liệu':'Tính trên sổ MES cục bộ'}>{busy ? 'Đang tính…' : snapshotMode ? 'Tính thử' : 'Thực hiện'}</button>
       </footer>
     </form>
+    {snapshotMode && <div className="mx-auto my-4 w-[98%]">
+      <p className="mb-2 text-slate-600">Tính thử theo sổ kho trên bản sao. Không cập nhật tồn kho đang lưu.</p>
+      {report && <>
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#e1edf9] px-3 py-2">
+          <div>Kỳ {report.start} – {report.through} · Bản sao {report.captured.slice(0,10)} · <b>{report.total} dòng</b> · <b className={report.changed ? 'text-amber-800' : 'text-green-800'}>{report.changed} chênh lệch</b></div>
+          {report.total>report.size && <div className="flex items-center gap-3">
+            <button disabled={busy || report.page===1} className="disabled:opacity-40" onClick={()=>calculate(null,report.page-1)}>Trang trước</button>
+            {report.page} / {Math.ceil(report.total/report.size)}
+            <button disabled={busy || report.page*report.size>=report.total} className="disabled:opacity-40" onClick={()=>calculate(null,report.page+1)}>Trang sau</button>
+          </div>}
+        </div>
+        <div className="max-h-[58vh] overflow-auto border">
+          <table className="w-full whitespace-nowrap">
+            <thead className="sticky top-0 bg-[#005e9c] text-white"><tr>
+              {['Mã vật tư','Lô','Serial','Vị trí','Đang lưu','Tính lại','Chênh lệch'].map((label,i)=>
+                <th key={label} className={'p-2 '+(i<4?'text-left':'text-right')}>{label}</th>)}
+            </tr></thead>
+            <tbody>{report.rows.map((r,i)=><tr key={i} className={r.delta!=='0'?'bg-amber-50 text-amber-900':'even:bg-slate-50'}>
+              {[r.ma_vt,r.lot,r.serial,r.location].map((x,j)=><td className="border-b p-2" key={j}>{x || '—'}</td>)}
+              {[r.saved,r.calculated,r.delta].map((x,j)=><td className="border-b p-2 text-right tabular-nums" key={j}>{x.replace('.',',')}</td>)}
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="mt-1 text-xs text-slate-600">Chênh lệch = Tính lại − Đang lưu. Ẩn dòng có cả hai số lượng bằng 0.</p>
+      </>}
+    </div>}
     {lookup && <Lookup field={lookup} close={()=>setLookup(null)} select={value=>{change(lookup.key,value);setLookup(null)}}/>}
   </section>
 }

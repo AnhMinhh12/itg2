@@ -34,15 +34,15 @@ function publicUser(row) {
   }
 }
 
-export async function writePgAuditLog(pool, { action, entity, refId = null, summary = null, userName = null }) {
+export async function writePgAuditLog(pool, { action, entity, refId = null, summary = null, userName = null }, strict = false) {
   try {
     await pool.query(
       `INSERT INTO itg2_app.audit_log (action, entity, ref_id, summary, user_name)
        VALUES ($1, $2, $3, $4, $5)`,
       [String(action), String(entity), refId ? String(refId) : null, summary ? String(summary) : null, userName ? String(userName) : null]
     )
-  } catch {
-    // Non-fatal if audit insert fails
+  } catch (error) {
+    if (strict) throw error
   }
 }
 

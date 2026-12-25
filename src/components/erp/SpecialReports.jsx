@@ -329,14 +329,14 @@ const priceColumns=[
   ['ma_bang_gia','Bảng giá'],['ma_vt','Mã vật tư'],['ma_kh','Khách hàng'],['dvt','ĐVT'],
   ['ma_nt','Ngoại tệ'],['sl_min','SL tối thiểu'],['gia_nt','Đơn giá'],['ngay_bd','Hiệu lực từ'],['ngay_kt','Đến ngày']
 ].map(([key,label])=>({key,label}))
-const historyColumns=[{key:'imported_at',label:'Ngày nhập'},...priceColumns]
+if (snapshotMode) priceColumns.push({key:'ty_gia',label:'Tỷ giá'})
+const historyColumns=[{key:'imported_at',label:'Ngày nhập'},...(snapshotMode?[{key:'user_name',label:'Người nhập'}]:[]),...priceColumns]
 export function PriceImportReport(){
   const [history,setHistory]=useState([])
   const [message,setMessage]=useState('')
   const [query,setQuery]=useState('')
   const [open,setOpen]=useState(false)
   const load=async()=>{
-    if(snapshotMode) return setMessage('Bản sao chưa có lịch sử nhập giá. Chỉ hỗ trợ tải mẫu.')
     try{setHistory(await priceImportHistory())}catch(err){setMessage(err.message)}
   }
   useEffect(()=>{load()},[])
@@ -345,14 +345,15 @@ export function PriceImportReport(){
     <header className="flex flex-wrap items-center gap-4 px-4 py-2 text-[#005e9c] bg-[#e5e5e5]">
       <h1 className="mr-auto text-base">BẢNG KÊ IMPORT GIÁ BÁN ({list.length})</h1>
       <button onClick={()=>downloadCsv('Mau_gia_ban',priceColumns,[])}>Tải mẫu CSV</button>
-      <button disabled={snapshotMode} onClick={()=>setOpen(true)} className="bg-[#005e9c] text-white px-3 py-1">Nhập Excel / CSV</button>
+      <button onClick={()=>setOpen(true)} className="bg-[#005e9c] text-white px-3 py-1">Nhập Excel / CSV</button>
       <button disabled={!list.length} onClick={()=>downloadCsv('Gia_ban',historyColumns,list)}>Xuất bảng kê</button>
       <button onClick={load}>Làm mới</button>
     </header>
     <div className="flex items-center gap-3 p-3 border-b border-gray-200">
       <input className="border border-gray-300 px-2 py-1 w-80" placeholder="Tìm bảng giá, vật tư, khách hàng…" value={query} onChange={e=>setQuery(e.target.value)}/>
-      <span role="status">{message||'Lịch sử nhập trên bản cục bộ. Ngày hiệu lực theo YYYY-MM-DD.'}</span>
+      <span role="status">{message||(snapshotMode?'Lịch sử nhập qua ITG2 của đơn vị hiện tại.':'Lịch sử nhập trên bản cục bộ. Ngày hiệu lực theo YYYY-MM-DD.')}</span>
     </div>
+    {snapshotMode && <p className="px-3 py-2 bg-blue-50">Giá theo khách hàng · Tối đa 500 dòng · Ngày YYYY-MM-DD · VND mặc định tỷ giá 1, ngoại tệ cần nhập tỷ giá. Nếu có lỗi, cả tệp sẽ được hủy.</p>}
     <div className="overflow-auto">
       <table className="w-full whitespace-nowrap text-left"><thead className="sticky top-0 bg-[#eef3f8]"><tr>
         {historyColumns.map(c=><th className="border border-gray-200 p-2" key={c.key}>{c.label}</th>)}
@@ -361,10 +362,10 @@ export function PriceImportReport(){
       </tr>)}</tbody></table>
       {!list.length&&<p className="text-center p-6">Không có dòng nhập giá phù hợp.</p>}
     </div>
-    {open&&<ImportDialog columns={priceColumns} close={()=>setOpen(false)} onImport={async rows=>{
+    {open&&<ImportDialog submitLabel={snapshotMode?'Ghi vào bảng giá PostgreSQL':undefined} columns={priceColumns} close={()=>setOpen(false)} onImport={async rows=>{
       const result=await importSellingPrices(rows)
       setQuery('')
-      setMessage('Đã nhập '+result.inserted+' dòng vào bảng giá bán cục bộ.')
+      setMessage('Đã nhập '+result.inserted+' dòng vào bảng giá bán.')
       await load()
     }}/>}
   </section>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Download, RotateCw, Search } from 'lucide-react'
 import { downloadCsv } from '../../services/csv'
 import Lookup from './Lookup'
-import { fetchQualityRows, saveQualityAction } from '../../services/api'
+import { snapshotMode, fetchQualityRows, saveQualityAction } from '../../services/api'
 
 const oqcFields = [
   ['minDate', 'Từ ngày', 'date'], ['maxDate', 'Đến ngày', 'date'], ['ma_kho', 'Mã kho', 'lookup'],
@@ -67,7 +67,7 @@ export default function QualityWorkspace({ kind }) {
 
   async function apply(event) {
     event.preventDefault()
-    if (!window.confirm('Áp dụng cho ' + selected.length + ' dòng trong SQLite local?')) return
+    if (!window.confirm('Áp dụng cho ' + selected.length + (snapshotMode ? ' dòng trên erp_full?' : ' dòng trong SQLite local?'))) return
     setBusy(true)
     try {
       const update = await saveQualityAction({ kind, days: Number(days), decision, ids: selected })
@@ -93,7 +93,7 @@ export default function QualityWorkspace({ kind }) {
             </select>
           ) : <input className={inputClass} type={['number', 'date'].includes(type) ? type : 'text'}
             min={type === 'number' ? 0 : undefined} disabled={unavailable}
-            title={unavailable ? 'Thiếu trường tương ứng trong bản sao SQLite' : undefined}
+            title={unavailable ? 'Thiếu trường tương ứng trong bản sao' : undefined}
             value={draft[key] ?? ''} onChange={event => setDraft({ ...draft, [key]: event.target.value })}/>}
           {type === 'lookup' && <button type="button" title={'Chọn ' + label}
             className="border border-l-0 border-[#ccc] bg-[#eee] px-2.5" onClick={() => setLookup({ key, label })}><Search size={14}/></button>}
@@ -109,7 +109,8 @@ export default function QualityWorkspace({ kind }) {
     setBusy(true)
     setRequest({ filters: draft, page: 1 })
   }
-  const selectable = result.rows.filter(row => !expiry || row.ngay_hhsd).map(row => row.id)
+  const canSelect = row => expiry ? !!row.ngay_hhsd : (!snapshotMode || Number(row.status_qc)===1)
+  const selectable = result.rows.filter(canSelect).map(row => row.id)
   const allSelected = selectable.length > 0 && selectable.every(id => selected.includes(id))
 
   return (
@@ -126,7 +127,7 @@ export default function QualityWorkspace({ kind }) {
           {fields.map(field)}
           {!expiry && <>
             <div className="grid grid-cols-2 gap-x-3">
-              {field(['status', 'Trạng thái tìm kiếm', 'select', [['', 'Tất cả'], ['1', '1 - Chờ QC'], ['3', '3']]])}
+              {field(['status', 'Trạng thái tìm kiếm', 'select', [['', 'Tất cả'], ['1', '1 - Chờ QC'], ['3', '3 - OK'], ['5','5 - NG'], ['6','6 - Chờ xử lý']]])}
               <label>Trạng thái xác nhận
                 <select value={decision} className={'mt-0.5 ' + inputClass} onChange={event => setDecision(event.target.value)}>
                   <option>Đạt</option><option>Không đạt</option>
@@ -162,7 +163,7 @@ export default function QualityWorkspace({ kind }) {
           </tr></thead>
           <tbody>{result.rows.map(row => <tr key={row.id} className="border-b border-[#ddd] hover:bg-[#edf5fc]">
             <td className="text-center"><input type="checkbox" aria-label={'Chọn dòng ' + row.id}
-              disabled={busy || (expiry && !row.ngay_hhsd)} checked={selected.includes(row.id)}
+              disabled={busy || !canSelect(row)} checked={selected.includes(row.id)}
               onChange={event => setSelected(event.target.checked ? [...selected, row.id] : selected.filter(id => id !== row.id))}/></td>
             {columns.map(([key]) => <td className="border-r border-[#eee] px-2 py-1" key={key}>
               {row[key]}

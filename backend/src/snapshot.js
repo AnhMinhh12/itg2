@@ -1,3 +1,8 @@
+import { calculateLabDemand } from './pgDemandLab.js'
+import { mesTrace } from './pgMesTrace.js'
+import { priceHistoryPg, importPricesPg } from './pgPrices.js'
+import { previewStock } from './pgInstantStock.js'
+import { packagePg } from './pgPackaging.js'
 import erpRoutes from '../../src/data/erp1002.js'
 import mesRoutes from '../../src/data/mes1002.js'
 import { localDocumentReports } from '../../src/data/localDocumentReports.js'
@@ -486,6 +491,9 @@ export async function snapshotRouter() {
       next(e)
     }
   })
+  if (process.env.ITG_VOUCHER_LAB === '1') api.post('/mes/demand', send(req => calculateLabDemand(pool, req.user)))
+  api.get('/mes/trace', send(req => mesTrace(pool, req.query, req.user)))
+  api.get('/production/stock-report', send(req => previewStock(pool, req.query, req.user, captured)))
   api.get('/production', send((req) => pageData('mes_oi_confirm', { ...req.query, _canWrite: isDefaultAdmin(req.user) })))
   api.get('/voucher', send((req) => voucher(req.query)))
   api.post('/voucher', send((req) => savePgVoucher(pool, table, req.body || {}, req.user)))
@@ -501,19 +509,25 @@ export async function snapshotRouter() {
     })
   )
   api.post('/quality', send((req) => applyPgQualityAction(pool, table, req.body || {}, req.user)))
-  api.get(
-    '/carton',
-    send(async ({ query: { serial } }) => {
-      if (!serial?.trim()) fail(400, 'Nhập số seri.')
-      const tag = await one('SELECT id_tem,status,status_qc,ma_kho,ma_vi_tri,box_no,date0,data_tem FROM intem_log WHERE id_tem=$1 LIMIT 1', [
-        serial.trim(),
-      ])
-      const pallet = await one('SELECT id_pallet,ma_lo,ngay_sx,ngay_hsd,so_luong_thung,so_luong FROM pallet WHERE serial_tem=$1 LIMIT 1', [
-        serial.trim(),
-      ])
-      return { tag: tag || null, pallet: pallet || null, history: [] }
-    })
-  )
+  api.get('/import/prices', send(req => priceHistoryPg(pool, req.user)))
+  api.post('/import/prices', send(req => importPricesPg(pool, req.body, req.user)))
+  api.post('/qr/generate', send(req => packagePg(pool, 'GENERATE', req.body, req.user)))
+  api.post('/carton/split', send(req => packagePg(pool, 'SPLIT', req.body, req.user)))
+  api.post('/carton/merge', send(req => packagePg(pool, 'MERGE', req.body, req.user)))
+  api.post('/pallet/pack', send(req => packagePg(pool, 'PACK', req.body, req.user)))
+  api.get('/carton', send(async req => {
+    const serial = req.query.serial?.trim()
+    if (!serial) fail(400, 'Nhập số seri.')
+    const tag = await one('SELECT id_tem,status,status_qc,ma_kho,ma_vi_tri,box_no,date0,data_tem FROM intem_log WHERE id_tem=$1',[serial])
+    const pallet = await one(`SELECT id_pallet,ma_lo,ngay_sx,ngay_hsd,so_luong_thung,so_luong FROM pallet
+      WHERE id_pallet=$1 OR serial_tem=$1 OR id_pallet IN (SELECT id_pallet FROM palletct WHERE id_carton=$1)
+      ORDER BY date0 DESC NULLS LAST,time0 DESC NULLS LAST LIMIT 1`,[serial])
+    const history = await query(`SELECT id_carton AS parent_serial,id_carton_new AS child_serial,
+      CASE WHEN EXISTS (SELECT 1 FROM intem_carton_log y WHERE y.id_carton=x.id_carton AND y.id_carton_new<>x.id_carton_new)
+        THEN 'SPLIT' ELSE 'MERGE' END AS action
+      FROM intem_carton_log x WHERE id_carton=$1 OR id_carton_new=$1 ORDER BY date0,time0,id_carton,id_carton_new`,[serial])
+    return { tag:tag || null, pallet:pallet || null, history }
+  }))
   api.get(
     '/warehouse/items',
     send(() =>

@@ -1,0 +1,171 @@
+import {execFileSync} from 'node:child_process'
+// Disposable cluster only. Never accept a database URL from the caller.
+import assert from 'node:assert/strict'
+import pg from '../backend/node_modules/pg/lib/index.js'
+import {readFileSync} from 'node:fs'
+const db=new pg.Client({host:process.env.ITG_TRIAL_SOCKET || '/tmp/itg2-vch-2512',port:5432,user:'postgres',database:'erp_full'})
+await db.connect()
+const query=async(sql,args)=>(await db.query(sql,args)).rows
+const run='T'+Date.now().toString().slice(-9)
+const user='IT.ERP'
+let token
+async function api(path,body,status,method){
+ const r=await fetch('http://127.0.0.1:14825/api/'+path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)})
+ const data=await r.json()
+ if(status) assert.equal(r.status,status,JSON.stringify(data).slice(0,150))
+ else if(!r.ok) throw Error(path+' '+r.status+' '+data.error)
+ return data
+}
+const day='2026-12-25', sku='LAB-FG', material='TEST-RM', warehouse='WH-'+run
+const routes={SO1:'/SO/SO1',PD1:'/MES/MF/PD1',PXA:'/IN/PXA',PND:'/IN/PND',HDA:'/SO/HDA'}
+const names={SO1:'ct64',PD1:'ctlsx',PXA:'ct84',PND:'ct74',HDA:'ct81'}
+async function voucher(code,qty,extra={},detail={},id){
+ const item=code==='PXA'?material:sku
+ const fields={ma_kho:warehouse,ma_dvcs:'001',so_ct:run+code,ngay_ct:day,ngay_lct:day,status:'0',ma_nt:'VND',ty_gia:1,ma_kh:'TEST-CUSTOMER',t_so_luong:qty,ma_gd:'1',...extra}
+ const line={ma_vt:item,dvt:'PCS',ma_kho:warehouse,so_luong:qty,so_luong1:qty,he_so:1,gia:10,gia_nt:10,tien:qty*10,tien_nt:qty*10,tk_vt:'155',ma_nx:'154',...detail}
+ const route=routes[code]
+ const payload={route,id,fields,lines:{[code+names[code]]:[line]}}
+ if(code==='SO1') payload.lines.SO1ctkhgh=[{ma_vt:item,ngay_gh:day,ngay_yc_gh:day,so_luong:qty}]
+ const saved=await api('voucher',payload)
+ const doc=await api('voucher?route='+encodeURIComponent(route)+'&id='+saved.id)
+ assert.equal(doc.rawLines?.length,1,code+' missing line')
+ assert.equal(+doc.rawLines[0].so_luong,qty)
+ console.log(code,'saved',doc.fields.so_ct,doc.fields.stt_rec,qty)
+ return {...saved,route,payload}
+}
+const approve=(v,approve=true)=>api('voucher/approve',{route:v.route,ids:[v.id],approve})
+try{
+ assert.equal((await query("select current_setting('itg2.lab') as name"))[0].name,'itg2_voucher_lab')
+ const password=readFileSync('backend/src/pgAuth.js','utf8').match(/IT\.ERP'.*?hashPassword\('([^']+)'/)[1]
+ token=(await api('auth/login',{username:user,password})).token
+ assert.equal((await query('select count(*)::int n from itg2_app.sessions where token=$1',[token]))[0].n,1)
+ const orderNumber=run+'PD1', calendar=run+'LSX', machine='M-TEST', schedule=run+'-01'
+ const oi=run.padEnd(17,'0')+'OIC'
+ const batch=async operations=>(await api('local/batch',operations)).results
+ const insert=(table,values)=>({table,values})
+ const checkStock=async(expectedRM,expectedFG)=>{
+   const report=await api('production/stock-report?warehouse='+warehouse)
+   for(const [item,expected] of [[material,expectedRM],[sku,expectedFG]]){
+     const r=report.rows.find(x=>x.ma_vt===item)
+     assert.equal(Number(r?.calculated??0),expected)
+     assert.equal(Number(r?.saved??0),expected)
+   }
+   console.log('stock, stored and recalculated',expectedRM,expectedFG)
+ }
+ // Seed master data and opening inventory only in the dedicated empty lab.
+ await query("insert into dmkho(ma_kho,ten_kho,ma_dvcs,ql_vi_tri_yn,status) values ($1,'Trial warehouse','001',false,'1')",[warehouse])
+ await query("insert into cdvt(nam,ma_kho,ma_vt,tk_vt,ma_kh,ton00) values (2026,$1,$2,'152','',100)",[warehouse,material])
+ await query("insert into cdvt13(ma_kho,ma_vt,ma_lo,so_seri_vt,ma_vi_tri,ton13,status) values ($1,$2,'','','',100,'1')",[warehouse,material])
+ await checkStock(100,0)
+ const so=await voucher('SO1',9)
+ await voucher('SO1',10,{}, {},so.id)
+ const before=await query("select count(*)::int n from itg2_app.audit_log where entity='ph64'")
+ await api('voucher',{...so.payload,id:so.id,fields:{t_so_luong:999},lines:{unknown:[{}]}},400)
+ assert.deepEqual(await query("select count(*)::int n from itg2_app.audit_log where entity='ph64'"),before)
+ assert.equal(+(await query('select t_so_luong from ph64 where stt_rec=$1',[so.stt_rec]))[0].t_so_luong,10)
+ await approve(so)
+ await approve(so,false)
+ await approve(so)
+ // Use the original daily demand calculation only in the disposable cluster.
+ const demand=async expected=>{
+   const app=new pg.Client({host:process.env.ITG_TRIAL_SOCKET,port:5432,user:'itg2_app',database:'erp_full'})
+   await app.connect()
+   try {
+     assert.equal((await app.query("select current_setting('itg2.lab') as name")).rows[0].name,'itg2_voucher_lab')
+     await app.query('BEGIN')
+     await app.query('SELECT public.mfkhsx_po_fc()')
+     const result=await app.query("SELECT so_luong::numeric AS qty FROM mfkhsx_po_fc WHERE so_ct=$1 AND ma_vt=$2 AND nguon_du_lieu='SO' AND date0=current_date",[so.row.so_ct,sku])
+     assert.deepEqual(result.rows.map(r=>Number(r.qty)),[expected])
+     await app.query('ROLLBACK')
+     console.log('SO demand',expected)
+   } finally {await app.end()}
+ }
+ const calculate=async expected=>{
+   assert.equal((await api('mes/demand',{})).total,1)
+   assert.deepEqual((await query('SELECT so_luong::int qty FROM mfkhsx_po_fc')).map(r=>r.qty),[expected])
+ }
+ await calculate(10)
+ await calculate(10)
+ const pd=await voucher('PD1',10,{mes_scheduling_code:schedule,stt_rec_so1:so.stt_rec,so_ct_so1:so.row.so_ct},{stt_rec_so1:so.stt_rec,ln_so1:1,so_ct_so1:so.row.so_ct})
+ await approve(pd)
+ const link={production_order:orderNumber,product_code:sku,machine_code:machine,mes_scheduling_code:schedule}
+ await batch([
+   insert('mes_scheduling',{stt_rec:calendar,so_ct:calendar,ma_ct:'WO2',ngay_ct:day,ma_dvcs:'001'}),
+   insert('mes_scheduling_output',{...link,stt_rec:calendar,ln:1,quantity:10,uom:'PCS',start_date:day,end_date:day,sale_order:so.row.so_ct})
+ ])
+ const ref={stt_rec_pd1:pd.stt_rec,so_ct_pd1:orderNumber,ln_pd1:1}
+ const issue=await voucher('PXA',20,{},ref)
+ const transition=(v,targetStatus)=>api('voucher/approve',{route:v.route,ids:[v.id],targetStatus})
+ await transition(issue,'1')
+ await checkStock(80,0)
+ await approve(issue)
+ await checkStock(80,0)
+ const [confirmation]=await batch([insert('mes_oi_confirm',{...link,id_oi:oi,branch_code:'001',quantity:10,complete:10,ng:0,create_date:day,end_date:day})])
+ const {labels:[tag]}=await api('qr/generate',{maVt:sku,maKho:warehouse,quantity:10,maLo:run,kind:'Products',ngayIn:day})
+ const tagId='pk_'+Buffer.from(JSON.stringify([tag.serial])).toString('base64url')
+ await batch([{table:'intem_log',id:tagId,values:{status_qc:1}},
+   insert('mes_oi_dong_thung',{...link,id_oi:oi,serial_tem_thung:tag.serial,stt:1,ma_lo:run,quantity:10})])
+ const qc={kind:'oqc',decision:'Đạt',ids:[tagId]}
+ assert.equal((await api('quality',qc)).updated,1)
+ await api('quality',qc,409)
+ const receipt=await voucher('PND',10,{id_oi:oi},ref)
+ await transition(receipt,'1')
+ await checkStock(80,10)
+ await approve(receipt)
+ await batch([{table:'mes_oi_confirm',id:confirmation.id,values:{stt_rec_pnd:receipt.stt_rec.trim()}}])
+ await checkStock(80,10)
+ const sale=await voucher('HDA',6,{},{stt_rec_so1:so.stt_rec,ln_so1:1,so_ct_so1:so.row.so_ct})
+ await api('mes/demand',{},409)
+ await demand(4) // Original function subtracts even a draft HDA.
+ await transition(sale,'1')
+ await checkStock(80,4)
+ const concurrent=await Promise.all([approve(sale),approve(sale)])
+ assert.deepEqual(concurrent.map(x=>x.changes).sort(),[0,1])
+ await api('voucher',{...sale.payload,id:sale.id},409)
+ await api('data/ph81',{ids:[sale.id]},409,'DELETE')
+ await api('local/batch',[{table:'ph81',id:sale.id,values:{status:'0'}}],409)
+ await api('voucher/approve',{route:receipt.route,ids:[receipt.id],approve:false},409)
+ await checkStock(80,4)
+ await approve(sale,false)
+ await checkStock(80,10)
+ await approve(sale)
+ await checkStock(80,4)
+ const ledger=await query('select ma_ct,trim_scale(sl_nhap) as received,trim_scale(sl_xuat) as issued from ct70 where ma_kho=$1 order by ma_ct',[warehouse])
+ assert.deepEqual(ledger.map(r=>[r.ma_ct,r.received,r.issued]),[['HDA','0','6'],['PND','10','0'],['PXA','0','20']])
+ const trace=await api('mes/trace?kind=production&number='+orderNumber)
+ assert.equal(trace.runs.length,1)
+ assert.equal(trace.schedule[0].code_match,true)
+ assert.equal(trace.labels[0].status_qc,3)
+ assert.equal(trace.receipts[0].booked_qty,'10')
+ const order=await api('mes/trace?kind=sales&number='+so.row.so_ct)
+ assert.equal(order.demand[0].quantity,'10')
+ await calculate(4)
+ const invalid=await api('voucher',{route:routes.PND,fields:{ma_ct:'PND',so_ct:run+'BAD',status:'0',ngay_ct:day,ma_gd:'1'},lines:{}})
+ await api('voucher/approve',{route:routes.PND,ids:[invalid.id],approve:true},409)
+ assert.equal((await query("select status from ph74 where stt_rec=$1",[invalid.stt_rec]))[0].status,'0')
+ await api('data/ph74',{ids:[invalid.id]},200,'DELETE')
+ assert.equal((await query('select * from ph74 where stt_rec=$1',[invalid.stt_rec])).length,0)
+ const gl=await query('select ma_ct,sum(ps_no)::int dr,sum(ps_co)::int cr from ct00 group by ma_ct order by ma_ct')
+ assert.deepEqual(gl,[{ma_ct:'PND',dr:100,cr:100},{ma_ct:'PXA',dr:200,cr:200}])
+ assert.equal((await query('select 1 from ct70bsp')).length,0)
+ const extra=await voucher('HDA',5,{so_ct:run+'X'})
+ await api('voucher/approve',{route:extra.route,ids:[extra.id]},409)
+ await voucher('HDA',1,{so_ct:run+'X'},{stt_rec_so1:so.stt_rec,ln_so1:1,so_ct_so1:so.row.so_ct},extra.id)
+ const snapshot=()=>query(`select (select count(*) from itg2_app.audit_log) logs,
+   (select count(*) from ct70) entries,(select count(*) from ph81 where status='0') drafts,
+   (select sum(row_count) from itg2_app.table_stats) stats`)
+ const pre=await snapshot()
+ await api('voucher/approve',{route:extra.route,ids:[extra.id,'missing']},404)
+ assert.deepEqual(await snapshot(),pre)
+ await checkStock(80,4)
+ await transition(extra,'15')
+ await api('voucher/approve',{route:extra.route,ids:[extra.id]},409)
+ await checkStock(80,4)
+ await api('mes/demand',{},409)
+ await demand(3) // Canceled HDA with detail still contributes.
+ assert.deepEqual(await query('SELECT so_luong::int qty FROM mfkhsx_po_fc'),[{qty:4}])
+ await api('data/ph81/'+sale.id,{status:'0'},409,'PUT')
+ await api('import/grid',{route:sale.route,rows:[sale.payload.fields]},409)
+ if(process.env.ITG_LAB_BUILD) execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token}),stdio:['pipe','inherit','inherit']})
+ console.log('PASS',run,warehouse,tag.serial)
+} finally {await db.end()}

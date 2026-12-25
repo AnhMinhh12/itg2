@@ -90,6 +90,7 @@ export default function ProductionForm({page}) {
   const [message, setMessage] = useState('')
   const [preview, setPreview] = useState(null)
   const [carton, setCarton] = useState(null)
+  const [busy, setBusy] = useState(false)
   const [copies, setCopies] = useState(1)
   const [gridRows, setGridRows] = useState({})
   const [lookup, setLookup] = useState(null)
@@ -106,6 +107,11 @@ export default function ProductionForm({page}) {
   }
   async function submit(event) {
     event.preventDefault()
+    if (busy) return
+    setBusy(true)
+    try { await performAction() } finally { setBusy(false) }
+  }
+  async function performAction() {
     setPreview(null)
     setCarton(null)
     if (print) {
@@ -131,21 +137,21 @@ export default function ProductionForm({page}) {
             'Số lượng quy cách': lbl.so_luong, 'Mã lô': lbl.ma_lo, 'Ngày SX': lbl.date, 'Ghi chú': lbl.serial,
           }))],
         }))
-        return setMessage(`Đã sinh ${res.labels.length} tem QR thật vào intem_log (SQLite local).`)
+        return setMessage(`Đã sinh ${res.labels.length} tem QR.`)
       } catch (error) {
         return setMessage(error.message)
       }
     }
     if (code === 'SplitCarton') {
       try {
-        const res = await splitLocalCarton({ serial: values['Serial thùng'], splitCount: Number(values['Số lượng thùng']) || 2 })
+        const res = await splitLocalCarton({ serial: values['Serial thùng'], splitCount: Number(values["Số lượng thùng"] || 2) })
         setGridRows({
           0: res.children.map(c => ({
             'Mã vật tư': c.ma_vt, 'Số lượng': c.so_luong, 'Số lượng quy cách': c.so_luong,
             'Ghi chú': `Tách từ ${res.parentSerial} → ${c.serial}`,
           })),
         })
-        return setMessage(`Đã tách thùng ${res.parentSerial} thành ${res.children.length} thùng mới trong SQLite local.`)
+        return setMessage(`Đã tách thùng ${res.parentSerial} thành ${res.children.length} thùng mới.`)
       } catch (error) {
         return setMessage(error.message)
       }
@@ -158,7 +164,7 @@ export default function ProductionForm({page}) {
           0: res.sourceSerials.map(s => ({ 'Mã vật tư': res.ma_vt, 'Ghi chú': `Thùng nguồn: ${s}` })),
           1: [{ 'Mã vật tư': res.ma_vt, 'Số lượng': res.totalQty, 'Ghi chú': `Thùng gộp mới: ${res.mergedSerial}` }],
         })
-        return setMessage(`Đã gộp ${res.sourceSerials.length} thùng thành ${res.mergedSerial} (tổng SL ${res.totalQty}) trong SQLite local.`)
+        return setMessage(`Đã gộp ${res.sourceSerials.length} thùng thành ${res.mergedSerial} (tổng SL ${res.totalQty}).`)
       } catch (error) {
         return setMessage(error.message)
       }
@@ -174,7 +180,7 @@ export default function ProductionForm({page}) {
           ...prev,
           0: res.items.map(t=>({'Mã VT':t.ma_vt,'Mã vật tư':t.ma_vt,'Tên VT':t.ten_vt,'ĐVT':t.dvt,'Serial thùng':t.id_tem,'Số lượng':t.so_luong,'Mã lô':t.ma_lo})),
         }))
-        return setMessage(`Đã đóng pallet ${res.id_pallet} (${res.cartons} thùng, tổng SL ${res.totalQty}) vào SQLite local.`)
+        return setMessage(`Đã đóng pallet ${res.id_pallet} (${res.cartons} thùng, tổng SL ${res.totalQty}).`)
       } catch (error) {
         return setMessage(error.message)
       }
@@ -202,7 +208,7 @@ export default function ProductionForm({page}) {
             }],
           }))
         }
-        return setMessage(data.tag || data.pallet || data.history?.length ? 'Kết quả từ SQLite local' : 'Không tìm thấy seri trong bản sao SQLite.')
+        return setMessage(data.tag || data.pallet || data.history?.length ? 'Kết quả tra cứu' : 'Không tìm thấy seri trong bản sao.')
       } catch (error) {
         return setMessage(error.message)
       }
@@ -238,7 +244,7 @@ export default function ProductionForm({page}) {
             'Ngày nhập': formatCellValue(r.ngay_nhap, { format: 'FORMAT_DATE_GRID' }),
           })),
         })
-        return setMessage(`Tìm thấy ${fOrders.length} dòng lệnh giao hàng và ${fLots.length} dòng chỉ thị lô trong SQLite local.`)
+        return setMessage(`Tìm thấy ${fOrders.length} dòng lệnh giao hàng và ${fLots.length} dòng chỉ thị lô.`)
       } catch (error) {
         return setMessage(error.message)
       }
@@ -286,9 +292,10 @@ export default function ProductionForm({page}) {
           </label>
         })}
       </div>
-      <button className="mt-4 flex items-center gap-2 bg-[#005e9c] text-white px-4 py-1.5">
+      <button disabled={busy} className="mt-4 flex items-center gap-2 bg-[#005e9c] text-white px-4 py-1.5">
         {print ? <Printer size={15}/> : <Search size={15}/>}
-        {print ? 'Xem trước' : isLot || code === 'CartonInfo' ? 'Tìm kiếm' : 'Kiểm tra'}
+        {busy ? 'Đang xử lý…' : print ? 'Tạo tem và xem trước' : code === 'SplitCarton' ? 'Tách thùng' :
+          code === 'MergeCartons' ? 'Gộp thùng' : section === 'Đóng pallet' ? 'Đóng pallet' : 'Tra cứu'}
       </button>
     </form>
     {grids[code]?.map((layout, position) => {
