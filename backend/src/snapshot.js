@@ -1,5 +1,17 @@
 import { calculateLabDemand } from './pgDemandLab.js'
-import { readPgMesInventory, readPgMachineReport, readPgSalesDemand, readPgLotTrace, readPgMaterialPlan } from './pgProduction.js'
+import { calculateMrpPlan, generatePd1FromMrp, scheduleMachineSlot } from './pgMrpLab.js'
+import { listPgDocuments, getPgDocument, createPgDocument, updatePgDocument, deletePgDocument } from './pgDocuments.js'
+import {
+  readPgMesInventory,
+  readPgMachineReport,
+  readPgSalesDemand,
+  readPgLotTrace,
+  readPgMaterialPlan,
+  readPgProductionHistory,
+  readPgTaskOperations,
+  savePgProductionConfirm,
+  savePgTaskOperations,
+} from './pgProduction.js'
 import { mesTrace } from './pgMesTrace.js'
 import { priceHistoryPg, importPricesPg } from './pgPrices.js'
 import { previewStock } from './pgInstantStock.js'
@@ -492,7 +504,12 @@ export async function snapshotRouter() {
       next(e)
     }
   })
-  if (process.env.ITG_VOUCHER_LAB === '1') api.post('/mes/demand', send(req => calculateLabDemand(pool, req.user)))
+  if (process.env.ITG_VOUCHER_LAB === '1') {
+    api.post('/mes/demand', send(req => calculateLabDemand(pool, req.user)))
+    api.post('/mes/generate-pd1', send(req => generatePd1FromMrp(pool, req.user, req.body || {})))
+    api.post('/mes/schedule', send(req => scheduleMachineSlot(pool, req.user, req.body || {})))
+  }
+  api.get('/mes/mrp', send(req => calculateMrpPlan(pool, req.user, req.query)))
   api.get('/mes/trace', send(req => mesTrace(pool, req.query, req.user)))
   api.get('/production/stock-report', send(req => previewStock(pool, req.query, req.user, captured)))
   api.get('/production/inventory', send(req => readPgMesInventory(pool, req.user, req.query)))
@@ -500,7 +517,16 @@ export async function snapshotRouter() {
   api.get('/production/demand', send(req => readPgSalesDemand(pool, req.user, req.query)))
   api.get('/production/trace', send(req => readPgLotTrace(pool, req.user, req.query)))
   api.get('/production/material-plan', send(req => readPgMaterialPlan(pool, req.user, req.query)))
+  api.get('/production/:id/history', send(req => readPgProductionHistory(pool, req.user, req.params.id)))
+  api.get('/production/:id/operations', send(req => readPgTaskOperations(pool, req.user, req.params.id)))
+  api.post('/production/operations', send(req => savePgTaskOperations(pool, req.user, req.body || {})))
+  api.post('/production', send(req => savePgProductionConfirm(pool, req.user, req.body || {})))
   api.get('/production', send((req) => pageData('mes_oi_confirm', { ...req.query, _canWrite: isDefaultAdmin(req.user) })))
+  api.get('/documents', send(req => listPgDocuments(pool, req.user, req.query)))
+  api.get('/documents/:id', send(req => getPgDocument(pool, req.user, req.params.id)))
+  api.post('/documents', send(req => createPgDocument(pool, req.user, req.body || {})))
+  api.put('/documents/:id', send(req => updatePgDocument(pool, req.user, req.params.id, req.body || {})))
+  api.delete('/documents/:id', send(req => deletePgDocument(pool, req.user, req.params.id)))
   api.get('/voucher', send((req) => voucher(req.query)))
   api.post('/voucher', send((req) => savePgVoucher(pool, table, req.body || {}, req.user)))
   api.post('/voucher/approve', send((req) => approvePgVouchers(pool, table, req.body || {}, req.user)))

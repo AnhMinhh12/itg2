@@ -137,3 +137,167 @@ export async function readPgMaterialPlan(pool, user, query = {}) {
   )
   return { ok: true, engine: 'postgresql-native', rows }
 }
+
+export async function readPgProductionHistory(pool, user, id) {
+  const key = String(id || '').trim()
+  if (!key) throw Object.assign(new Error('Thiếu mã lệnh hoặc id_oi.'), { status: 400 })
+  const { rows } = await pool.query(
+    `SELECT id_oi, production_order, product_code, machine_code, station_code,
+            mes_scheduling_code, coalesce(quantity, 0) AS quantity,
+            coalesce(complete, 0) AS complete, coalesce(ng, 0) AS ng,
+            create_date::text AS create_date, create_time::text AS create_time,
+            end_date::text AS end_date, end_time::text AS end_time,
+            stt_rec_pnd, stt_rec_pxa, status, note
+     FROM public.mes_oi_confirm
+     WHERE ($1 = '' OR branch_code = $1)
+       AND (id_oi = $2 OR production_order = $2)
+     ORDER BY create_date DESC NULLS LAST, create_time DESC NULLS LAST
+     LIMIT 200`,
+    [user?.ma_dvcs || '', key]
+  )
+  return { ok: true, engine: 'postgresql-native', rows }
+}
+
+export async function readPgTaskOperations(pool, user, id) {
+  const key = String(id || '').trim()
+  if (!key) throw Object.assign(new Error('Thiếu mã lệnh hoặc id_oi.'), { status: 400 })
+  const [confirms, ngs, boxes, scheds] = await Promise.all([
+    pool.query(
+      `SELECT id_oi, production_order, product_code, machine_code, mes_scheduling_code,
+              coalesce(complete, 0) AS complete, coalesce(ng, 0) AS ng,
+              create_date::text AS create_date, create_time::text AS create_time, status
+       FROM public.mes_oi_confirm
+       WHERE ($1 = '' OR branch_code = $1) AND (id_oi = $2 OR production_order = $2)
+       ORDER BY create_date DESC NULLS LAST LIMIT 100`,
+      [user?.ma_dvcs || '', key]
+    ),
+    pool.query(
+      `SELECT id_oi_ng, id_oi, production_order, product_code, machine_code,
+              error_code, coalesce(ng_qty, 0) AS ng_qty, note, create_date::text AS create_date
+       FROM public.mes_oi_ng_confirm
+       WHERE id_oi = $1 OR production_order = $1
+       ORDER BY create_date DESC NULLS LAST LIMIT 100`,
+      [key]
+    ),
+    pool.query(
+      `SELECT d.id_oi, d.product_code, d.serial_tem_thung, coalesce(d.quantity, 0) AS so_luong,
+              coalesce(t.status_qc, 0) AS status_qc
+       FROM public.mes_oi_dong_thung d
+       LEFT JOIN public.intem_log t ON t.id_tem = d.serial_tem_thung
+       WHERE d.id_oi = $1 OR d.production_order = $1
+       LIMIT 200`,
+      [key]
+    ),
+    pool.query(
+      `SELECT mes_scheduling_code, ln, machine_code, product_code, production_order,
+              quantity, start_date::text AS start_date, start_time::text AS start_time,
+              end_date::text AS end_date, end_time::text AS end_time
+       FROM public.mes_scheduling_output
+       WHERE production_order = $1 OR mes_scheduling_code = $1
+       ORDER BY start_date DESC NULLS LAST, ln LIMIT 100`,
+      [key]
+    ),
+  ])
+  return {
+    ok: true,
+    engine: 'postgresql-native',
+    confirms: confirms.rows,
+    ngs: ngs.rows,
+    boxes: boxes.rows,
+    schedules: scheds.rows,
+  }
+}
+
+export async function savePgProductionConfirm(pool, user, body = {}) {
+  const isLab = process.env.ITG_VOUCHER_LAB === '1'
+  if (!isLab) {
+    throw Object.assign(new Error('Ghi xác nhận sản lượng trực tiếp chỉ mở trong lab cho đến khi nghiệm thu.'), { status: 403 })
+  }
+  const idOi = String(body.id_oi || '').trim()
+  const orderNo = String(body.production_order || body.so_ct_lsx || '').trim()
+  const productCode = String(body.product_code || body.ma_vt || '').trim()
+  const machineCode = String(body.machine_code || '').trim()
+  const schedCode = String(body.mes_scheduling_code || '').trim()
+  const complete = Number(body.complete ?? body.quantity_complete ?? 0)
+  const ng = Number(body.ng ?? body.quantity_ng ?? 0)
+  const ngItems = Array.isArray(body.ng_items) ? body.ng_items : []
+
+  if (!idOi || !orderNo || !productCode || !machineCode) {
+    throw Object.assign(new Error('Thiếu id_oi, số lệnh sản xuất, mã sản phẩm hoặc mã máy.'), { status: 400 })
+  }
+  if (!Number.isFinite(complete) || complete < 0 || !Number.isFinite(ng) || ng < 0 || (complete === 0 && ng === 0)) {
+    throw Object.assign(new Error('Số lượng hoàn thành / NG không hợp lệ.'), { status: 400 })
+  }
+
+  const client = await pool.connect()
+  try {
+    await client.query('BEGIN')
+    const { rows: [guard] } = await client.query("SELECT current_setting('itg2.lab',true) AS lab")
+    if (guard.lab !== 'itg2_voucher_lab') throw Object.assign(new Error('Sai môi trường lab.'), { status: 403 })
+
+    // Verify production order exists in current unit and contains productCode
+    const { rowCount: orderOk } = await client.query(
+      `SELECT 1 FROM public.phlsx h
+       JOIN public.ctlsx d ON d.stt_rec = h.stt_rec
+       WHERE h.so_ct = $1 AND h.ma_dvcs = $2 AND d.ma_vt = $3 AND coalesce(h.status, '0') <> '15'
+       LIMIT 1`,
+      [orderNo, user.ma_dvcs, productCode]
+    )
+    if (!orderOk) {
+      throw Object.assign(new Error('Không tìm thấy lệnh sản xuất khớp đơn vị và mã sản phẩm.'), { status: 404 })
+    }
+
+    // Prevent duplicate (id_oi, product_code) confirmation
+    const { rowCount: dup } = await client.query(
+      `SELECT 1 FROM public.mes_oi_confirm WHERE id_oi = $1 AND product_code = $2 LIMIT 1`,
+      [idOi, productCode]
+    )
+    if (dup) {
+      throw Object.assign(new Error('Đã tồn tại xác nhận sản lượng cho cặp (id_oi, product_code) này.'), { status: 409 })
+    }
+
+    const today = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10)
+    const nowT = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(11, 19)
+    await client.query(
+      `INSERT INTO public.mes_oi_confirm
+       (id_oi, production_order, product_code, machine_code, mes_scheduling_code,
+        quantity, complete, ng, branch_code, create_date, create_time, status, note)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'1',$12)`,
+      [idOi, orderNo, productCode, machineCode, schedCode, complete + ng, complete, ng, user.ma_dvcs, today, nowT, String(body.note || '')]
+    )
+
+    for (let i = 0; i < ngItems.length; i++) {
+      const item = ngItems[i]
+      const errCode = String(item.error_code || '').trim()
+      const ngQty = Number(item.ng_qty || 0)
+      if (!errCode || !Number.isFinite(ngQty) || ngQty <= 0) continue
+      const idNg = `${idOi.slice(0, 14)}N${i + 1}`
+      await client.query(
+        `INSERT INTO public.mes_oi_ng_confirm
+         (id_oi_ng, id_oi, production_order, product_code, machine_code, mes_scheduling_code,
+          error_code, ng_qty, create_date, create_time, status, note)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'1',$11)`,
+        [idNg, idOi, orderNo, productCode, machineCode, schedCode, errCode, ngQty, today, nowT, String(item.note || '')]
+      )
+    }
+
+    await client.query(
+      `INSERT INTO itg2_app.audit_log(action, entity, ref_id, summary, user_name)
+       VALUES ('MES_CONFIRM', 'mes_oi_confirm', $1, $2, $3)`,
+      [idOi, `Xác nhận SX ${orderNo}/${productCode}: OK=${complete}, NG=${ng}`, user.username]
+    )
+    await client.query('COMMIT')
+    return { ok: true, id_oi: idOi, production_order: orderNo, product_code: productCode, complete, ng }
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => {})
+    throw err
+  } finally {
+    client.release()
+  }
+}
+
+export async function savePgTaskOperations(pool, user, body = {}) {
+  const action = String(body.action || '').trim().toLowerCase()
+  if (action === 'confirm') return savePgProductionConfirm(pool, user, body)
+  throw Object.assign(new Error('Thao tác MES chưa hỗ trợ (dùng action=confirm hoặc API lịch máy /api/mes/schedule).'), { status: 400 })
+}
