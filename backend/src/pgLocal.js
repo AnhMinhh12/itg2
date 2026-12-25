@@ -275,7 +275,9 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     cnguon: '0',
     ccap: '0',
     cty_le: '0',
-    cstatus: '',
+    cstatus: matchedFn === 'inbcthnxt' ? '*' : '',
+    ...(state.toLowerCase() === 'inbknhap' ? { nxt: '1' } : {}),
+    ...(state.toLowerCase() === 'inbkxuat' ? { nxt: '2' } : {}),
     cma_kho: '',
     cma_vt: '',
     cma_kh: '',
@@ -312,7 +314,8 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
 
   try {
     const res = await callLocalPgFunction(matchedFn, [payload])
-    // Filter out internal 3SERP synthetic total rows (systotal === 1) because ErpSubpage renders <tfoot> totals
+    // Preserve 3SERP synthetic total row (systotal === 1) as summaryRow so full-report totals survive pagination
+    const summaryRow = res.rows.find((r) => Number(r.systotal || 0) === 1) || null
     const dataRows = res.rows.filter((r) => Number(r.systotal || 0) !== 1)
     const reportedTotal = Number(dataRows[0]?.total || res.rows[0]?.total || dataRows.length)
     // If PL/pgSQL already paginated via plimit/poffset, keep dataRows; otherwise slice for current page
@@ -326,6 +329,7 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
 
     return {
       rows: pagedRows,
+      summaryRow,
       total: Math.max(reportedTotal, dataRows.length),
       page,
       limit,

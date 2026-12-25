@@ -626,14 +626,20 @@ export async function snapshotRouter() {
     '/reports/documents',
     send(async ({ body }) => {
       const route = String(body.route || '')
-      if (Object.hasOwn(localDocumentReports, route)) return documentList(localDocumentReports[route], body.values || {}, body.requestedPage)
       if (route === '/IN/Report/InBCTonTheoKho') return stock(body.values || {}, body.requestedPage)
-      if (!knownReports.has(route)) fail(422, 'Báo cáo chưa hỗ trợ trên bản sao.')
+      if (!knownReports.has(route) && !Object.hasOwn(localDocumentReports, route)) fail(422, 'Báo cáo chưa hỗ trợ trên bản sao.')
       const repMeta = resolvePageMetadata({ route, app: route.startsWith('/MES') ? 'MES' : 'ERP' })
-      const data = await tryRunPgReport({ ...body, route, repMeta })
-      if (!data) fail(422, 'Báo cáo chưa chạy được trên erp_full.')
-      await labels({ displayColumns: data.columns, state: repMeta.state }, data.rows)
-      return data
+      try {
+        const data = await tryRunPgReport({ ...body, route, repMeta })
+        if (data) {
+          await labels({ displayColumns: data.columns, state: repMeta.state }, data.rows)
+          return data
+        }
+      } catch (err) {
+        if (!Object.hasOwn(localDocumentReports, route)) throw err
+      }
+      if (Object.hasOwn(localDocumentReports, route)) return documentList(localDocumentReports[route], body.values || {}, body.requestedPage)
+      fail(422, 'Báo cáo chưa chạy được trên erp_full.')
     })
   )
   api.use((_req, res) => res.status(501).json({ error: 'Chức năng này chưa hỗ trợ ghi trên schema public.' }))
