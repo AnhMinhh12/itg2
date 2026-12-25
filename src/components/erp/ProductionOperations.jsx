@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { fetchLotTrace, fetchMachineReport, fetchMaterialPlan, fetchMesInventory, fetchSalesDemand, fetchTaskOperations, saveTaskOperations } from '../../services/api'
+import {
+  fetchLotTrace, fetchMachineReport, fetchMaterialPlan, fetchMesInventory,
+  fetchMesMrp, fetchSalesDemand, fetchTaskOperations, generateMesPd1,
+  saveTaskOperations, scheduleMesMachine,
+} from '../../services/api'
 import { fetchStockReport } from '../../services/api'
 import { downloadCsv } from '../../services/csv'
 import './productionWorkspace.css'
@@ -246,6 +250,135 @@ function MaterialPlan({ item }) {
   </div>
 }
 
+function MrpSchedulingPanel() {
+  const [mrp, setMrp] = useState(null)
+  const [pd1Form, setPd1Form] = useState({ stt_rec_so1: '', ma_vt: '', ma_kho: '', so_luong: '' })
+  const [schedForm, setSchedForm] = useState({
+    production_order: '', product_code: '', machine_code: '',
+    start_date: dateToday(), end_date: dateToday(), start_time: '08:00:00', end_time: '16:00:00', quantity: '',
+  })
+  const actions = useOperations()
+
+  useEffect(() => {
+    actions.run(async () => setMrp(await fetchMesMrp()))
+  }, [])
+
+  function handleGeneratePd1(event) {
+    event.preventDefault()
+    actions.run(async () => {
+      const res = await generateMesPd1({
+        stt_rec_so1: pd1Form.stt_rec_so1.trim(),
+        ma_vt: pd1Form.ma_vt.trim(),
+        ma_kho: pd1Form.ma_kho.trim(),
+        so_luong: pd1Form.so_luong ? Number(pd1Form.so_luong) : undefined,
+      })
+      setSchedForm(prev => ({
+        ...prev,
+        production_order: res.so_ct || prev.production_order,
+        product_code: res.ma_vt || prev.product_code,
+        quantity: res.so_luong ? String(res.so_luong) : prev.quantity,
+      }))
+      actions.setNotice(`Đã sinh lệnh PD1 ${res.so_ct} (${res.ma_vt} × ${amount(res.so_luong)}, ${res.materialLines} dòng NVL).`)
+    })
+  }
+
+  function handleSchedule(event) {
+    event.preventDefault()
+    actions.run(async () => {
+      const res = await scheduleMesMachine({
+        ...schedForm,
+        quantity: Number(schedForm.quantity),
+      })
+      actions.setNotice(`Đã lập lịch máy ${res.machine_code} (${res.mes_scheduling_code}) cho lệnh ${res.production_order}.`)
+    })
+  }
+
+  return <div className="mes-subpanel">
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+      <div>
+        <h3>Hoạch định MRP &amp; Lập lịch máy (PostgreSQL)</h3>
+        <p className="mes-muted">
+          Nổ BOM hiệu lực từ <code>mfbom</code>/<code>mfbom_material</code>, trừ tồn khả dụng <code>cdvt13</code> (loại kho NG/QC).
+          {mrp?.runId ? ` Đợt chạy: ${mrp.runId}.` : ''}
+        </p>
+      </div>
+      <button type="button" className="mes-button" disabled={actions.busy}
+        onClick={() => actions.run(async () => setMrp(await fetchMesMrp()))}>
+        Tải lại MRP
+      </button>
+    </div>
+    <Feedback actions={actions} />
+
+    {mrp && <>
+      <h4>Nhu cầu thành phẩm ròng ({mrp.products?.length || 0})</h4>
+      <DataTable
+        caption="Nhu cầu thành phẩm ròng MRP"
+        columns={['Mã TP', 'Tên sản phẩm', 'ĐVT', 'SO1', 'Ngày giao', 'Nhu cầu', 'Tồn khả dụng', 'Cần SX', 'Thao tác']}
+        rows={mrp.products || []}
+        empty="Chưa có đợt tính nhu cầu mfkhsx_po_fc."
+        render={(row, idx) => <tr key={`${row.ma_vt}-${idx}`}>
+          <td>{row.ma_vt}</td>
+          <td>{row.ten_vt}</td>
+          <td>{row.dvt}</td>
+          <td>{row.so_ct_so1 || '—'}</td>
+          <td>{row.ngay_giao_hang || '—'}</td>
+          <td>{amount(Number(row.demand_qty || 0))}</td>
+          <td>{amount(Number(row.usable_stock || 0))}</td>
+          <td><strong>{amount(Number(row.net_qty || 0))}</strong></td>
+          <td>
+            <button type="button" className="mes-button" onClick={() => setPd1Form({
+              stt_rec_so1: row.stt_rec_so1 || '',
+              ma_vt: row.ma_vt || '',
+              ma_kho: '',
+              so_luong: String(row.net_qty || row.demand_qty || ''),
+            })}>Chọn sinh PD1</button>
+          </td>
+        </tr>}
+      />
+
+      <h4>Nhu cầu vật tư nổ BOM ({mrp.materials?.length || 0})</h4>
+      <DataTable
+        caption="Nhu cầu vật tư MRP"
+        columns={['Mã TP', 'BOM / Ver', 'Mã NVL', 'Tên NVL', 'ĐVT', 'Nhu cầu', 'Tồn khả dụng', 'Thiếu']}
+        rows={mrp.materials || []}
+        empty="Không có dòng vật tư cần bổ sung."
+        render={(row, idx) => <tr key={`${row.product_code}-${row.material_code}-${idx}`}>
+          <td>{row.product_code}</td>
+          <td>{row.bom_code} / {row.bom_version}</td>
+          <td>{row.material_code}</td>
+          <td>{row.ten_vt}</td>
+          <td>{row.dvt}</td>
+          <td>{amount(Number(row.req_qty || 0))}</td>
+          <td>{amount(Number(row.usable_stock || 0))}</td>
+          <td><strong>{amount(Number(row.shortage_qty || 0))}</strong></td>
+        </tr>}
+      />
+    </>}
+
+    <form className="mes-ops-form" onSubmit={handleGeneratePd1}>
+      <h4>Sinh lệnh sản xuất PD1 tự động từ SO1</h4>
+      <label>Mã stt_rec SO1<input value={pd1Form.stt_rec_so1} onChange={e => setPd1Form({ ...pd1Form, stt_rec_so1: e.target.value })} required maxLength={40} placeholder="VD: SO1..." /></label>
+      <label>Mã thành phẩm<input value={pd1Form.ma_vt} onChange={e => setPd1Form({ ...pd1Form, ma_vt: e.target.value })} required maxLength={80} /></label>
+      <label>Mã kho (tùy chọn)<input value={pd1Form.ma_kho} onChange={e => setPd1Form({ ...pd1Form, ma_kho: e.target.value })} maxLength={40} /></label>
+      <label>Số lượng SX<input type="number" min="0.000001" step="any" value={pd1Form.so_luong} onChange={e => setPd1Form({ ...pd1Form, so_luong: e.target.value })} /></label>
+      <button className="mes-button mes-primary" disabled={actions.busy}>Sinh lệnh PD1</button>
+    </form>
+
+    <form className="mes-ops-form" onSubmit={handleSchedule}>
+      <h4>Lập lịch máy chống trùng giờ (WO2)</h4>
+      <label>Số lệnh PD1<input value={schedForm.production_order} onChange={e => setSchedForm({ ...schedForm, production_order: e.target.value })} required maxLength={60} /></label>
+      <label>Mã thành phẩm<input value={schedForm.product_code} onChange={e => setSchedForm({ ...schedForm, product_code: e.target.value })} required maxLength={80} /></label>
+      <label>Mã máy<input value={schedForm.machine_code} onChange={e => setSchedForm({ ...schedForm, machine_code: e.target.value })} required maxLength={60} placeholder="VD: M01" /></label>
+      <label>Ngày bắt đầu<input type="date" value={schedForm.start_date} onChange={e => setSchedForm({ ...schedForm, start_date: e.target.value })} required /></label>
+      <label>Giờ bắt đầu<input value={schedForm.start_time} onChange={e => setSchedForm({ ...schedForm, start_time: e.target.value })} required placeholder="08:00:00" /></label>
+      <label>Ngày kết thúc<input type="date" value={schedForm.end_date} onChange={e => setSchedForm({ ...schedForm, end_date: e.target.value })} required /></label>
+      <label>Giờ kết thúc<input value={schedForm.end_time} onChange={e => setSchedForm({ ...schedForm, end_time: e.target.value })} required placeholder="16:00:00" /></label>
+      <label>Số lượng<input type="number" min="0.000001" step="any" value={schedForm.quantity} onChange={e => setSchedForm({ ...schedForm, quantity: e.target.value })} required /></label>
+      <button className="mes-button mes-primary" disabled={actions.busy}>Lập lịch máy</button>
+    </form>
+  </div>
+}
+
 export function PlanningWorkspace({ sources, onOrder }) {
   const [orders, setOrders] = useState([])
   const [mode, setMode] = useState('sales')
@@ -272,9 +405,10 @@ export function PlanningWorkspace({ sources, onOrder }) {
     <h2>Kế hoạch và nhu cầu vật tư</h2>
     <Feedback actions={actions} />
     <nav className="mes-workspace-tabs" aria-label="Nguồn nhu cầu">
-      {[['sales', 'Đơn bán'], ['source', 'Lệnh chờ phân công']].map(([value, label]) =>
+      {[['sales', 'Đơn bán'], ['source', 'Lệnh chờ phân công'], ['mrp', 'MRP & Lập lịch máy']].map(([value, label]) =>
         <button key={value} aria-pressed={mode === value} onClick={() => { setMode(value); setSelected('') }}>{label}</button>)}
     </nav>
+    {mode === 'mrp' ? <MrpSchedulingPanel /> : <>
     <label className="mes-ops-search">{mode === 'sales' ? 'Dòng đơn bán' : 'Dòng lệnh sản xuất'}
       <select value={selected} onChange={event => { setSelected(event.target.value); setCreated(null) }}>
         <option value="">{candidates.length ? 'Chọn dòng nhu cầu' : 'Chưa có dòng khả dụng trong bản sao'}</option>
@@ -298,6 +432,7 @@ export function PlanningWorkspace({ sources, onOrder }) {
       <a className="mes-button" href={`#/MES/MF/PD1/Overview?row=${created.id}`}>Mở lệnh {created.orderNo}</a>
       <button className="mes-button mes-primary" onClick={() => onOrder(created)}>Phân công lệnh vừa tạo</button>
     </div>}
+    </>}
   </section>
 }
 

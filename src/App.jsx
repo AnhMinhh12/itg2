@@ -112,7 +112,7 @@ function getAppFromRoute(route) {
 export default function App() {
   const [authenticated,setAuthenticated]=useState(snapshotMode ? null : true)
   useEffect(()=>{
-    if(snapshotMode) currentUser().then(({user})=>setAuthenticated(user.role==='ADMIN')).catch(()=>setAuthenticated(false))
+    if(snapshotMode) currentUser().then(({user})=>setAuthenticated(Boolean(user?.username))).catch(()=>setAuthenticated(false))
   },[])
   const [route, setRoute] = useState(readHashRoute)
   const [activeTabId, setActiveTabId] = useState(null)

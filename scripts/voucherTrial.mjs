@@ -337,9 +337,9 @@ try{
  assert.equal(trashList.rows.length,1)
  await api('documents/'+uploaded.document.id,undefined,200,'DELETE')
  console.log('Phase 2 E2E (BOM/MRP -> PD1 -> Schedule -> Confirm/NG -> Documents) passed')
- // Phase 3 RBAC live test: QC.USER and SX.USER enforce role boundaries
- const loginAs = async (u) => {
-   const r = await fetch('http://127.0.0.1:14825/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password,ma_dvcs:'001'})})
+ // Phase 3 RBAC live test: all 5 roles (ADMIN, MANAGER, QC, OPERATOR, VIEWER) enforce role boundaries
+ const loginAs = async (u, pw = password) => {
+   const r = await fetch('http://127.0.0.1:14825/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,ma_dvcs:'001'})})
    const d = await r.json()
    assert.equal(r.status,200,u+' login failed')
    return d.token
@@ -348,15 +348,48 @@ try{
    const r = await fetch('http://127.0.0.1:14825/api/'+path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:body?JSON.stringify(body):undefined})
    assert.equal(r.status,expectedStatus,path+' expected '+expectedStatus+' got '+r.status)
  }
+ // Create temporary MANAGER and VIEWER accounts in lab DB (copying password_hash from QC.USER)
+ const mgrUser = 'MGR.' + run.slice(-4)
+ const viewUser = 'VIEW.' + run.slice(-4)
+ await db.query(
+   `INSERT INTO itg2_app.users (username, display_name, password_hash, role, ma_dvcs, active)
+    SELECT $1, 'Lab Manager', password_hash, 'MANAGER', '001', TRUE FROM itg2_app.users WHERE username='QC.USER'
+    UNION ALL
+    SELECT $2, 'Lab Viewer', password_hash, 'VIEWER', '001', TRUE FROM itg2_app.users WHERE username='QC.USER'
+    ON CONFLICT (username) DO NOTHING`,
+   [mgrUser, viewUser]
+ )
+ // 1) ADMIN
+ await callAs(token,'audit-log',undefined,200,'GET')
+ // 2) MANAGER
+ const mgrTok = await loginAs(mgrUser)
+ await callAs(mgrTok,'mes/mrp',undefined,200,'GET')
+ await callAs(mgrTok,'quality?kind=oqc',undefined,200,'GET')
+ await callAs(mgrTok,'documents',undefined,200,'GET')
+ await callAs(mgrTok,'audit-log',undefined,403,'GET')
+ await callAs(mgrTok,'auth/users',undefined,403,'GET')
+ // 3) QC
  const qcTok = await loginAs('QC.USER')
  await callAs(qcTok,'quality?kind=oqc',undefined,200,'GET')
+ await callAs(qcTok,'mes/mrp',undefined,403,'GET')
+ await callAs(qcTok,'documents',{folder:'/QA',name:'blocked.txt',mime_type:'text/plain',content_base64:'QQ=='},403,'POST')
  await callAs(qcTok,'voucher/approve',{route:so.route,ids:[so.id],approve:true},403,'POST')
  await callAs(qcTok,'audit-log',undefined,403,'GET')
+ // 4) OPERATOR
  const sxTok = await loginAs('SX.USER')
+ await callAs(sxTok,'mes/mrp',undefined,200,'GET')
  await callAs(sxTok,'qr/generate',{maVt:sku,maKho:warehouse,maLo:run+'SX',kind:'Products',ngayIn:day,copies:1,quantity:2},200,'POST')
+ await callAs(sxTok,'quality?kind=oqc',undefined,403,'GET')
  await callAs(sxTok,'voucher/approve',{route:so.route,ids:[so.id],approve:true},403,'POST')
  await callAs(sxTok,'audit-log',undefined,403,'GET')
- console.log('Phase 3 RBAC live enforcement (QC.USER & SX.USER) passed')
+ // 5) VIEWER
+ const viewTok = await loginAs(viewUser)
+ await callAs(viewTok,'documents',undefined,200,'GET')
+ await callAs(viewTok,'documents',{folder:'/QA',name:'blocked.txt',mime_type:'text/plain',content_base64:'QQ=='},403,'POST')
+ await callAs(viewTok,'mes/mrp',undefined,403,'GET')
+ await callAs(viewTok,'voucher/approve',{route:so.route,ids:[so.id],approve:true},403,'POST')
+ await callAs(viewTok,'audit-log',undefined,403,'GET')
+ console.log('Phase 3 RBAC live enforcement (ADMIN, MANAGER, QC, OPERATOR, VIEWER) passed')
  if(process.env.ITG_LAB_BUILD && process.env.ITG_SCREEN_AUDIT==='1') execFileSync('python3',['scripts/labScreenAudit.py'],{input:JSON.stringify({token,run,trialCalls}),stdio:['pipe','inherit','inherit']})
  if(process.env.ITG_LAB_BUILD) execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token}),stdio:['pipe','inherit','inherit']})
  console.log('PASS',run,warehouse,tag.serial)

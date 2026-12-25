@@ -10,8 +10,19 @@ export function reportDefaults(fields, today = new Date()) {
     FORMAT_YEAR: year,
     END_MONTH: month,
   }
-  return Object.fromEntries(fields.map(({key, defaultValue: v}) =>
-    [key, Object.hasOwn(tokens, v) ? tokens[v] : v ?? '']))
+  return Object.fromEntries(fields.map(({key, type, required, options, defaultValue: v}) => {
+    let resolved = Object.hasOwn(tokens, v) ? tokens[v] : v ?? ''
+    if (resolved === '' && type === 'select' && required && Array.isArray(options) && options.length) {
+      const first = options.find((opt) => {
+        const val = typeof opt === 'object' && opt !== null ? (opt.value ?? opt.key ?? '') : opt
+        return String(val).trim() !== '' && String(val).trim() !== 'Chọn'
+      })
+      if (first !== undefined) {
+        resolved = typeof first === 'object' && first !== null ? String(first.value ?? first.key ?? '') : String(first)
+      }
+    }
+    return [key, resolved]
+  }))
 }
 
 // Keep field keys from the active template. Never relabel the raw document grid.

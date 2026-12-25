@@ -129,3 +129,9 @@ export const currentUser = () => reqJson('/api/auth/me')
 export const latestMachines = () => reqJson('/api/machines/latest')
 export const warehouseCatalog = () => reqJson('/api/warehouse/catalog')
 export const fetchMesTrace = filters => reqJson('/api/mes/trace?' + new URLSearchParams(filters))
+export const fetchMesMrp = (runId = '') =>
+  reqJson('/api/mes/mrp' + (runId ? '?' + new URLSearchParams({ runId }) : ''))
+export const generateMesPd1 = body =>
+  reqJson('/api/mes/generate-pd1', { method: 'POST', body: JSON.stringify(body) })
+export const scheduleMesMachine = body =>
+  reqJson('/api/mes/schedule', { method: 'POST', body: JSON.stringify(body) })

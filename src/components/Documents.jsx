@@ -40,7 +40,7 @@ export default function Documents() {
         <h1 className="mr-auto text-base">TÀI LIỆU</h1>
         <button title="Đổi kiểu xem" onClick={() => setGrid(!grid)}><View size={16}/></button>
         <button title="Làm mới" onClick={() => {setQuery('');refresh()}}><RefreshCw size={16}/></button>
-        <button title="Tải lên bộ nhớ trình duyệt" disabled={busy} onClick={() => picker.current.click()}><Upload size={16}/></button>
+        <button title="Tải lên tài liệu" disabled={busy} onClick={() => picker.current.click()}><Upload size={16}/></button>
         <button title="Thùng rác" onClick={() => { setTrash(!trash); setQuery('') }}><Trash2 size={15}/></button>
         <input hidden multiple type="file" ref={picker} onChange={e => {
           const added = Array.from(e.target.files)
@@ -64,7 +64,7 @@ export default function Documents() {
             {visible.map(item => <div key={item.id} className="flex justify-between p-3 border-b border-gray-200 break-all">
               {item.file.name}
               <div className="flex shrink-0 gap-2 pl-2">
-                {!trash && <button title="Tải xuống" onClick={()=>downloadDocument(item.file)}><Download size={15}/></button>}
+                {!trash && <button title="Tải xuống" onClick={()=>downloadDocument(item)}><Download size={15}/></button>}
                 <button title={trash?'Khôi phục':'Chuyển vào thùng rác'} disabled={busy}
                   onClick={()=>change(()=>setDocumentDeleted(item.id,!item.deleted))}>{trash?'Khôi phục':<Trash2 size={15}/>}</button>
               </div>

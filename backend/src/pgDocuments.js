@@ -4,25 +4,29 @@ import { writePgAuditLog } from './pgAuth.js'
 
 const MAX_BYTES = 5 * 1024 * 1024
 
-let ensured = false
-async function ensureDocumentsTable(pool) {
-  if (ensured) return
-  await pool.query(`
-    CREATE TABLE IF NOT EXISTS itg2_app.documents (
-      id bigserial PRIMARY KEY,
-      ma_dvcs varchar(32) NOT NULL DEFAULT '001',
-      folder varchar(255) NOT NULL DEFAULT '/',
-      name varchar(255) NOT NULL,
-      mime_type varchar(128) NOT NULL DEFAULT 'application/octet-stream',
-      size_bytes integer NOT NULL DEFAULT 0,
-      content_base64 text NOT NULL DEFAULT '',
-      trashed boolean NOT NULL DEFAULT FALSE,
-      created_by varchar(64) NOT NULL DEFAULT '',
-      created_at timestamptz NOT NULL DEFAULT now(),
-      updated_at timestamptz NOT NULL DEFAULT now()
-    )
-  `)
-  ensured = true
+let ensurePromise = null
+function ensureDocumentsTable(pool) {
+  if (!ensurePromise) {
+    ensurePromise = pool.query(`
+      CREATE TABLE IF NOT EXISTS itg2_app.documents (
+        id bigserial PRIMARY KEY,
+        ma_dvcs varchar(32) NOT NULL DEFAULT '001',
+        folder varchar(255) NOT NULL DEFAULT '/',
+        name varchar(255) NOT NULL,
+        mime_type varchar(128) NOT NULL DEFAULT 'application/octet-stream',
+        size_bytes integer NOT NULL DEFAULT 0,
+        content_base64 text NOT NULL DEFAULT '',
+        trashed boolean NOT NULL DEFAULT FALSE,
+        created_by varchar(64) NOT NULL DEFAULT '',
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz NOT NULL DEFAULT now()
+      )
+    `).catch((err) => {
+      ensurePromise = null
+      throw err
+    })
+  }
+  return ensurePromise
 }
 
 export async function listPgDocuments(pool, user, { folder = '', trashed = 'false' } = {}) {
