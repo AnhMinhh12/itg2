@@ -168,10 +168,10 @@ async function adjustStat(client, t, delta) {
   )
 }
 
-const labHeader = t => process.env.ITG_VOUCHER_LAB === '1' && ['ph74','ph84','ph81'].includes(t.name)
+const labHeader = t => process.env.ITG_VOUCHER_LAB === '1' && ['ph74','ph84','ph81','ph76','ph77','ph85','ph86'].includes(t.name)
 function guardGeneric(t) {
   if (labHeader(t) || (process.env.ITG_VOUCHER_LAB === '1' &&
-      ['ct74','ct84','ct81','ct70','ct70bsp','ct00','cdvt13','ctlo','ctdsbh'].includes(t.name)))
+      ['ct74','ct84','ct81','ct76','ct77','ct85','ct86','ct70','ct70bsp','ct00','cdvt13','ctlo','ctdsbh'].includes(t.name)))
     fail(409,'Dùng luồng chứng từ để cập nhật sổ kho.')
 }
 
@@ -267,7 +267,7 @@ export async function deletePgRows(pool, t, ids = [], user, clientArg = null) {
       if (labHeader(t)) {
         const row = await lockLabHeader(client,t,id)
         if (row.status !== '0') fail(409,'Chỉ xóa phiếu nháp.')
-        const detail = {ph74:'ct74',ph81:'ct81',ph84:'ct84'}[t.name]
+        const detail = {ph74:'ct74',ph81:'ct81',ph84:'ct84',ph76:'ct76',ph77:'ct77',ph85:'ct85',ph86:'ct86'}[t.name]
         if ((await client.query(`SELECT 1 FROM ${detail} WHERE stt_rec=$1 LIMIT 1`,[row.stt_rec])).rowCount)
           fail(409,'Chỉ xóa nháp trống trong lab.')
         await assertNoDownstreamRefs(client, t.name, row.stt_rec)

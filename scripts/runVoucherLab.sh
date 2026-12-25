@@ -40,7 +40,7 @@ UPDATE itg2_app.table_stats SET row_count=0;
 GRANT USAGE ON SCHEMA itg2_app TO itg2_app;
 GRANT ALL ON ALL TABLES IN SCHEMA itg2_app TO itg2_app;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA itg2_app TO itg2_app;
-GRANT DELETE ON ctlo,ctdsbh TO itg2_app;
+GRANT INSERT, UPDATE, DELETE ON ctlo,ctdsbh,ctdsmh,ctgt20,ctgt30 TO itg2_app;
 GRANT INSERT, DELETE ON mfkhsx_po_fc TO itg2_app;
 INSERT INTO dmvt(ma_vt,ten_vt,dvt,lo_yn,seri_yn,tk_vt,status,vt_ton_kho)
 VALUES('LAB-FG','Test FG','PCS',0,0,'155','1',true),('TEST-RM','Test RM','PCS',0,0,'152','1',true);
