@@ -337,6 +337,26 @@ try{
  assert.equal(trashList.rows.length,1)
  await api('documents/'+uploaded.document.id,undefined,200,'DELETE')
  console.log('Phase 2 E2E (BOM/MRP -> PD1 -> Schedule -> Confirm/NG -> Documents) passed')
+ // Phase 3 RBAC live test: QC.USER and SX.USER enforce role boundaries
+ const loginAs = async (u) => {
+   const r = await fetch('http://127.0.0.1:14825/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password,ma_dvcs:'001'})})
+   const d = await r.json()
+   assert.equal(r.status,200,u+' login failed')
+   return d.token
+ }
+ const callAs = async (tok, path, body, expectedStatus, method) => {
+   const r = await fetch('http://127.0.0.1:14825/api/'+path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:body?JSON.stringify(body):undefined})
+   assert.equal(r.status,expectedStatus,path+' expected '+expectedStatus+' got '+r.status)
+ }
+ const qcTok = await loginAs('QC.USER')
+ await callAs(qcTok,'quality?kind=oqc',undefined,200,'GET')
+ await callAs(qcTok,'voucher/approve',{route:so.route,ids:[so.id],approve:true},403,'POST')
+ await callAs(qcTok,'audit-log',undefined,403,'GET')
+ const sxTok = await loginAs('SX.USER')
+ await callAs(sxTok,'qr/generate',{maVt:sku,maKho:warehouse,maLo:run+'SX',kind:'Products',ngayIn:day,copies:1,quantity:2},200,'POST')
+ await callAs(sxTok,'voucher/approve',{route:so.route,ids:[so.id],approve:true},403,'POST')
+ await callAs(sxTok,'audit-log',undefined,403,'GET')
+ console.log('Phase 3 RBAC live enforcement (QC.USER & SX.USER) passed')
  if(process.env.ITG_LAB_BUILD && process.env.ITG_SCREEN_AUDIT==='1') execFileSync('python3',['scripts/labScreenAudit.py'],{input:JSON.stringify({token,run,trialCalls}),stdio:['pipe','inherit','inherit']})
  if(process.env.ITG_LAB_BUILD) execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token}),stdio:['pipe','inherit','inherit']})
  console.log('PASS',run,warehouse,tag.serial)

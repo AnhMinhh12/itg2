@@ -1,4 +1,5 @@
 import { calculateLabDemand } from './pgDemandLab.js'
+import { requiredPermission, hasPermission } from './pgRbac.js'
 import { calculateMrpPlan, generatePd1FromMrp, scheduleMachineSlot } from './pgMrpLab.js'
 import { listPgDocuments, getPgDocument, createPgDocument, updatePgDocument, deletePgDocument } from './pgDocuments.js'
 import {
@@ -445,8 +446,16 @@ export async function snapshotRouter() {
     try {
       const user = await getPgSessionUser(pool, bearer(req))
       if (!user) return res.status(401).json({ error: 'Vui lòng đăng nhập.' })
-      if (user.role !== 'ADMIN') return res.status(403).json({ error: 'Bản sao đầy đủ chỉ dành cho quản trị viên ITG2.' })
       req.user = user
+      const rbacEnabled = process.env.ITG_VOUCHER_LAB === '1' || process.env.ITG_ENABLE_RBAC === '1'
+      if (rbacEnabled) {
+        const perm = requiredPermission(req.method, req.path)
+        if (!hasPermission(user, perm)) {
+          return res.status(403).json({ error: `Tài khoản vai trò ${user.role} không có quyền "${perm}".` })
+        }
+        return next()
+      }
+      if (user.role !== 'ADMIN') return res.status(403).json({ error: 'Bản sao đầy đủ chỉ dành cho quản trị viên ITG2.' })
       const isWrite = req.method !== 'GET' && !(req.method === 'POST' && req.path === '/reports/documents')
       if (isWrite && !isDefaultAdmin(user)) {
         return res.status(403).json({ error: 'Chỉ tài khoản quản trị mặc định IT.ERP mới được phép ghi dữ liệu.' })

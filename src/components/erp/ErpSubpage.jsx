@@ -1215,7 +1215,21 @@ function ErpReportView({ page, config, onNotify }) {
           {(() => {
             const repGroups = buildHeaderGroups(resultColumns)
             const repFrozen = computeFrozenOffsets(resultColumns, (numberGutter ? 40 : 0) + (hasOrdinal ? 0 : 40))
-            const repTotals = computeColumnTotals(resultColumns, resultRows, true)
+            const repTotals = (() => {
+              const pageTotals = computeColumnTotals(resultColumns, resultRows, true)
+              const hasColFilter = Object.values(colFilters || {}).some((v) => String(v || '').trim() !== '')
+              if (!hasColFilter && result?.summaryRow && typeof result.summaryRow === 'object') {
+                const merged = { ...(pageTotals || {}) }
+                for (const c of resultColumns) {
+                  const raw = result.summaryRow[c.key]
+                  if (raw !== undefined && raw !== null && raw !== '' && Number.isFinite(Number(raw))) {
+                    merged[c.key] = Number(raw)
+                  }
+                }
+                return Object.keys(merged).length ? merged : pageTotals
+              }
+              return pageTotals
+            })()
             const renderColFilterCell = (c) => {
               if (ordinalKeys.has(c.key.toLowerCase()) || isCheckboxColumn(c) || isDateColumn(c)) {
                 return (
