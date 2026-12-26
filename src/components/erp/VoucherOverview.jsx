@@ -1,6 +1,7 @@
-import {snapshotMode} from '../../services/api'
+import { voucherReferences } from './voucherReferences.mjs'
+import {snapshotMode, hasUiPermission} from '../../services/api'
 import {useState, useEffect} from 'react'
-import {Search, Save, FilePlus, Plus, SquarePen, X, ChevronUp, ChevronDown, Trash2, Download, Printer, Copy, CheckCircle2, FileDown, ArrowRight, ExternalLink} from 'lucide-react'
+import {FileSpreadsheet, Search, Save, FilePlus, Plus, SquarePen, X, ChevronUp, ChevronDown, Trash2, Download, Printer, Copy, CheckCircle2, FileDown, ArrowRight, ExternalLink} from 'lucide-react'
 import {readVoucher, saveVoucher, itemBalances, localRows} from '../../services/api'
 import {evaluateSampleRow,sampleConclusion} from '../../data/qualitySamples'
 import Lookup from './Lookup'
@@ -184,7 +185,9 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
     return ()=>{active=false}
   },[view.code,priced])
 
-  const refSpec = refSources[view.code]
+  const refSpecs = view.code === 'PR1'
+    ? [refSources.PR1, { table: 'phycn', sourceRoute: '/PO/YCN', label: 'Yêu cầu nhập hàng (YCN)', refCol: 'stt_rec_ycn', lnCol: 'ln_ycn' }]
+    : [refSources[view.code]].filter(Boolean)
   const route=view.parent.route
 
   const newOrder = record => {
@@ -478,10 +481,15 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
 
   const totalByPattern = (re) => {
     const col = visible.find(c => re.test(c.label) || re.test(c.key || ''))
-    if (!col) return 0
+    if (!col) return null
     return rows.reduce((sum, r) => sum + (Number(r[col.label]) || 0), 0)
   }
-  const qtyTotal = summary?.qty ?? totalByPattern(/^số lượng( \(quy đổi\))?$|^so_luong$/i)
+  // SQ1 ẩn so_luong trên lưới. Chỉ cộng dữ liệu đã lưu khi đơn vị tính đồng nhất.
+  const savedQty = viewing && view.code==='SQ1' && data.rawLines?.length && main &&
+    new Set(data.rawLines.map(r=>r.dvt?.trim())).size===1 &&
+    data.rawLines.every(r=>r.so_luong!=null && Number.isFinite(Number(r.so_luong)))
+    ? data.rawLines.reduce((sum,r)=>sum+Number(r.so_luong),0) : null
+  const qtyTotal = summary?.qty ?? savedQty ?? totalByPattern(/^số lượng( \(quy đổi\))?$|^so_luong$/i)
   const amtTotal = summary?.amount ?? (totalByPattern(/^thành tiền$|^tien(_nt2?)?$/i) || Number(fields.t_tien) || 0)
   const ckTotal = summary ? summary.items+summary.discount : Number(fields.t_ck) || 0
   const taxTotal = summary?.tax ?? (Number(fields.t_thue) || 0)
@@ -514,7 +522,7 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
         ...(r.ma_nt ? { ma_nt: String(r.ma_nt).trim() } : {}),
         ...(r.ty_gia ? { ty_gia: r.ty_gia } : {}),
         ...(r.dien_giai ? { dien_giai: r.dien_giai } : {}),
-        ...(r.so_ct ? { [refPicker.targetKey]: String(r.so_ct).trim() } : {}),
+        ...(r.so_ct && refPicker.targetKey ? { [refPicker.targetKey]: String(r.so_ct).trim() } : {}),
       }
       let pulledLines = []
       if (refPicker.sourceRoute && r.id) {
@@ -522,9 +530,7 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
         if (srcDoc?.rawLines?.length) {
           pulledLines = srcDoc.rawLines.map((raw) => {
             const mapped = mapRawDetailToTargetRow(raw, visible, vtCatalog, stockCatalog, patch.ma_kho || fields.ma_kho)
-            if (refPicker.refCol && (raw.stt_rec || r.stt_rec)) mapped[refPicker.refCol] = String(raw.stt_rec || r.stt_rec).trim()
-            if (refPicker.lnCol && raw.ln !== undefined && raw.ln !== null) mapped[refPicker.lnCol] = raw.ln
-            return mapped
+            return { ...mapped, ...voucherReferences(refPicker, raw, r.stt_rec) }
           })
         }
       }
@@ -553,41 +559,50 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
           ? `${view.label} (Trạng thái : ${fields.statusname || getStatusLabel(fields.status)})`
           : `${data.copied?'BẢN SAO MỚI':id?'SỬA':'THÊM MỚI'} : ${view.label}`}
       </h1>
+      {!attachment && <button type="button" title="Xuất Excel tab chi tiết" disabled={busy || !rows.length}
+        className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 disabled:opacity-40"
+        onClick={async()=>{
+          try {
+            const {downloadExcel}=await import('../../services/excel')
+            downloadExcel([view.code,fields.so_ct,section].filter(Boolean).join(' - '),
+              visible.map(c=>({...c,key:c.label,label:c.caption ?? c.label})),displayRows)
+          } catch(e) {setError(e.message)}
+        }}><FileSpreadsheet size={17}/></button>}
       {viewing ? (
         <>
-          <button disabled={busy} title="Thêm mới" onClick={()=>navigate(view.route)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Plus size={18}/></button>
-          <button disabled={busy} title="Sửa" onClick={()=>setEditing(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><SquarePen size={17}/></button>
-          <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
+          {hasUiPermission('write') && <button disabled={busy} title="Thêm mới"  onClick={()=>navigate(view.route)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Plus size={18}/></button>}
+          {hasUiPermission('write') && <button disabled={busy} title="Sửa" onClick={()=>setEditing(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><SquarePen size={17}/></button>}
+          {hasUiPermission('write') && <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
             setData({columns, grids:data.grids, ...copyVoucherDraft(data)})
             setEditing(true)
             setError('')
             setDirty(true)
             setNotice('Đã sao chép dữ liệu phiếu sang bản nháp mới — bấm Lưu để tạo phiếu.')
-          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>
+          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>}
           <button title="In phiếu A4 / A5" onClick={handlePrint} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Printer size={17}/></button>
         </>
       ) : (
         <>
-          <button disabled={busy} title="Lưu" onClick={()=>save(false)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Save size={17}/></button>
-          <button disabled={busy} title="Lưu & Thêm mới" onClick={()=>save(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FilePlus size={17}/></button>
-          <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
+          {hasUiPermission('write') && <button disabled={busy} title="Lưu" onClick={()=>save(false)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Save size={17}/></button>}
+          {hasUiPermission('write') && <button disabled={busy} title="Lưu & Thêm mới" onClick={()=>save(true)} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FilePlus size={17}/></button>}
+          {hasUiPermission('write') && <button disabled={busy} title="Sao chép thành phiếu mới" onClick={()=>{
             setData({columns, grids:data.grids, ...copyVoucherDraft(data)})
             setError('')
             setDirty(true)
             setNotice('Đã sao chép dữ liệu phiếu sang bản nháp mới — bấm Lưu để tạo phiếu.')
-          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>
-          <button disabled={busy} title={['2','12','13'].includes(String(fields.status)) ? 'Hủy duyệt chứng từ' : 'Duyệt chứng từ'} onClick={()=>{
+          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><Copy size={16}/></button>}
+          {hasUiPermission('approve') && <button disabled={busy} title={['2','12','13'].includes(String(fields.status)) ? 'Hủy duyệt chứng từ' : 'Duyệt chứng từ'} onClick={()=>{
             const approved = ['2','12','13'].includes(String(fields.status))
             const next = approved ? '0' : '2'
             update({fields:{...fields, status: next}})
             setNotice(next==='2' ? 'Đã chuyển trạng thái sang 2 - Duyệt (bấm Lưu để ghi nhận sổ kho).' : 'Đã hủy duyệt về 0 - Lập chứng từ.')
-          }} className={'cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px] ' + (['2','12','13'].includes(String(fields.status)) ? 'text-emerald-700' : '')}><CheckCircle2 size={17}/></button>
-          {refSpec && <button disabled={busy || !main || section!==view.details[0]} title={'Lấy dữ liệu từ ' + refSpec.label + ' ở tab chi tiết đầu tiên'} onClick={async()=>{
+          }} className={'cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px] ' + (['2','12','13'].includes(String(fields.status)) ? 'text-emerald-700' : '')}><CheckCircle2 size={17}/></button>}
+          {refSpecs.map(refSpec => <button key={refSpec.table} type="button" disabled={busy || !main || section!==view.details[0]} title={'Lấy dữ liệu từ ' + refSpec.label + ' ở tab chi tiết đầu tiên'} onClick={async()=>{
             try {
               const srcRows = await localRows(refSpec.table)
               setRefPicker({ ...refSpec, rows: srcRows, query: '' })
             } catch (e) { setError(e.message) }
-          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FileDown size={17}/></button>}
+          }} className="cursor-pointer hover:bg-[#c8d8e8] p-1.5 rounded-[2px]"><FileDown size={17}/>{refSpecs.length > 1 && refSpec.sourceRoute.split('/').pop()}</button>)}
           {qualityGrid && <button type="button" className="cursor-pointer hover:bg-[#c8d8e8] px-2 py-1" disabled={busy} onClick={loadQualitySpecs}>Nạp chỉ tiêu</button>}
           {pricingGrid && draftOrder && <label className="flex items-center gap-1 px-2"><input type="checkbox" checked={manualPrice} onChange={e=>setManualPrice(e.target.checked)}/>Nhập giá tay</label>}
           {pricingGrid && <button disabled={busy || !catalog.rows.length || !rows.length}
@@ -843,7 +858,7 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
       })}
     </footer>}
     {main&&!summary&&<footer className="bg-[#f5f5f5] border-t border-[#ccc] py-3 flex justify-around tabular-nums">
-      <b>Tổng SL　{formatSpacedNumber(qtyTotal, 4, true)}</b>
+      {qtyTotal!=null && <b>Tổng SL　{formatSpacedNumber(qtyTotal, 4, true)}</b>}
       <span>Thành tiền　{formatSpacedNumber(Math.round(amtTotal), 0)}</span>
       <span>Chiết khấu　{formatSpacedNumber(Math.round(ckTotal), 0)}</span>
       <span>Tiền thuế　{formatSpacedNumber(Math.round(taxTotal), 0)}</span>

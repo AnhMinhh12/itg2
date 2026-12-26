@@ -1,5 +1,19 @@
 // API client for the local Node.js + SQLite backend (proxied via Vite /api -> 127.0.0.1:4000)
 
+export function hasUiPermission(perm) {
+  if (typeof localStorage === 'undefined') return true
+  try {
+    const raw = localStorage.getItem('itg_local_user')
+    if (!raw) return true
+    const user = JSON.parse(raw)
+    const perms = Array.isArray(user?.permissions) ? user.permissions : null
+    if (!perms) return true
+    return perms.includes('*') || perms.includes(perm)
+  } catch {
+    return true
+  }
+}
+
 async function reqJson(url, options = {}) {
   const token = typeof localStorage !== 'undefined' ? localStorage.getItem('itg_local_token') : ''
   const res = await fetch(url, {

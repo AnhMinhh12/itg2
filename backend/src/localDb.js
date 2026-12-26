@@ -775,6 +775,11 @@ function getReportParams(stateId) {
       options = ['Không nhóm', 'Mã vật tư', 'Khách hàng', 'Kho', 'Nhóm VT 1', 'Nhóm VT 2']
     } else if (key.endsWith('_yn')) options = ['Không', 'Có']
     else options = ['Chọn', 'Tất cả']
+    if (['SOBCDSTheoNhomVT','InBCTonTheoKho','InBCTonKho'].includes(stateId) && ['cgroup','cgroup_by'].includes(key)) {
+      const form = /form\s*=\s*'([^']+)'/i.exec(r.where_clause || '')?.[1]
+      const groups = memStore?.groupOptions?.filter(o=>o.form===form)
+      if (groups?.length) options = [{value:'',label:'Chọn'}, ...groups.map(o=>({value:o.form_value,label:o.form_name}))]
+    }
     const lookupTable = String(r.load_from||'').replace(/^LK_/i,'').replace(/_report$/i,'').toLowerCase()
     const table = /^dm[a-z0-9_]+$/.test(lookupTable) && getTableIndex().get(lookupTable)
     const lookup = table && table.colSet.has(r.form_value) && table.colSet.has(r.form_name)

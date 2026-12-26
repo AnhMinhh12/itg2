@@ -1,7 +1,7 @@
 import { calculateLabDemand } from './pgDemandLab.js'
 import { requiredPermission, hasPermission } from './pgRbac.js'
 import { calculateMrpPlan, generatePd1FromMrp, scheduleMachineSlot } from './pgMrpLab.js'
-import { listPgDocuments, getPgDocument, createPgDocument, updatePgDocument, deletePgDocument } from './pgDocuments.js'
+import { createPgFolder, listPgFolders, listPgDocuments, getPgDocument, createPgDocument, updatePgDocument, deletePgDocument } from './pgDocuments.js'
 import {
   readPgMesInventory,
   readPgMachineReport,
@@ -36,6 +36,7 @@ import { getLocalPgPool, checkLocalPgHealth, tryRunPgReport, callLocalPgFunction
 import { loadPgMetadata } from './pgMetadata.js'
 import { getPgDashboardCharts } from './pgDashboards.js'
 import {
+  isDeliveryVoucher,
   encodeRowId,
   decodePkValues,
   insertPgRow,
@@ -107,6 +108,9 @@ async function pageData(name, params, meta = {}, quality) {
   const args = []
   const where = []
   const bind = (v) => '$' + args.push(v)
+  if (name==='ph81' && meta.state?.trim()==='DX2') {
+    where.push("(src.ma_ct='DX2' OR (src.ma_ct='HDA' AND src.ma_gd='4'))")
+  }
   // Apply sys_listinfo.where_def safely (only verified equality predicates on existing columns)
   if (!quality && meta.whereDef) {
     const parts = String(meta.whereDef)
@@ -126,7 +130,7 @@ async function pageData(name, params, meta = {}, quality) {
   }
   // Multi-branch data isolation (sys_listinfo.unit_login_yn or voucher header tables with ma_dvcs)
   const userUnit = String(params._userUnit || '').trim()
-  if (!quality && userUnit && (meta.unitLoginYn || name.startsWith('ph'))) {
+  if (!quality && userUnit && (meta.unitLoginYn || t.unitLoginYn || name.startsWith('ph'))) {
     const dvcsCol = t.cols.get('ma_dvcs')
     const dsCol = t.cols.get('ds_ma_dvcs')
     if (dvcsCol) {
@@ -225,7 +229,7 @@ async function voucher({ route, id }, user) {
   } else {
     fail(400, 'Mã chứng từ không hợp lệ.')
   }
-  if (!fields) fail(404, 'Không tìm thấy chứng từ.')
+  if (!fields || (route==='/SO/DX2' && !isDeliveryVoucher(fields))) fail(404, 'Không tìm thấy chứng từ.')
   const userUnit = String(user?.ma_dvcs || '').trim()
   const docUnit = String(fields.ma_dvcs || '').trim()
   if (userUnit && docUnit && docUnit !== userUnit) {
@@ -394,18 +398,25 @@ export async function snapshotRouter() {
   const catalog = await query(`
     SELECT c.relname,
            array_agg(a.attname::text ORDER BY a.attnum) AS cols,
-           array_agg(format_type(a.atttypid, a.atttypmod)::text ORDER BY a.attnum) AS types,
+           array_agg(format_type(COALESCE(NULLIF(ty.typbasetype,0),a.atttypid), a.atttypmod)::text ORDER BY a.attnum) AS types,
            array_agg(a.attnotnull ORDER BY a.attnum) AS notnulls,
            array_agg(a.atthasdef ORDER BY a.attnum) AS hasdefs,
            array_agg(a.attname::text ORDER BY array_position(i.indkey, a.attnum)) FILTER (WHERE a.attnum = ANY(i.indkey)) AS pk
     FROM pg_class c
     JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
-    LEFT JOIN pg_index i ON i.indrelid = c.oid AND i.indisprimary
+    JOIN pg_type ty ON ty.oid = a.atttypid
+    LEFT JOIN pg_index i ON i.indrelid = c.oid AND (i.indisprimary OR (
+      c.relname='mes_scheduling' AND i.indexrelid=to_regclass('public.mes_scheduling_unique')
+      AND i.indisunique AND i.indisvalid AND i.indpred IS NULL AND i.indnatts=1
+      AND NOT EXISTS (SELECT FROM pg_index k WHERE k.indrelid=c.oid AND k.indisprimary)
+    ))
     WHERE c.relnamespace = 'public'::regnamespace
       AND c.relkind = 'r'
       AND has_table_privilege(c.oid, 'SELECT')
     GROUP BY c.oid
   `)
+  const unitTables = new Set(metaStore.listInfo.filter(r=>r.unit_login_yn)
+    .map(r=>String(r.table_name).trim().toLowerCase()))
   tables.clear()
   for (const { relname: name, cols, types, notnulls, hasdefs, pk } of catalog) {
     const stat = metaStore.stats.get(name.toLowerCase())
@@ -424,6 +435,7 @@ export async function snapshotRouter() {
       sql: 'public.' + quote(name),
       cols: new Map(cols.map((c) => [c.toLowerCase(), c])),
       colMeta,
+      unitLoginYn: unitTables.has(name.toLowerCase()),
       pk: pk || [],
       total: stat.row_count,
     })
@@ -533,7 +545,7 @@ export async function snapshotRouter() {
       return { ...meta, ...(await pageData(meta.table, p, meta)) }
     })
   )
-  api.get('/data/:table', send((req) => pageData(req.params.table, { ...req.query, _canWrite: isDefaultAdmin(req.user) })))
+  api.get('/data/:table', send((req) => pageData(req.params.table, { ...req.query, _userUnit: req.user?.ma_dvcs || '', _canWrite: isDefaultAdmin(req.user) })))
   api.post('/data/:table', async (req, res, next) => {
     try {
       res.status(201).json(await insertPgRow(pool, table(req.params.table), req.body, req.user))
@@ -569,6 +581,8 @@ export async function snapshotRouter() {
   api.post('/production/operations', send(req => savePgTaskOperations(pool, req.user, req.body || {})))
   api.post('/production', send(req => savePgProductionConfirm(pool, req.user, req.body || {})))
   api.get('/production', send((req) => pageData('mes_oi_confirm', { ...req.query, _canWrite: isDefaultAdmin(req.user) })))
+  api.get('/document-folders', send(req => listPgFolders(pool, req.user)))
+  api.post('/document-folders', send(req => createPgFolder(pool, req.user, req.body)))
   api.get('/documents', send(req => listPgDocuments(pool, req.user, req.query)))
   api.get('/documents/:id', send(req => getPgDocument(pool, req.user, req.params.id)))
   api.post('/documents', send(req => createPgDocument(pool, req.user, req.body || {})))
@@ -679,7 +693,8 @@ export async function snapshotRouter() {
       const cma_vt = String(body?.cma_vt || '').trim()
       const cso_ct = String(body?.cso_ct || '').trim()
       const cstatus = String(body?.cstatus || '1').trim()
-      const cma_dvcs = String(body?.cma_dvcs || user?.ma_dvcs || '001').trim()
+      const cma_dvcs = String(user?.ma_dvcs || '').trim()
+      if (!cma_dvcs) fail(403, 'Chưa xác định đơn vị của tài khoản.')
 
       // PG15-compatible equivalent of public.so_chithiloxuat_getdata (upstream used PG<12 system column a.oid)
       const ct96 = await query(
@@ -698,7 +713,7 @@ export async function snapshotRouter() {
          ORDER BY p.so_ct, p.ngay_gh, p.gio_gh, a.ma_vt`,
         [cstatus, dfrom, dto, cma_dvcs, cma_kh, cma_vt, cso_ct]
       )
-      const sttRecs = [...new Set(ct96.map((r) => r.stt_rec).filter(Boolean))]
+      const sttRecs = [...new Set(ct96.map((r) => r.stt_rec?.trim()).filter(Boolean))]
       const ct96lo = sttRecs.length
         ? await query(
             `SELECT a.stt_rec, max(a.ma_ct) AS ma_ct, max(a.ma_gd) AS ma_gd, max(a.ngay_ct) AS ngay_ct,
@@ -754,7 +769,8 @@ export async function snapshotRouter() {
         const { rows: [guard] } = await client.query("SELECT current_setting('itg2.lab', true) AS lab")
         if (guard?.lab !== 'itg2_voucher_lab') fail(403, 'Sai môi trường Lab cho ghi chỉ thị lô.')
         const touched = new Set()
-        const userUnit = String(user?.ma_dvcs || '001').trim()
+        const userUnit = String(user?.ma_dvcs || '').trim()
+        if (!userUnit) fail(403, 'Chưa xác định đơn vị của tài khoản.')
         for (const row of allocations) {
           const sttRec = String(row.stt_rec || '').trim()
           const maVt = String(row.ma_vt || '').trim()
@@ -765,22 +781,39 @@ export async function snapshotRouter() {
             fail(400, 'Dòng chỉ thị lô thiếu stt_rec, ma_vt, ma_lo, ma_kho hoặc số lượng <= 0.')
           }
           const { rows: [hdr] } = await client.query(
-            `SELECT stt_rec, so_ct, ngay_ct, ma_dvcs FROM public.ph96 WHERE stt_rec = $1 LIMIT 1`,
+            `SELECT stt_rec, so_ct, ngay_ct, ma_dvcs FROM public.ph96 WHERE stt_rec = $1 FOR UPDATE`,
             [sttRec]
           )
           if (!hdr) fail(404, `Không tìm thấy lệnh giao hàng ${sttRec}.`)
-          if (hdr.ma_dvcs && String(hdr.ma_dvcs).trim() !== userUnit) {
+          if (String(hdr.ma_dvcs || '').trim() !== userUnit) {
             fail(403, `Lệnh giao hàng ${sttRec} thuộc đơn vị khác.`)
           }
+          // Hàm FIFO trả ln_item là ct96.ln, lưu vào ct96lo.ln_ct96 như hàm getdata gốc.
+          const ref = row.ln_item ?? row.ln_ct96
+          const lnItem = Number(ref)
+          if (ref == null || !String(ref).trim() || !Number.isSafeInteger(lnItem)) {
+            fail(400, 'Thiếu hoặc sai số dòng lệnh giao hàng.')
+          }
+          const { rows: [line] } = await client.query(
+            `SELECT c.so_luong >= $5::numeric + COALESCE((
+                SELECT sum(l.so_luong) FROM public.ct96lo l
+                WHERE l.stt_rec=c.stt_rec AND l.ln_ct96=c.ln AND l.ma_vt=c.ma_vt
+              ), 0) AS fits
+             FROM public.ct96 c
+             WHERE c.stt_rec=$1 AND c.ln=$2 AND c.ma_vt=$3 AND c.ma_kho=$4
+             FOR UPDATE OF c`,
+            [sttRec, lnItem, maVt, maKho, qty]
+          )
+          if (!line) fail(400, 'Dòng giao hàng không khớp mã vật tư hoặc kho.')
+          if (!line.fits) fail(409, 'Số lượng phân bổ vượt số lượng còn lại của dòng giao hàng.')
           const { rows: [maxLn] } = await client.query(
             `SELECT COALESCE(MAX(ln), -32769)::int + 1 AS next_ln FROM public.ct96lo WHERE stt_rec = $1`,
             [sttRec]
           )
           const ln = Number(maxLn?.next_ln ?? -32768)
-          const lnCt96 = Number(row.ln_ct96 ?? row.ln_item ?? 1)
           await client.query(
-            `INSERT INTO public.ct96lo (stt_rec, ma_ct, ngay_ct, so_ct, ma_kho, ma_lo, ton13, ma_vt, dvt, he_so, so_luong, ngay_nhap, ln, ln_ct96)
-             VALUES ($1, 'TO2', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
+            `INSERT INTO public.ct96lo (stt_rec, ma_ct, ngay_ct, so_ct, ma_kho, ma_lo, ton13, ma_vt, dvt, he_so, so_luong, ngay_nhap, ln, ln_item, ln_ct96)
+             VALUES ($1, 'TO2', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $13)`,
             [
               sttRec,
               hdr.ngay_ct,
@@ -794,7 +827,7 @@ export async function snapshotRouter() {
               qty,
               row.ngay_nhap || hdr.ngay_ct,
               ln,
-              lnCt96,
+              lnItem,
             ]
           )
           touched.add(sttRec)
@@ -802,8 +835,8 @@ export async function snapshotRouter() {
         for (const sttRec of touched) {
           await client.query(
             `UPDATE public.ct96 c
-             SET so_luong_da_lo = COALESCE((SELECT sum(l.so_luong) FROM public.ct96lo l WHERE l.stt_rec = c.stt_rec AND l.ma_vt = c.ma_vt), 0),
-                 so_luong_cl = GREATEST(0, COALESCE(c.so_luong, 0) - COALESCE((SELECT sum(l.so_luong) FROM public.ct96lo l WHERE l.stt_rec = c.stt_rec AND l.ma_vt = c.ma_vt), 0))
+             SET so_luong_da_lo = COALESCE((SELECT sum(l.so_luong) FROM public.ct96lo l WHERE l.stt_rec = c.stt_rec AND l.ma_vt = c.ma_vt AND l.ln_ct96 = c.ln), 0),
+                 so_luong_cl = GREATEST(0, COALESCE(c.so_luong, 0) - COALESCE((SELECT sum(l.so_luong) FROM public.ct96lo l WHERE l.stt_rec = c.stt_rec AND l.ma_vt = c.ma_vt AND l.ln_ct96 = c.ln), 0))
              WHERE c.stt_rec = $1`,
             [sttRec]
           )
@@ -839,7 +872,9 @@ export async function snapshotRouter() {
           return data
         }
       } catch (err) {
-        if (!Object.hasOwn(localDocumentReports, route)) throw err
+        // Không dùng bảng chứng từ phẳng thay cho báo cáo động hoặc phân cấp bị lỗi.
+        if (['BCTKHSX','POBCLSGia','QcBkIQCIPQC','InBCTonTheoKho','INBCTonLoTheoViTriDemo'].includes(repMeta.state)
+            || !Object.hasOwn(localDocumentReports, route)) throw err
       }
       if (Object.hasOwn(localDocumentReports, route)) return documentList(localDocumentReports[route], rawValues, body.requestedPage)
       fail(422, 'Báo cáo chưa chạy được trên erp_full.')

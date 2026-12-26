@@ -1,7 +1,7 @@
 import MesTrace from './MesTrace'
 import {gridColumnsFor, reportHeaders} from '../../data/grid1002'
 import { reportDefaults, reportView } from '../../data/reportView'
-import {snapshotMode} from '../../services/api'
+import {snapshotMode, hasUiPermission} from '../../services/api'
 import {
   formatCellValue,
   isCheckboxColumn,
@@ -32,6 +32,7 @@ import {byParent} from '../../data/overview'
 import ImportDialog from './ImportDialog'
 import { useState, useMemo, useEffect, useCallback, useRef } from 'react'
 import {
+  FileSpreadsheet,
   RotateCw,
   Copy,
   Plus,
@@ -128,7 +129,9 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
   const advanced = liveMeta?.advanced?.length ? liveMeta.advanced : null
   const overview = byParent[page.route]
   const code = page.route.split('/').pop()
-  const isReadOnly = Boolean(liveMeta?.readOnly)
+  const roleWrite = hasUiPermission('write')
+  const roleApprove = hasUiPermission('approve')
+  const isReadOnly = Boolean(liveMeta?.readOnly) || !roleWrite
   const hasImport = !isReadOnly && (!overview || ['SQ1','TO2','SO1'].includes(code))
   const canEdit = !isReadOnly && !['PR1','ActivityStamp','ActivityStampTO2'].includes(code)
   const canAdd = !isReadOnly && !['DMLo','UpdateTemLog','ActivityStamp','UpdatePallet','ActivityStampTO2'].includes(code)
@@ -199,6 +202,39 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
     }, 260)
     return () => clearTimeout(t)
   }, [keyword, colFilters, isLive])
+
+  const [excelBusy,setExcelBusy] = useState(false)
+  async function exportGridExcel() {
+    setExcelBusy(true)
+    try {
+      const data = selected.size ? filtered.filter(r=>selected.has(r.id)) : [...filtered]
+      if (!selected.size && isLive) {
+        data.length=0
+        let expectedTotal
+        const seen=new Set()
+        for (let n=1; ; n++) {
+          const part=await fetchPageData({route:page.route,label:page.label,moduleCode:page.moduleCode,
+            app:page.app,page:n,limit:200,search:keyword,filters:colFilters})
+          if (!part.found || !Array.isArray(part.rows) || !Number.isSafeInteger(part.localTotal)) throw Error('Không đọc được danh sách.')
+          if (part.localTotal>50000) throw Error('Kết quả vượt 50.000 dòng. Hãy thu hẹp bộ lọc.')
+          if (n===1) expectedTotal=part.localTotal
+          if (part.localTotal!==expectedTotal) throw Error('Số dòng thay đổi trong lúc xuất. Vui lòng thử lại.')
+          for (const r of part.rows) {
+            if (seen.has(r._rowid)) throw Error('Phát hiện dòng lặp giữa các trang. Vui lòng thử lại.')
+            seen.add(r._rowid)
+            data.push(r)
+          }
+          if (data.length===part.localTotal) break
+          if (!part.rows.length || data.length>part.localTotal || n>=part.lastPage) throw Error('Chưa tải đủ số dòng.')
+        }
+      }
+      if (!data.length) return onNotify('Không có dòng để xuất.')
+      const {downloadExcel}=await import('../../services/excel')
+      downloadExcel(config.title,visibleColumns,data)
+      onNotify('Đã xuất '+data.length+' dòng Excel.')
+    } catch (e) {onNotify('Không xuất được Excel. '+e.message)}
+    finally {setExcelBusy(false)}
+  }
 
   function exportGrid() {
     const data = selected.size ? filtered.filter(row => selected.has(row.id)) : filtered
@@ -357,7 +393,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
               setFormData(copy)
               setModalMode('add')
             }} />}
-            {!isReadOnly && isVoucher && isLive && <IconBtn icon={CheckCircle2} title="Duyệt chứng từ đang chọn" onClick={async () => {
+            {!isReadOnly && roleApprove && isVoucher && isLive && <IconBtn icon={CheckCircle2} title="Duyệt chứng từ đang chọn" onClick={async () => {
               if (!selected.size) return onNotify('Vui lòng chọn ít nhất 1 chứng từ để duyệt.')
               try {
                 const res = await approveVouchers(page.route, [...selected], true)
@@ -366,6 +402,7 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
                 onReloadLive?.({ search: keyword, filters: colFilters })
               } catch (err) { onNotify('Lỗi duyệt: ' + err.message) }
             }} />}
+            <IconBtn icon={FileSpreadsheet} title="Xuất Excel (.xlsx)" disabled={excelBusy} onClick={exportGridExcel}/>
             {isVoucher ? (
               <>
                 <IconBtn icon={Upload} title="Xuất CSV để mở bằng Excel" onClick={exportGrid} />
@@ -845,8 +882,9 @@ function ErpReportView({ page, config, onNotify }) {
   const headers = template === defaultTemplate && reportHeaders[page.route]
   const [detail, setDetail] = useState(false)
   const sourceDetail = result?.engine?.startsWith('snapshot-')
-  const view = !detail && reportView(page.route, gridColumns || [], headers, values)
-  const resultColumns = view?.columns || (sourceDetail ? result.columns : gridColumns?.length ? gridColumns : local ? result?.columns || [] : config.columns)
+  const dynamicGrid = result?.pivot || result?.grouped
+  const view = !dynamicGrid && !detail && reportView(page.route, gridColumns || [], headers, values)
+  const resultColumns = dynamicGrid ? result.columns : view?.columns || (sourceDetail ? result.columns : gridColumns?.length ? gridColumns : local ? result?.columns || [] : config.columns)
   const ordinalKeys = new Set(['stt', 'rownum', 'row_number'])
   const hasOrdinal = view ? !view.offset : resultColumns.some(c => ordinalKeys.has(c.key.toLowerCase()))
   const numberGutter = view?.offset === 2
@@ -893,29 +931,31 @@ function ErpReportView({ page, config, onNotify }) {
     }
   }
 
-  async function exportReportCsv() {
+  async function exportReport(excel=false) {
+    const download = excel ? (await import('../../services/excel')).downloadExcel : downloadCsv
     const fileTitle = (printTitle || config.title) + (snapshotMode ? ' - erp_full' : local ? ' - SQLite local' : ' - Du lieu mau')
     const activeCols = Object.entries(colFilters).filter(([, v]) => String(v || '').trim() !== '')
-    const canExportAll = local && result?.engine === 'postgresql' && (result.total > (result.rows?.length || 0))
+    const canExportAll = local && result?.engine === 'postgresql' && (result.total > (result.groupCount ?? result.rows?.length ?? 0))
     if (!canExportAll) {
-      downloadCsv(fileTitle, resultColumns, resultRows)
+      try { download(fileTitle, resultColumns, resultRows) } catch(e) { onNotify(e.message) }
       return
     }
     setExporting(true)
-    onNotify(`Đang tải toàn bộ ${result.total} dòng để xuất CSV…`)
+    onNotify(`Đang tải toàn bộ ${result.total} dòng để xuất tệp…`)
     try {
       const units = config.filters.find(field => field.type === 'chip')
       const baseQuery = units && chipVal && !values[units.key] ? { ...values, [units.key]: '001' } : { ...values }
       const kw = keyword.trim()
       const query = kw ? { ...baseQuery, keyword: kw } : baseQuery
       const fullRes = await fetchDocumentReport(page.route, query, 1, template, { exportAll: true })
+      if (fullRes.total > (fullRes.groupCount ?? fullRes.rows?.length)) throw new Error('Máy chủ chưa trả đủ số dòng. Hãy thu hẹp bộ lọc.')
       let rowsToExport = fullRes.rows || []
       if (activeCols.length) {
         rowsToExport = rowsToExport.filter(row =>
           activeCols.every(([k, v]) => String(row[k] ?? '').toLowerCase().includes(String(v).trim().toLowerCase()))
         )
       }
-      downloadCsv(fileTitle, resultColumns, rowsToExport)
+      download(fileTitle, fullRes.pivot || fullRes.grouped ? fullRes.columns : resultColumns, rowsToExport)
       onNotify(`Đã xuất ${rowsToExport.length} dòng.`)
     } catch (error) {
       onNotify(`Không xuất được toàn bộ dữ liệu: ${error.message}`)
@@ -942,7 +982,7 @@ function ErpReportView({ page, config, onNotify }) {
       <SubHeaderBar
         title={
           tab === 'result' && !layoutMessage
-            ? `${config.title} (${result?.total ?? resultRows.length})`
+            ? `${config.title} (${result?.total ?? resultRows.length}${result?.grouped ? ' vật tư' : ''})`
             : config.title
         }
         actions={
@@ -953,11 +993,12 @@ function ErpReportView({ page, config, onNotify }) {
               disabled={tab === 'filter' || busy}
               onClick={() => runReport(result?.page || 1)}
             />
+            <IconBtn icon={FileSpreadsheet} title="Xuất Excel (.xlsx)" disabled={tab!=='result' || !resultRows.length || exporting} onClick={()=>exportReport(true)}/>
             <IconBtn
               icon={Upload}
               title={local ? "Xuất CSV toàn bộ kết quả" : "Xuất CSV kết quả mẫu"}
               disabled={tab !== 'result' || !resultRows.length || exporting}
-              onClick={exportReportCsv}
+              onClick={()=>exportReport()}
             />
             <IconBtn
               icon={Printer}
@@ -1079,9 +1120,9 @@ function ErpReportView({ page, config, onNotify }) {
                     {Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')).map(m=><option key={m}>{m}</option>)}
                   </select>
                 ) : f.type === 'select' && (
-                  <select value={f.options.includes(values[f.key])?values[f.key]:f.options[Number(values[f.key])]||f.options[0]} onChange={e=>setValues({...values,[f.key]:e.target.value})} className="w-full h-[27px] px-2 border border-[#cfd6dc] bg-white text-[13px] outline-none">
+                  <select value={typeof f.options[0]==='object' ? (values[f.key] ?? '') : f.options.includes(values[f.key])?values[f.key]:f.options[Number(values[f.key])]||f.options[0]} onChange={e=>setValues({...values,[f.key]:e.target.value})} className="w-full h-[27px] px-2 border border-[#cfd6dc] bg-white text-[13px] outline-none">
                     {f.options.map((o) => (
-                      <option key={o}>{o}</option>
+                      <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>
                     ))}
                   </select>
                 )}
@@ -1224,7 +1265,8 @@ function ErpReportView({ page, config, onNotify }) {
             const repGroups = buildHeaderGroups(resultColumns)
             const repFrozen = computeFrozenOffsets(resultColumns, (numberGutter ? 40 : 0) + (hasOrdinal ? 0 : 40))
             const repTotals = (() => {
-              const pageTotals = computeColumnTotals(resultColumns, resultRows, true)
+              if (result?.grouped) return null
+              const pageTotals = result?.pivot ? null : computeColumnTotals(resultColumns, resultRows, true)
               const hasColFilter = Object.values(colFilters || {}).some((v) => String(v || '').trim() !== '')
               if (!hasColFilter && result?.summaryRow && typeof result.summaryRow === 'object') {
                 const merged = { ...(pageTotals || {}) }
@@ -1342,9 +1384,9 @@ function ErpReportView({ page, config, onNotify }) {
             </thead>
             <tbody>
               {resultRows.map((r, i) => (
-                <tr key={r.id ?? i} className="border-b border-[#e5e8ec] hover:bg-[#f5f9fd]">
+                <tr key={r.id ?? i} className={'border-b border-[#e5e8ec] hover:bg-[#f5f9fd] '+(result?.grouped && Number(r.sysorder)!==5?'font-semibold bg-blue-50':'')}>
                   {numberGutter && <td className="text-center">{i+1}</td>}
-                  {!hasOrdinal && <td className="sticky left-0 z-10 bg-white py-1.5 px-2 text-center border-r border-[#ebeff3]">{i + 1 + (result ? (result.page - 1) * result.limit : 0)}</td>}
+                  {!hasOrdinal && <td className="sticky left-0 z-10 bg-white py-1.5 px-2 text-center border-r border-[#ebeff3]">{result?.grouped ? (Number(r.sysorder)===1 ? r.materialIndex : '') : i + 1 + (result ? (result.page - 1) * result.limit : 0)}</td>}
                   {resultColumns.map((c) => {
                     const isFrozen = repFrozen.has(c.key)
                     const val = ordinalKeys.has(c.key.toLowerCase()) ? i + 1 + (result ? (result.page - 1) * result.limit : 0) : formatCellValue(r[c.key], c)

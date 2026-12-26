@@ -26,6 +26,7 @@ export async function loadPgMetadata(pool) {
     magdRes,
     dmntRes,
     dmcaRes,
+    groupOptions,
   ] = await Promise.all([
     pool.query(`
       SELECT c.relname AS table_name,
@@ -69,6 +70,7 @@ export async function loadPgMetadata(pool) {
     pool.query('SELECT * FROM public.sys_dmmagd'),
     pool.query('SELECT ma_nt FROM public.dmnt ORDER BY ma_nt').catch(() => ({ rows: [] })),
     pool.query('SELECT ten_ca FROM public.dmca ORDER BY ma_ca').catch(() => ({ rows: [] })),
+    pool.query("SELECT form,form_value,form_name FROM public.sys_listoptions WHERE form_type='GROUP' AND status='1' ORDER BY form,form_value"),
   ])
 
   const tableIndex = new Map()
@@ -142,5 +144,6 @@ export async function loadPgMetadata(pool) {
     dmmagd: magdRes.rows,
     dmnt: dmntRes.rows,
     dmca: dmcaRes.rows,
+    groupOptions: groupOptions.rows,
   }
 }

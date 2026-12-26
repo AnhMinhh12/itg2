@@ -22,7 +22,7 @@ async def serve(route):
         return await route.abort()
     path = urlparse(req.url).path
     if path.startswith('/api/'):
-        if req.method == 'GET' or (req.method == 'POST' and path == '/api/reports/documents'):
+        if req.method == 'GET' or (req.method == 'POST' and path in ('/api/reports/documents','/api/so/chithiloxuat/data')):
             return await route.continue_()
         return await route.abort()
     if path == '/':
@@ -34,7 +34,8 @@ async def serve(route):
     return await route.abort()
 
 async def main():
-    work = iter(screens)
+    targets = set(os.getenv('ITG_SCREEN_ROUTES','').split(',')) - {''}
+    work = iter(s for s in screens if not targets or s['route'] in targets)
     with (root/'screens.jsonl').open('w') as out:
         async with async_playwright() as pw:
             browser = await pw.chromium.launch(executable_path=os.getenv('ITG_CHROMIUM'))
@@ -83,3 +84,11 @@ def export_evidence(folder, log, run, date):
 
 asyncio.run(main())
 export_evidence(root,Path(os.environ['ITG_TRIAL_SOCKET']).parent/'server.log',session['run'],datetime.now(timezone.utc).date().isoformat())
+# Không đồng nhất phiên Chromium hoàn thành với HTTP đạt.
+observed = [json.loads(line) for line in (root/'screens.jsonl').read_text().splitlines()]
+selected = set(os.getenv('ITG_SCREEN_ROUTES','').split(',')) - {''}
+assert {s['route'] for s in observed} == (selected or {s['route'] for s in screens})
+failures = [s['route'] for s in observed if not s.get('matched') or s.get('error') or
+            not s['calls'] or any(not 200 <= status < 300 for _,_,status in s['calls'])]
+assert not failures, failures
+print('Chromium đúng đường dẫn và HTTP thành công',len(observed),'màn hình')

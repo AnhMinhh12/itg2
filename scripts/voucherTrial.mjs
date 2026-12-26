@@ -1,3 +1,4 @@
+import { voucherReferences } from '../src/components/erp/voucherReferences.mjs'
 import {execFileSync} from 'node:child_process'
 // Disposable cluster only. Never accept a database URL from the caller.
 import assert from 'node:assert/strict'
@@ -24,8 +25,8 @@ async function api(path,body,status,method){
  return data
 }
 const day='2026-12-25', sku='LAB-FG', material='TEST-RM', warehouse='WH-'+run
-const routes={SO1:'/SO/SO1',PD1:'/MES/MF/PD1',PXA:'/IN/PXA',PND:'/IN/PND',HDA:'/SO/HDA',PO1:'/PO/PO1'}
-const names={SO1:'ct64',PD1:'ctlsx',PXA:'ct84',PND:'ct74',HDA:'ct81',PO1:'ct94'}
+const routes={SQ1:'/SO/SQ1',PR0:'/PO/PR0',YCN:'/PO/YCN',PR1:'/PO/PR1',TO2:'/SO/TO2',SO1:'/SO/SO1',PD1:'/MES/MF/PD1',PXA:'/IN/PXA',PND:'/IN/PND',HDA:'/SO/HDA',HDF:'/SO/HDF',PO1:'/PO/PO1',PXC:'/PO/PXC',PXB:'/IN/PXB'}
+const names={SQ1:'ct61',PR0:'ct91',YCN:'ctycn',PR1:'ct77',TO2:'ct96',SO1:'ct64',PD1:'ctlsx',PXA:'ct84',PND:'ct74',HDA:'ct81',HDF:'ct76',PO1:'ct94',PXC:'ct86',PXB:'ct85'}
 async function voucher(code,qty,extra={},detail={},id){
  const item=code==='PXA'?material:sku
  const fields={ma_kho:warehouse,ma_dvcs:'001',so_ct:run+code,ngay_ct:day,ngay_lct:day,status:'0',ma_nt:'VND',ty_gia:1,ma_kh:'TEST-CUSTOMER',t_so_luong:qty,ma_gd:'1',...extra}
@@ -36,7 +37,7 @@ async function voucher(code,qty,extra={},detail={},id){
  const saved=await api('voucher',payload)
  const doc=await api('voucher?route='+encodeURIComponent(route)+'&id='+saved.id)
  assert.equal(doc.rawLines?.length,1,code+' missing line')
- assert.equal(+doc.rawLines[0].so_luong,qty)
+ if(code!=='SQ1') assert.equal(+doc.rawLines[0].so_luong,qty)
  console.log(code,'saved',doc.fields.so_ct,doc.fields.stt_rec,qty)
  return {...saved,route,payload}
 }
@@ -328,6 +329,11 @@ try{
  assert.equal(ops.ngs.length,1)
  assert.equal(ops.schedules.length,1)
  // Server-backed ERP Documents CRUD (replaces IndexedDB)
+ await api('document-folders',{path:'/QA'})
+ await api('document-folders',{path:'/QA/2026'})
+ await api('document-folders',{path:'/QA/2026'},409)
+ await api('document-folders',{path:'/QA/../2026'},400)
+ assert.deepEqual((await api('document-folders')).paths,['/QA','/QA/2026'])
  const uploaded = await api('documents',{folder:'/QA',name:'spec.txt',mime_type:'text/plain',content_base64:Buffer.from('ITG2 doc test').toString('base64')})
  assert.equal(uploaded.ok,true)
  const docList = await api('documents?folder=%2FQA')
@@ -420,6 +426,12 @@ try{
  await callAs('','auth/login',{username:newLogin,password:resetPass,ma_dvcs:'001'},401)
  const unit002Tok = await loginAs(newLogin, resetPass, '002')
  // Multi-branch isolation: unit 002 user must see 0 unit-001 SO1 vouchers and get 403 reading unit-001 SO1 detail
+ assert.deepEqual((await callAs(unit002Tok,'document-folders',undefined,200,'GET')).paths,[])
+ await query("INSERT INTO dmkh(ma_kh,ten_kh,ds_ma_dvcs,status) VALUES ('LAB-UNIT1','Lab','001','1'),('LAB-BOTH','Lab','001,002','1')")
+ const customer002 = await callAs(unit002Tok,'data/dmkh?filter_ma_kh=LAB-&_userUnit=001',undefined,200,'GET')
+ assert.deepEqual(customer002.rows.map(r=>r.ma_kh.trim()),['LAB-BOTH'])
+ const headers002 = await callAs(unit002Tok,'data/ph64?_userUnit=001',undefined,200,'GET')
+ assert.equal(headers002.rows.length,0)
  const page002 = await callAs(unit002Tok, 'page?route=/SO/SO1&app=ERP&page=1&limit=20', undefined, 200, 'GET')
  assert.equal(page002.localTotal, 0, 'Unit 002 user must not see Unit 001 SO1 vouchers')
  await callAs(unit002Tok, 'voucher?route=/SO/SO1&id=' + encodeURIComponent(so.id), undefined, 403, 'GET')
@@ -464,7 +476,142 @@ try{
  assert.equal(Number(restoredTon), 104, 'Stock must return to 104 PCS after unapproving concurrent test voucher')
  console.log('Concurrency (parallel voucher numbers + stock race + rollback) passed')
 
+ // Chỉ thị lô trên TO2 trong Lab. Kiểm tra lại dữ liệu sau từng giao dịch.
+ const delivery = await voucher('TO2', 4, {ngay_gh:day}, {ma_vt:lotItem})
+ const line96 = delivery.payload.lines.TO2ct96[0]
+ await api('voucher',{...delivery.payload,id:delivery.id,
+   fields:{...delivery.payload.fields,t_so_luong:8},lines:{TO2ct96:[line96,{...line96}]}})
+ const [source,second] = await query('SELECT ln FROM ct96 WHERE stt_rec=$1 ORDER BY ln',[delivery.stt_rec])
+ assert.notEqual(source.ln,second.ln)
+ const allocation = {stt_rec:delivery.stt_rec,ln_item:source.ln,ma_vt:lotItem,ma_kho:warehouse,
+   ma_lo:lotCode,dvt:'PCS',he_so:1,ton13:lotBal3.q,so_luong:2,ngay_nhap:day}
+ const allocate = (allocations,status) => api('so/chithiloxuat/save',{allocations},status)
+ const readAllocation = () => query(`SELECT c.so_luong_da_lo::int AS allocated, c.so_luong_cl::int AS remaining,
+   (SELECT count(*)::int FROM ct96lo l WHERE l.stt_rec=c.stt_rec AND l.ln_ct96=c.ln) AS lots
+   FROM ct96 c WHERE c.stt_rec=$1 ORDER BY c.ln`,[delivery.stt_rec])
+ const loadDelivery = (cstatus='0') => api('so/chithiloxuat/data',{cstatus,dfrom:day,dto:day,cso_ct:run+'TO2'})
+ const initial = await loadDelivery()
+ assert.equal(initial.ct96.length,2)
+ await query("INSERT INTO dmlo(ma_vt,ma_lo,ngay_nhap,status) VALUES($1,$2,$3,'1') ON CONFLICT DO NOTHING",[lotItem,lotCode,day])
+ const fifo = await api('so/chithiloxuat/tonlo',{ct96:initial.ct96,ct96lo:[]})
+ assert.equal(fifo.ok,true,fifo.message)
+ assert.deepEqual(fifo.rows.map(r=>Number(r.ln_item)).sort(),[source.ln,second.ln].sort())
+ const beforeAllocation = await readAllocation()
+ await allocate([allocation,{...allocation,ma_vt:sku}],400)
+ assert.deepEqual(await readAllocation(),beforeAllocation)
+ const result = await allocate([{...fifo.rows.find(r=>Number(r.ln_item)===source.ln),so_luong:2}],200)
+ assert.equal(result.saved,1)
+ assert.deepEqual(result.vouchers,[delivery.stt_rec.trim()])
+ await allocate([{...allocation,so_luong:3}],409)
+ assert.deepEqual(await readAllocation(),[{allocated:2,remaining:2,lots:1},{allocated:0,remaining:4,lots:0}])
+ await allocate([{...allocation,ln_item:second.ln,so_luong:1}],200)
+ assert.deepEqual(await readAllocation(),[{allocated:2,remaining:2,lots:1},{allocated:1,remaining:3,lots:1}])
+ // Tái hiện dữ liệu lịch sử có ln_item khác ln_ct96.
+ await query('UPDATE ct96lo SET ln_item=99 WHERE stt_rec=$1',[delivery.stt_rec])
+ const [afterSave] = await query('SELECT status FROM ph96 WHERE stt_rec=$1',[delivery.stt_rec])
+ const loaded = await loadDelivery(afterSave.status.trim())
+ assert.equal(loaded.ct96.length,2)
+ assert.deepEqual(loaded.ct96lo.map(r=>[Number(r.ln_item),Number(r.so_luong)]).sort(),[[source.ln,2],[second.ln,1]].sort())
+ await allocate([{...allocation,so_luong:3}],409)
+ console.log('TO2 FIFO, lưu, đọc lại hai dòng cùng mã và rollback đạt')
+
+ // Kiểm tra khóa nguồn sau khi ghi và đọc lại qua API chứng từ.
+ async function linkedDraft(code, parentCode, parent) {
+   const sourceDoc = await api('voucher?route='+encodeURIComponent(parent.route)+'&id='+parent.id)
+   const {ln} = sourceDoc.rawLines[0]
+   assert.ok(ln != null)
+   const ref = 'stt_rec_'+parentCode.toLowerCase()
+   const lineKey = 'ln_'+parentCode.toLowerCase()
+   const child = await voucher(code,2,{so_ct:run+parentCode+code,ngay_gh:day},
+     voucherReferences({refCol:ref,lnCol:lineKey},sourceDoc.rawLines[0],parent.stt_rec))
+   const [stored] = await query(`SELECT * FROM ${names[code]} WHERE stt_rec=$1`,[child.stt_rec])
+   assert.equal(stored[ref]?.trim(),parent.stt_rec.trim(),code+' '+ref)
+   assert.equal(String(stored[lineKey]),String(ln),code+' '+lineKey)
+   return child
+ }
+ const historicalDelivery = await voucher('HDA',2,{so_ct:run+'GD4',ma_gd:'4'})
+ const pageDX = await api('page?route=/SO/DX2&app=ERP')
+ assert.deepEqual(pageDX.rows.map(r=>r._rowid),[historicalDelivery.id])
+ await api('voucher?route=/SO/DX2&id='+historicalDelivery.id,undefined,200)
+ await api('voucher?route=/SO/DX2&id='+sale.id,undefined,404)
+ await api('voucher/approve',{route:'/SO/DX2',ids:[sale.id],approve:true},404)
+ // Lập mới trực tiếp qua /SO/DX2 phải tự gắn ma_ct='HDA', ma_gd='4' và hiện trong danh sách DX2.
+ const newDx2 = await api('voucher', {
+   route: '/SO/DX2',
+   fields: {ma_kho:warehouse,ma_dvcs:'001',so_ct:run+'DX2NEW',ngay_ct:day,ngay_lct:day,status:'0',ma_nt:'VND',ty_gia:1,ma_kh:'TEST-CUSTOMER',t_so_luong:1},
+   lines: {HDAct81: [{ma_vt:sku,dvt:'PCS',ma_kho:warehouse,so_luong:1,so_luong1:1,he_so:1,gia:10,gia_nt:10,tien:10,tien_nt:10,tk_vt:'155',ma_nx:'154'}]},
+ })
+ const [dx2Row] = await query('SELECT ma_ct, ma_gd FROM ph81 WHERE stt_rec=$1', [newDx2.stt_rec])
+ assert.ok(['HDA','DX2'].includes(dx2Row.ma_ct.trim()))
+ assert.equal(String(dx2Row.ma_gd).trim(), '4')
+ const pageDXAfter = await api('page?route=/SO/DX2&app=ERP')
+ assert.ok(pageDXAfter.rows.some(r => r._rowid === newDx2.id))
+ console.log('DX2 chọn đúng HDA giao dịch 4, lập mới tự gắn ma_gd=4 và chặn phiếu ngoài phạm vi')
+ const quote = await voucher('SQ1',2,{}, {ngay_bd:day})
+ const linkedOrder = await linkedDraft('SO1','SQ1',quote)
+ const shipment = await linkedDraft('TO2','SO1',linkedOrder)
+ const linkedHda = await linkedDraft('HDA','TO2',shipment)
+ const stepStatus = (v, targetStatus) => api('voucher/approve', {route: v.route, ids: [v.id], targetStatus})
+ // Duyệt trọn chuỗi bán hàng SQ1 (0->1->2->3->4) -> SO1 (2) -> TO2 (2) -> HDA (2), kiểm tra tồn kho và hủy duyệt ngược lại.
+ const stockBeforeChains = Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0)
+ for (const st of ['1','2','3','4']) await stepStatus(quote, st)
+ await approve(linkedOrder, true)
+ await approve(shipment, true)
+ await approve(linkedHda, true)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains - 2)
+ await approve(linkedHda, false)
+ await approve(shipment, false)
+ // SO1 đang bị TO2/HDA tham chiếu (chưa hủy 15) phải bị chặn 409 khi bỏ duyệt.
+ await api('voucher/approve', {route: linkedOrder.route, ids: [linkedOrder.id], approve: false}, 409)
+ for (const st of ['3','2','1','0']) await stepStatus(quote, st)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains)
+ console.log('Full sales chain approve, stock verify, downstream guard & unapprove (SQ1->SO1->TO2->HDA) passed')
+
+ const request = await voucher('PR0',2,{}, {ngay_nh:day})
+ const purchase = await linkedDraft('PO1','PR0',request)
+ const receiptRequest = await linkedDraft('YCN','PO1',purchase)
+ const linkedReceipt = await linkedDraft('PR1','YCN',receiptRequest)
+ const [origin] = await query('SELECT stt_rec_po1,ln_po1 FROM ct77 WHERE stt_rec=$1',[linkedReceipt.stt_rec])
+ assert.equal(origin.stt_rec_po1.trim(),purchase.stt_rec.trim())
+ const [poLine] = await query('SELECT ln FROM ct94 WHERE stt_rec=$1',[purchase.stt_rec])
+ assert.equal(origin.ln_po1,poLine.ln)
+ // Duyệt trọn chuỗi mua hàng PO1 (0->1->2->3->4) -> PR1 (1: Nhận hàng, post_pr1), kiểm tra tăng tồn và hủy duyệt ngược lại.
+ for (const st of ['1','2','3','4']) await stepStatus(purchase, st)
+ await stepStatus(linkedReceipt, '1')
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains + 2)
+ await approve(linkedReceipt, false)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains)
+ console.log('Full purchase chain approve & unapprove (PO1->YCN->PR1) passed')
+
+ // Kiểm tra duyệt & hủy duyệt HDF (trả lại bán), PXC (trả lại mua), PXB (điều chuyển kho).
+ const hdf = await voucher('HDF', 2, {so_ct: run+'HDF'})
+ await approve(hdf, true)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains + 2)
+ const pxc = await voucher('PXC', 2, {so_ct: run+'PXC'})
+ await stepStatus(pxc, '1')
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains)
+ await approve(pxc, false)
+ await approve(hdf, false)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains)
+ const whTransfer = warehouse + '-TR'
+ await query("INSERT INTO dmkho(ma_kho,ten_kho,ma_dvcs,ql_vi_tri_yn,status) VALUES ($1,'Transfer WH','001',false,'1') ON CONFLICT DO NOTHING", [whTransfer])
+ const pxb = await voucher('PXB', 2, {so_ct: run+'PXB', ma_kho: warehouse, ma_khon: whTransfer}, {ma_kho: warehouse, ma_khon: whTransfer})
+ await approve(pxb, true)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains - 2)
+ assert.equal(Number((await api('production/stock-report?warehouse='+whTransfer)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), 2)
+ await approve(pxb, false)
+ assert.equal(Number((await api('production/stock-report?warehouse='+warehouse)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), stockBeforeChains)
+ assert.equal(Number((await api('production/stock-report?warehouse='+whTransfer)).rows.find(x=>x.ma_vt===sku)?.calculated ?? 0), 0)
+ console.log('Return & transfer vouchers approve/unapprove (HDF, PXC, PXB) passed')
+
+ await linkedDraft('PR1','PO1',purchase)
+
+ if(process.env.ITG_MASTER_AUDIT) await (await import('./masterCrudLab.mjs')).auditMasters({query,api,run})
  if(process.env.ITG_LAB_BUILD && process.env.ITG_SCREEN_AUDIT==='1') execFileSync('python3',['scripts/labScreenAudit.py'],{input:JSON.stringify({token,run,trialCalls}),stdio:['pipe','inherit','inherit']})
- if(process.env.ITG_LAB_BUILD) execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token}),stdio:['pipe','inherit','inherit']})
+ if(process.env.ITG_LAB_BUILD) {
+   for(let n=0;n<205;n++) await api('data/dmvt',{ma_vt:'XL'+n,ten_vt:'Kiểm tra '+n,dvt:'PCS',status:'1'},201)
+   const [{count:items}] = await query("SELECT count(*)::int AS count FROM dmvt")
+   execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token,items}),stdio:['pipe','inherit','inherit']})
+ }
  console.log('PASS',run,warehouse,tag.serial)
 } finally {await db.end()}

@@ -175,6 +175,18 @@ function guardGeneric(t) {
     fail(409,'Dùng luồng chứng từ để cập nhật sổ kho.')
 }
 
+// DX2 lịch sử trên 1002 trỏ tới ph81 HDA giao dịch 4. Giữ mã DX2 riêng của Lab.
+export function isDeliveryVoucher(row) {
+  const code = String(row.ma_ct || '').trim()
+  return code === 'DX2' || (code === 'HDA' && String(row.ma_gd).trim() === '4')
+}
+
+async function requireDelivery(client,t,id) {
+  const row = await lockLabHeader(client,t,id)
+  if (!isDeliveryVoucher(row)) fail(404,'Phiếu không thuộc danh sách DX2.')
+  return row
+}
+
 async function lockLabHeader(client,t,id) {
   const where = buildWhereById(t,id)
   const {rows:[row]} = await client.query(`SELECT * FROM ${t.sql} WHERE ${where.sql} FOR UPDATE`,where.params)
@@ -345,6 +357,18 @@ export async function savePgVoucher(pool, getTable, { route, id, fields = {}, li
   try {
     await client.query('BEGIN')
     const header = { ...fields }
+    if (route==='/SO/DX2') {
+      if (id) {
+        const old = await requireDelivery(client,parent,id)
+        if (!isDeliveryVoucher({...old,ma_gd:header.ma_gd ?? old.ma_gd})) fail(409,'Không thể đổi giao dịch ra ngoài DX2.')
+      } else {
+        if (header.ma_gd != null && String(header.ma_gd).trim() !== '' && String(header.ma_gd).trim() !== '4') {
+          fail(400,'Mã giao dịch DX2 phải là 4.')
+        }
+        header.ma_gd = '4'
+        if (header.ma_ct && !isDeliveryVoucher({ ...header, ma_gd: '4' })) fail(400,'Mã chứng từ không thuộc DX2.')
+      }
+    }
     if (labHeader(parent)) {
       if (id && (await lockLabHeader(client,parent,id)).status !== '0') fail(409,'Chỉ sửa phiếu nháp.')
       if (Object.keys(header).some(k=>k.toLowerCase()==='status' && String(header[k])!=='0'))
@@ -516,6 +540,7 @@ export async function approvePgVouchers(pool, getTable, { route, ids = [], appro
     // Serialize inventory changes across documents in the disposable pilot.
     if (lab) await client.query('SELECT pg_advisory_xact_lock(14825,1)')
     for (const id of ids) {
+      if (route==='/SO/DX2') await requireDelivery(client,t,id)
       if (lab) {
         const row = await lockLabHeader(client,t,id)
         if (row.status === nextStatus) continue

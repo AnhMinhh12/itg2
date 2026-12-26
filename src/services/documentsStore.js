@@ -53,14 +53,32 @@ function openDocuments() {
   return database
 }
 
+export async function listFolders() {
+  if (!authToken()) return []
+  return (await apiJson('/api/document-folders')).paths
+}
+
+export async function createFolder(path) {
+  if (!authToken()) throw new Error('Cần đăng nhập để tạo thư mục.')
+  return apiJson('/api/document-folders', {method:'POST',body:JSON.stringify({path})})
+}
+
+async function allDocuments(trashed) {
+  const rows = []
+  let before = ''
+  do {
+    const page = await apiJson('/api/documents?trashed='+trashed+'&before='+encodeURIComponent(before))
+    rows.push(...page.rows)
+    before = page.next
+  } while (before)
+  return rows
+}
+
 export async function listDocuments() {
   if (authToken()) {
-    const [active, trashed] = await Promise.all([
-      apiJson('/api/documents?trashed=false'),
-      apiJson('/api/documents?trashed=true'),
-    ])
-    const rows = [...(active.rows || []), ...(trashed.rows || [])]
+    const rows = (await Promise.all([allDocuments(false),allDocuments(true)])).flat()
     return rows.map(r => ({
+      folder: r.folder || '/',
       id: r.id,
       addedAt: Date.parse(r.created_at) || Date.now(),
       deleted: Boolean(r.trashed),
@@ -87,14 +105,14 @@ async function changeDocuments(operation) {
   })
 }
 
-export async function addDocuments(files) {
+export async function addDocuments(files, folder='/') {
   if (authToken()) {
     for (const file of files) {
       const content_base64 = await fileToBase64(file)
       await apiJson('/api/documents', {
         method: 'POST',
         body: JSON.stringify({
-          folder: '/',
+          folder,
           name: file.name,
           mime_type: file.type || 'application/octet-stream',
           content_base64,
@@ -105,7 +123,7 @@ export async function addDocuments(files) {
   }
   return changeDocuments(store => {
     for (const file of files) {
-      store.add({ id: crypto.randomUUID(), addedAt: Date.now(), file, deleted: false })
+      store.add({ id: crypto.randomUUID(), addedAt: Date.now(), folder, file, deleted: false })
     }
   })
 }

@@ -268,7 +268,12 @@ def report_filters(payload):
                 break
             except ValueError:
                 continue
-    for key in ('cgroup', 'cgroup_yn', 'cnam', 'cma_dvcs'):
+    if re.fullmatch(r'[A-Za-z0-9_-]{1,24}', str(raw.get('cma_kho') or '')):
+        filters['cma_kho'] = str(raw['cma_kho'])
+    for key in ('cgroup','cloai_phieu','cstatus'):
+        if str(raw.get(key)) in ('IQC','IPQC','OQC','*'):
+            filters[key] = raw[key]
+    for key in ('cgroup', 'cgroup_yn', 'cnam', 'cma_dvcs','cloai_phieu','cphan_loai','cempty_yn','cloai_kho','cshow_all_yn','cloai_bc','cstatus','cthang1','cthang2'):
         if re.fullmatch(r'[0-9]{1,4}', str(raw.get(key))):
             filters[key] = str(raw[key])
     return filters
@@ -306,7 +311,7 @@ COMPACT_XHR_JS = """qty => {
 }"""
 
 
-async def fetch_1002_report(ctx, app, route, qty_key):
+async def fetch_1002_report(ctx, app, route, qty_key, *, source_route=None, endpoint=None):
     page = await ctx.new_page()
     await page.add_init_script(f"({COMPACT_XHR_JS})({json.dumps(qty_key)})")
     page.set_default_timeout(25000)
@@ -322,8 +327,10 @@ async def fetch_1002_report(ctx, app, route, qty_key):
         p = urlparse(res.url).path
         if not p.lower().endswith('/getdata') or res.request.method != 'POST':
             return
+        if endpoint and p.lower() != endpoint.lower():
+            return
         try:
-            await page.wait_for_function('path => window.itgReport?.path === path', arg=p, timeout=120000)
+            await page.wait_for_function('path => window.itgReport?.path === path', arg=p, timeout=30000 if endpoint else 120000)
             result = await page.evaluate('window.itgReport')
             metrics = extract_metrics(result['body'], qty_key)
             if metrics:
@@ -345,7 +352,13 @@ async def fetch_1002_report(ctx, app, route, qty_key):
     base_app = 'ERP' if app == 'ERP' else 'MES'
     err = None
     try:
-        await page.goto(f'{BASE_1002}/Solution/{base_app}/#{route}', wait_until='domcontentloaded', timeout=25000)
+        target = source_route or (route[4:] if base_app == 'MES' and route.startswith('/MES/QC/') else route)
+        await page.goto(f'{BASE_1002}/Solution/{base_app}/#{target}', wait_until='domcontentloaded', timeout=35000)
+        if endpoint:
+            await page.wait_for_timeout(3200)
+            if urlparse(page.url).fragment.lower()!=target.lower():
+                await page.goto(f'{BASE_1002}/Solution/{base_app}/#{target}',wait_until='domcontentloaded',timeout=30000)
+                await page.wait_for_timeout(1500)
         btn = page.get_by_role('button', name='Xem báo cáo', exact=True).first
         await btn.wait_for(state='visible', timeout=15000)
         await page.wait_for_timeout(500)
@@ -355,9 +368,11 @@ async def fetch_1002_report(ctx, app, route, qty_key):
         await page.evaluate('delete window.itgReport')
         page.on('response', on_res)
         got_report.clear()
+        if endpoint and urlparse(page.url).fragment.lower() != target.lower():
+            raise ValueError('Màn hình 1002 chuyển hướng')
         await btn.click(timeout=5000)
         try:
-            await asyncio.wait_for(got_report.wait(), timeout=120.0)
+            await asyncio.wait_for(got_report.wait(), timeout=45.0 if endpoint else 120.0)
             await page.wait_for_timeout(600)
         except asyncio.TimeoutError:
             err = 'ReportResponseTimeout'

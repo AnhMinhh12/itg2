@@ -1,0 +1,720 @@
+{
+  "run": "T306709241",
+  "results": [
+    {
+      "route": "/MF/Lists/MfDmFc",
+      "table": "mfdmfc",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMNhomKH",
+      "table": "dmnhkh",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMKhachHang",
+      "table": "dmkh",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMNhanVien",
+      "table": "dmkh",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMThueGTGT",
+      "table": "dmthue",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMThanhToan",
+      "table": "dmtt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMHTTT",
+      "table": "dmhttt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/SO/List/DMBangGia",
+      "table": "dmbanggia",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMNhomNCC",
+      "table": "dmnhkh",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMNCC",
+      "table": "dmkh",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMCP",
+      "table": "dmcp",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMThueNK",
+      "table": "dmthuenk",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMQuocTich",
+      "table": "dmquoctich",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMLoaiCK",
+      "table": "dmloaick",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMGiaMuaKH",
+      "table": "dmgiamua",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/PO/List/DMDKThuongMai",
+      "table": "dmdkthuongmai",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMVatTu",
+      "table": "dmvt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMNhomVT",
+      "table": "dmnhvt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMKhoHang",
+      "table": "dmkho",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMDVT",
+      "table": "dmdvt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMQdDVT",
+      "table": "dmqddvt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMViTri",
+      "table": "dmvitri",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/IN/List/DMLo",
+      "table": "dmlo",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/Handy/PrintQRCode/UpdateTemLog",
+      "table": "intem_log",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/Handy/PrintQRCode/ActivityStamp",
+      "table": "activity_stamps",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/Handy/PrintQRCode/UpdatePallet",
+      "table": "pallet",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/Handy/PrintQRCode/ActivityStampTO2",
+      "table": "activity_stamps_to2",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MF/Lists/MfDmCongDoan",
+      "table": "mflist_operation",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MF/Lists/MfListRouting",
+      "table": "mflist_routing",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MF/Lists/MfBOM",
+      "table": "mfbom",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfListProcessGroup",
+      "table": "mflist_process_group",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfBomBop",
+      "table": "mfbom",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/QC/DMTaiLieuPPAP",
+      "table": "dmtailieuppap",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfListMachine",
+      "table": "mflist_machine",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfListStation",
+      "table": "mflist_station",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfListLineGr",
+      "table": "mflist_line_group",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfListLine",
+      "table": "mflist_line",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/ListDMKhuon",
+      "table": "mfdmkhuon",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/DMDieuKienEp",
+      "table": "dmdieukienep",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/MfListNNDungMay",
+      "table": "dmnndungmay",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/DMNhomNNDungMay",
+      "table": "dmnhnndungmay",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/DMMayDuc",
+      "table": "dmmayduc",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/Lists/DMHoSoKhuon",
+      "table": "dmhosokhuon",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/WO2",
+      "table": "mes_scheduling",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QLT",
+      "table": "phqlt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/ITG/DSTinhTrangMay",
+      "table": "mes_scheduling_output",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/SO/List/QcDmDVDL",
+      "table": "qcdmdvdl",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/SO/List/QcDmChiTieu",
+      "table": "qcdmchitieu",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/QcDmNhChiTieu",
+      "table": "qcdmnhchitieu",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/List/QcDmVt",
+      "table": "qcdmvt",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/QcDmLoi",
+      "table": "dmloi",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/DMTaiLieuAPQP",
+      "table": "dmtailieuapqp",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/QcDmNhLoi",
+      "table": "dmnhloi",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/DMChiPhi",
+      "table": "dmcp",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    },
+    {
+      "route": "/MES/QC/DMDungCuDo",
+      "table": "dmdungcudo",
+      "steps": [
+        "thêm",
+        "trùng",
+        "sửa",
+        "xóa"
+      ],
+      "visible": true,
+      "updated": true,
+      "removed": true
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "route": "/MES/QC/Report/QcBkIQCIPQC",
+    "path": "/QCAPI/api/Reports/QcBkIQCIPQCAPI/GetData",
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cloai_phieu": "0"
+    },
+    "error": null,
+    "total1002": 3658,
+    "http": 200,
+    "totalItg2": 18380
+  },
+  {
+    "route": "/MES/QC/Report/BKCTQCDmvt",
+    "path": "/QCAPI/api/Reports/BKCTQCDmvtAPI/GetData",
+    "filters": {
+      "cphan_loai": "1"
+    },
+    "error": null,
+    "total1002": 37668,
+    "http": 200,
+    "totalItg2": 37641
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTHLoiNVL",
+    "path": "/QCAPI/api/Reports/QcBcTHLoiNVLAPI/GetData",
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error": null,
+    "total1002": 60,
+    "http": 200,
+    "totalItg2": 60
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoKho",
+    "path": "/INAPI/api/Reports/TonTheoKhoAPI/GetData",
+    "filters": {
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error": null,
+    "total1002": 6630,
+    "http": 200,
+    "totalItg2": 15710
+  },
+  {
+    "route": "/IN/Report/INBCViTriKhoTrong",
+    "path": "/INAPI/api/Reports/INBCViTriKhoTrongAPI/GetData",
+    "filters": {
+      "cempty_yn": "1"
+    },
+    "error": null,
+    "total1002": 3347,
+    "http": 200,
+    "totalItg2": 12525
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTLLoiNVL",
+    "path": "",
+    "filters": {},
+    "error": "TimeoutError",
+    "total1002": null
+  },
+  {
+    "route": "/PO/Report/POBCLSGia",
+    "path": "",
+    "filters": {},
+    "error": "TimeoutError",
+    "total1002": null
+  },
+  {
+    "route": "/IN/Report/INBCTonLoTheoViTriDemo",
+    "path": "/INAPI/api/Reports/TonLoTheoViTriDemoAPI/GetData",
+    "filters": {
+      "dto": "2026-12-20",
+      "time_to": "23:59:00",
+      "cma_kho": "KHOTP00",
+      "cstatus": "*",
+      "cloai_kho": "0"
+    },
+    "error": null,
+    "total1002": 1766,
+    "http": 200,
+    "totalItg2": 7270
+  },
+  {
+    "route": "/MES/Reports/BCTKHSX",
+    "path": "",
+    "filters": {},
+    "error": "TimeoutError",
+    "total1002": null
+  }
+]

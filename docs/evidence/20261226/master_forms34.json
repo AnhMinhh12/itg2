@@ -1,0 +1,396 @@
+{
+  "total": 55,
+  "withAdd": 49,
+  "modalOpened": 49,
+  "zeroErrors": 55,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "badReqs": [],
+  "items": [
+    {
+      "route": "/MF/Lists/MfDmFc",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 9,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMNhomKH",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMKhachHang",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 22,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMNhanVien",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 22,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMThueGTGT",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMThanhToan",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMHTTT",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/SO/List/DMBangGia",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 14,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMNhomNCC",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMNCC",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 22,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMCP",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 7,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMThueNK",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 6,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMQuocTich",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 4,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMLoaiCK",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 4,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMGiaMuaKH",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 6,
+      "newErrors": 0
+    },
+    {
+      "route": "/PO/List/DMDKThuongMai",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 4,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMVatTu",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 23,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMNhomVT",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMKhoHang",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 10,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMDVT",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 4,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMQdDVT",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMViTri",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 9,
+      "newErrors": 0
+    },
+    {
+      "route": "/IN/List/DMLo",
+      "hasAdd": false,
+      "modalOpened": false,
+      "inputs": 0,
+      "newErrors": 0
+    },
+    {
+      "route": "/Handy/PrintQRCode/UpdateTemLog",
+      "hasAdd": false,
+      "modalOpened": false,
+      "inputs": 0,
+      "newErrors": 0
+    },
+    {
+      "route": "/Handy/PrintQRCode/ActivityStamp",
+      "hasAdd": false,
+      "modalOpened": false,
+      "inputs": 0,
+      "newErrors": 0
+    },
+    {
+      "route": "/Handy/PrintQRCode/UpdatePallet",
+      "hasAdd": false,
+      "modalOpened": false,
+      "inputs": 0,
+      "newErrors": 0
+    },
+    {
+      "route": "/Handy/PrintQRCode/ActivityStampTO2",
+      "hasAdd": false,
+      "modalOpened": false,
+      "inputs": 0,
+      "newErrors": 0
+    },
+    {
+      "route": "/MF/Lists/MfDmCongDoan",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 9,
+      "newErrors": 0
+    },
+    {
+      "route": "/MF/Lists/MfListRouting",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/MF/Lists/MfBOM",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 15,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfListProcessGroup",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfBomBop",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 6,
+      "newErrors": 0
+    },
+    {
+      "route": "/QC/DMTaiLieuPPAP",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 9,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfListMachine",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 10,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfListStation",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfListLineGr",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 6,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfListLine",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 12,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/ListDMKhuon",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 6,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/DMDieuKienEp",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 11,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/MfListNNDungMay",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 6,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/DMNhomNNDungMay",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/DMMayDuc",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 10,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/Lists/DMHoSoKhuon",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 15,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/WO2",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 8,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QLT",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 9,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/ITG/DSTinhTrangMay",
+      "hasAdd": false,
+      "modalOpened": false,
+      "inputs": 0,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/SO/List/QcDmDVDL",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 4,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/SO/List/QcDmChiTieu",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 15,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/QcDmNhChiTieu",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/List/QcDmVt",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 7,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/QcDmLoi",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 7,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/DMTaiLieuAPQP",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 9,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/QcDmNhLoi",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/DMChiPhi",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 7,
+      "newErrors": 0
+    },
+    {
+      "route": "/MES/QC/DMDungCuDo",
+      "hasAdd": true,
+      "modalOpened": true,
+      "inputs": 5,
+      "newErrors": 0
+    }
+  ]
+}

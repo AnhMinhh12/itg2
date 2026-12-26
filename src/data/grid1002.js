@@ -1,5 +1,6 @@
 // IT.ERP · 1002 · 24/12/2026. Default visible captions, keyed by field.
 export const gridOverrides = {
+  "/MF/Lists/MfBOM": {labels: {ghi_chu: "Nội dung update"}},
   "/MF/Lists/MfDmFc": {"labels": {"ma_kh": "Mã khách hàng"}},
   "/SO/SQ1": {"labels": {"ma_kh": "Mã khách hàng"}, "order": ["statusname", "ngay_ct", "so_ct", "ma_gd", "ma_kh", "ten_gd", "ten_kh", "dia_chi", "ong_ba", "dien_thoai", "dien_giai", "ma_nt", "ty_gia"]},
   "/SO/SO1": {"labels": {"so_po": "Số PO KH", "ma_kh": "Mã khách hàng", "ten_kh": "Tên khách hàng"}},
@@ -149,6 +150,10 @@ export function gridColumnsFor(route, columns) {
   // The source renders frozen prefixes twice in the DOM. Pin the same fields once.
 
   const result = columns.map(c => spec.labels[c.key] ? {...c, label:spec.labels[c.key]} : c)
+  if (route === '/MF/Lists/MfBOM' && !result.some(c => c.key === 'ghi_chu')) {
+    const version = result.findIndex(c => c.key === 'bom_version')
+    result.splice(version < 0 ? result.length : version + 1, 0, {key: 'ghi_chu', label: spec.labels.ghi_chu, width: 220})
+  }
   if (spec.order && result.every(c => spec.order.includes(c.key))) {
     result.sort((a,b) => spec.order.indexOf(a.key) - spec.order.indexOf(b.key))
   }

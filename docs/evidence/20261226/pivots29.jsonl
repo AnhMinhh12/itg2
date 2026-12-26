@@ -1,0 +1,7 @@
+{"route":"/MES/Reports/BCTKHSX","total":8,"rows":8,"cells":64,"columns":9,"grid":"BCTKHSX","fn":"mesbctkhsx"}
+{"route":"/IN/Report/INBCTonLoTheoViTriDemo","total":1766,"rows":13914,"details":7270,"columns":10,"grid":"INBCTonLoTheoKho","fn":"inbctonlotheovitridemo"}
+{"route":"/PO/Report/POBCLSGia","total":537,"rows":537,"cells":8880,"columns":38,"grid":"POBCLSGia","fn":"pobclsgia"}
+{"route":"/IN/Report/InBCTonTheoKho","total":6629,"rows":6629,"cells":15330,"columns":36,"grid":"InBCTonTheoKho1","fn":"inbctontheokho_hatest"}
+{"route":"/MES/QC/Report/QcBkIQCIPQC","total":3676,"rows":3676,"cells":18380,"columns":29,"grid":"QcBkIQCIPQC4","fn":"qcbkiqcipqc"}
+{"route":"/IN/Report/INBCViTriKhoTrong","total":3356,"rows":3356,"columns":3,"grid":"INBCViTriKhoTrong","fn":"inbcvitrikhotrong"}
+{"route":"/MES/QC/Report/BKCTQCDmvt","total":37641,"rows":37641,"columns":22,"grid":"BKCTQCDmvt","fn":"bkctqcdmvt"}

@@ -1,0 +1,31 @@
+{"route":"/SO/Report/SOBCPTThoiGian","fn":"sobcptthoigian","total":0,"rows":0,"ms":68}
+{"route":"/PO/Report/POBKHoaDon","fn":"pobkhoadon","total":0,"rows":0,"ms":31}
+{"route":"/IN/Report/INBKKiemKe","fn":"inbkkiemke","total":0,"rows":0,"ms":57}
+{"route":"/IN/Report/InBCTonTheoLo","fn":"inbctontheolo","total":0,"rows":0,"ms":51}
+{"route":"/IN/Report/InBCTonTheoVitri","fn":"inbctontheovitri","total":0,"rows":0,"ms":1977}
+{"route":"/IN/Report/INBCTonKhoTheoSoKhuon","fn":"inbctonkhotheosokhuon","total":0,"rows":0,"ms":31}
+{"route":"/MES/Report/MESBCThuKhuon","fn":"mesbcthukhuon","total":0,"rows":0,"ms":64}
+{"route":"/MES/Report/MESBCTTSPTHSK","fn":"mesbcttspthsk","total":0,"rows":0,"ms":19}
+{"route":"/MES/Report/MESBKDKep","fn":"mesbkdkep","total":4,"rows":0,"ms":195}
+{"route":"/MES/Report/MESBCSoShotBatThuong","total":0,"rows":0,"ms":196}
+{"route":"/MES/Report/MESBKPhanBoTGDung","err":"Truy vấn bị hủy hoặc quá thời gian chờ. (57014)","status":504,"ms":61040}
+{"route":"/MES/Report/MESBKNGLinhKien","err":"Lỗi chạy báo cáo. (22001)","status":422,"ms":2505}
+{"route":"/MES/QC/Reports/QCBCLPSTPYC","fn":"qcbclpstpyc","total":0,"rows":0,"ms":22}
+{"route":"/MES/QC/Reports/QCBCTKCDXL","fn":"qcbctkcdxl","total":1,"rows":1,"ms":11}
+{"route":"/MES/QC/Reports/QCBCTCHH","fn":"qcbctchh","total":1,"rows":1,"ms":14}
+{"route":"/MES/QC/Report/QcBcTLLoiTP","fn":"qcbctlloitp","total":2066,"rows":5,"ms":110}
+{"route":"/MES/QC/Reports/QCBCTHSLMLSPTT","fn":"qcbcthslmlsptt","total":0,"rows":0,"ms":10}
+{"route":"/MES/QC/Report/QcBcTHLoiTP","fn":"qcbcthloitp","total":1,"rows":1,"ms":8}
+{"route":"/MES/QC/Report/QcBkctloi","fn":"qcbkctloi","total":0,"rows":0,"ms":14}
+{"route":"/MES/QC/Report/QCBKTemTheoPhieuTCHH","fn":"qcbktemtheophieutchh","total":331,"rows":5,"ms":14}
+{"route":"/MES/Report/MESBKDKep","fn":"mesbkdkep","total":5,"rows":5,"ms":179}
+{"route":"/MES/Report/MESBKPhanBoTGDung","fn":"mesbkphanbotgdung","total":0,"rows":0,"ms":4172}
+{"route":"/MES/Report/MESBKNGLinhKien","err":"Lỗi chạy báo cáo. (22001)","status":422,"ms":2726}
+{"route":"/MES/QC/Reports/QCBCLPSTPYC","fn":"qcbclpstpyc","total":0,"rows":0,"ms":19}
+{"route":"/MES/QC/Reports/QCBCTKCDXL","fn":"qcbctkcdxl","total":1,"rows":1,"ms":15}
+{"route":"/MES/QC/Reports/QCBCTCHH","fn":"qcbctchh","total":1,"rows":1,"ms":22}
+{"route":"/MES/QC/Report/QcBcTLLoiTP","fn":"qcbctlloitp","total":2066,"rows":5,"ms":102}
+{"route":"/MES/QC/Reports/QCBCTHSLMLSPTT","fn":"qcbcthslmlsptt","total":0,"rows":0,"ms":9}
+{"route":"/MES/QC/Report/QcBcTHLoiTP","fn":"qcbcthloitp","total":1,"rows":1,"ms":8}
+{"route":"/MES/QC/Report/QcBkctloi","fn":"qcbkctloi","total":0,"rows":0,"ms":13}
+{"route":"/MES/QC/Report/QCBKTemTheoPhieuTCHH","fn":"qcbktemtheophieutchh","total":331,"rows":5,"ms":10}

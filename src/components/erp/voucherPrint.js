@@ -93,15 +93,14 @@ function esc(str) {
 
 function fmtDateParts(raw) {
   if (!raw) {
-    const d = new Date()
-    return { day: String(d.getDate()).padStart(2, '0'), month: String(d.getMonth() + 1).padStart(2, '0'), year: d.getFullYear() }
+    return { day: '...', month: '...', year: '....' }
   }
   const s = String(raw).includes('T') ? businessDate(raw) : String(raw).trim()
   const vn = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/)
   if (vn) return { day: vn[1].padStart(2, '0'), month: vn[2].padStart(2, '0'), year: vn[3] }
   const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/)
   if (iso) return { day: iso[3], month: iso[2], year: iso[1] }
-  return { day: '...', month: '...', year: '2026' }
+  return { day: '...', month: '...', year: '....' }
 }
 
 export function printVoucherDocument({ view, fields = {}, visible = [], rows = [], totals = {} }) {
@@ -225,7 +224,7 @@ export function printVoucherDocument({ view, fields = {}, visible = [], rows = [
 
   <div class="summary">
     <table>
-      <tr><td>Tổng số lượng:</td><td class="val">${Number(totals.qty || 0).toLocaleString('vi-VN',{maximumFractionDigits:5})}</td></tr>
+      ${totals.qty == null ? '' : '<tr><td>Tổng số lượng:</td><td class="val qty">'+Number(totals.qty).toLocaleString('vi-VN',{maximumFractionDigits:5})+'</td></tr>'}
       ${totals.amount ? `<tr><td>Cộng tiền hàng:</td><td class="val">${Number(totals.amount).toLocaleString('vi-VN',{maximumFractionDigits:5})} ${esc(currency)}</td></tr>` : ''}
       ${totals.discount ? `<tr><td>Chiết khấu:</td><td class="val">${Number(totals.discount).toLocaleString('vi-VN',{maximumFractionDigits:5})} ${esc(currency)}</td></tr>` : ''}
       ${totals.duty ? `<tr><td>Thuế nhập khẩu:</td><td class="val">${Number(totals.duty).toLocaleString('vi-VN',{maximumFractionDigits:5})} ${esc(currency)}</td></tr>` : ''}

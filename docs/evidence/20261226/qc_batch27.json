@@ -1,0 +1,61 @@
+[
+  {
+    "app": "MES",
+    "title": "Báo cáo tỷ lệ lỗi nguyên vật liệu",
+    "route": "/MES/QC/Report/QcBcTLLoiNVL",
+    "verdict": "NO_1002",
+    "http1002": 0,
+    "total1002": null,
+    "httpItg2": 200,
+    "totalItg2": 2547,
+    "pgFn": "qcbctlloinvl",
+    "filters1002": {},
+    "error1002": "ReportResponseTimeout"
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo tổng hợp lỗi nguyên vật liệu",
+    "route": "/MES/QC/Report/QcBcTHLoiNVL",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 60,
+    "httpItg2": 200,
+    "totalItg2": 60,
+    "pgFn": "qcbcthloinvl",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê phiếu IQC, IPQC",
+    "route": "/MES/QC/Report/QcBkIQCIPQC",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 3658,
+    "httpItg2": 200,
+    "totalItg2": 18380,
+    "pgFn": "qcbkiqcipqc",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê chi tiết bài kiểm tra theo mã hàng",
+    "route": "/MES/QC/Report/BKCTQCDmvt",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 37668,
+    "httpItg2": 200,
+    "totalItg2": 15162,
+    "pgFn": "bkctqcdmvt",
+    "filters1002": {},
+    "error1002": ""
+  }
+]

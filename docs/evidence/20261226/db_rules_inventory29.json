@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-27T01:20:00+07:00",
+  "schema": "public",
+  "summary": {
+    "triggersCount": 87,
+    "uniqueConstraintsCount": 41,
+    "checkConstraintsCount": 0,
+    "foreignKeyConstraintsCount": 0,
+    "singleArgFunctionsTotal": 791,
+    "functionsCallingSysGetRoleRecord": 107,
+    "reportsCallingSysGetRoleRecordWithoutCmaDvcs": [
+      "inbctonkhotheochithi",
+      "mfthncsx",
+      "sobklenhgiaohang"
+    ],
+    "keyValidationFunctions": [
+      "so1check_exist_in_process",
+      "po1check_exist_in_process",
+      "check_exists_activity_stamps",
+      "sys_checkduplvouchernumber",
+      "sys_check_lockdata",
+      "sys_checkbeforesave_inventory_in",
+      "sys_checkbeforesave_inventory_in2",
+      "sys_checkbeforesave_inventory_out",
+      "sys_checkbeforesave_inventory_out2",
+      "sys_checkserial_duplicate"
+    ]
+  },
+  "rbacUserInfoGap": {
+    "pgLocalHardcodedUserId": "1",
+    "userinfoSelectAsItg2App": "permission denied for table userinfo",
+    "sysGetRoleRecordBehavior": {
+      "user_id=1": "is_super=1 -> empty filter (no branch/warehouse restriction)",
+      "user_id=2": "is_super=0 -> restricted to ma_dvcs='001' and 46 warehouses",
+      "user_id=3": "not found in public.userinfo -> AND FALSE"
+    },
+    "itg2AppUsers": [
+      {"id": 1, "username": "IT.ERP", "role": "ADMIN", "ma_dvcs": "001"},
+      {"id": 2, "username": "QC.USER", "role": "QC", "ma_dvcs": "001"},
+      {"id": 3, "username": "SX.USER", "role": "OPERATOR", "ma_dvcs": "001"}
+    ]
+  }
+}

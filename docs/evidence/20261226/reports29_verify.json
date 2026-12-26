@@ -1,0 +1,101 @@
+{
+  "verifiedAt": "2026-12-27T01:15:00+07:00",
+  "snapshotUtc": "2026-12-23T08:02:37.554Z",
+  "reports": [
+    {
+      "route": "/IN/Report/InBCTonTheoKho",
+      "fnItg2": "inbctontheokho_hatest",
+      "filters": {"dto": "2026-12-20", "cma_dvcs": "001", "cstatus": "*"},
+      "rows1002": 6630,
+      "items1002": 6629,
+      "totalQty1002": 14787066.47,
+      "itemsItg2": 6629,
+      "hasSummaryRowItg2": true,
+      "totalQtyItg2": 14787066.47,
+      "verdict": "MATCH_100_PERCENT",
+      "note": "Fixed alias inbctontheokho -> inbctontheokho_hatest (old fn truncated 2026-12-20 at 06:00:00 via HH:MI:SS, missing 310497.70) and moved readPivot before PG query so SQL limit/offset does not truncate pre-pivot rows."
+    },
+    {
+      "route": "/IN/Report/INBCTonLoTheoViTriDemo",
+      "fnItg2": "inbctonlotheovitridemo",
+      "filters": {"dto": "2026-12-20", "time_to": "23:59:00", "cma_kho": "KHOTP00", "cstatus": "*", "cloai_kho": "0"},
+      "levels1002": {"1": {"cnt": 1766, "sum_ton13": 4445377.0}, "3": {"cnt": 4878, "sum_ton13": 4445377.0}, "5": {"cnt": 7270, "sum_ton13": 4445377.0}},
+      "levelsItg2": {"1": {"cnt": 1766, "sum_ton13": 4445377.0}, "3": {"cnt": 4878, "sum_ton13": 4445377.0}, "5": {"cnt": 7270, "sum_ton13": 4445377.0}},
+      "verdict": "MATCH_100_PERCENT"
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTHLoiNVL",
+      "fnItg2": "qcbcthloinvl",
+      "filters": {"dfrom": "2026-12-01", "dto": "2026-12-20", "cma_dvcs": "001"},
+      "rows1002": 60,
+      "sumLanLoi1002": 67,
+      "rowsItg2": 60,
+      "sumLanLoiItg2": 67,
+      "verdict": "MATCH_100_PERCENT"
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTLLoiNVL",
+      "fnItg2": "qcbctlloinvl",
+      "filtersWindow": {"dfrom": "2026-12-01", "dto": "2026-12-20", "cma_dvcs": "001"},
+      "http1002Window": 500,
+      "rowsItg2Window": 2547,
+      "filtersDay": {"dfrom": "2026-12-01", "dto": "2026-12-01", "cma_dvcs": "001"},
+      "day1002": {"http": 200, "cnt": 277, "sum_loi": 58, "sum_tong": 277, "sum_tile": 5800.0},
+      "dayItg2": {"http": 200, "cnt": 277, "sum_loi": 58, "sum_tong": 277, "sum_tile": 5800.0},
+      "verdict": "MATCH_100_PERCENT_ON_1DAY_1002_500_ON_20DAYS"
+    },
+    {
+      "route": "/MES/Reports/BCTKHSX",
+      "fnItg2": "mesbctkhsx",
+      "filters": {"dto": "2026-12-20", "time_to": "00:00:00"},
+      "rows1002": 8,
+      "rowsItg2": 8,
+      "matchedHistoricalCells": "56/56 (T9, T10, T11, tuần 48-51)",
+      "t12DeltaReason": "mesbctkhsx aggregates full December month; 1002 includes Dec 23-27 production after snapshot (21449172 vs 18554045).",
+      "verdict": "MATCH_HISTORICAL_CELLS_100_PERCENT"
+    },
+    {
+      "route": "/PO/Report/POBCLSGia",
+      "fnItg2": "pobclsgia",
+      "filters": {"dfrom": "2026-12-01", "dto": "2026-12-20"},
+      "rows1002": 592,
+      "groups1002": 95,
+      "items1002": 497,
+      "rowsItg2": 537,
+      "groupsItg2": 93,
+      "itemsItg2": 444,
+      "cellsItg2": 8880,
+      "verdict": "STRUCTURE_FIXED_POST_SNAPSHOT_BACKDATED_PRICES",
+      "note": "Fixed pgReportPivot.js to preserve sysorder=1,systotal=1 supplier group rows without emitting bogus 01/01/1900 column. Remaining 55-row delta (2 suppliers, 53 items) is backdated dmgiamuact entries added after 2026-12-23 snapshot."
+    },
+    {
+      "route": "/MES/QC/Report/QcBkIQCIPQC",
+      "fnItg2": "qcbkiqcipqc",
+      "filters": {"dfrom": "2026-12-01", "dto": "2026-12-20", "cloai_phieu": "0"},
+      "rawCells": 18380,
+      "rows1002": 3658,
+      "rowsItg2": 3676,
+      "distinctXdimsSql": 3658,
+      "verdict": "SAME_SOURCE_CELLS_1002_COLLAPSES_18_DUP_XDIMS",
+      "note": "Exact same 18,380 raw cells. SQL confirms COUNT(DISTINCT xdimension_yn cols)=3,658; 1002 collapses 18 lines across 9 duplicate-xdim groups because so_ct/ma_chi_tieu/stt are not in xdimension_yn. ITG2 preserves all 3,676 lines."
+    },
+    {
+      "route": "/IN/Report/INBCViTriKhoTrong",
+      "fnItg2": "inbcvitrikhotrong",
+      "filters": {"cma_kho": "KHOTP00", "cempty_yn": "1"},
+      "rows1002": 3347,
+      "rowsItg2": 3356,
+      "verdict": "CURRENT_DATE_POST_SNAPSHOT_DELTA",
+      "note": "PL/pgSQL filters ct70bsp.ngay_ct <= current_date with no date parameter."
+    },
+    {
+      "route": "/MES/QC/Report/BKCTQCDmvt",
+      "fnItg2": "bkctqcdmvt",
+      "filters": {"cphan_loai": "1"},
+      "rows1002": 37668,
+      "rowsItg2": 37641,
+      "verdict": "MASTER_LIST_POST_SNAPSHOT_DELTA",
+      "note": "PL/pgSQL has no date filter (-- _dfrom/-- _dto); 27 QC spec rows added after 2026-12-23 snapshot."
+    }
+  ]
+}

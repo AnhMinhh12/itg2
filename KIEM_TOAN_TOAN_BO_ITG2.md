@@ -1,6 +1,6 @@
 # Kiểm toán toàn bộ 200 màn hình ERP/MES ITG2 · 26/12/2026
 
-- **Cập nhật lần cuối:** `2026-12-27 00:11:12`
+- **Cập nhật lần cuối:** `2026-12-27 01:56:35`
 - **Mốc snapshot DB (`itg2_app.snapshot_meta`):** `2026-12-23T08:02:37.554Z` (15:02:37 ngày 23/12/2026 giờ VN)
 - **File ma trận chi tiết:** [MA_TRAN_200_MAN_HINH.xlsx](MA_TRAN_200_MAN_HINH.xlsx)
 - **Nguyên tắc:** Không tính `UNVERIFIED` hoặc `BLOCKED` là `PASS`. Không dùng số liệu cảm tính 85–90% trước đây.
@@ -169,4 +169,58 @@
 - **Phát hiện:** 4/4 báo cáo MES khớp chính xác 100% số dòng với 1002 (MESBKDongThung=597.826, MESBKTDCavity=7.195, MESBKBoSungShot=2.375, MESBKCTBoShot=1.806); 4 báo cáo QCAPI chưa bắt được response đối chứng tự động từ 1002.
 - **Đã sửa:** Cập nhật kết quả đối chiếu dữ liệu vào ma trận kiểm toán (nâng mốc kiểm tra dữ liệu lên 49/200).
 - **Kiểm thử lại:** Lưu bằng chứng tại docs/evidence/20261226/extra_reports_batch24.json.
+
+### Đợt 25: Rà soát khóa dòng chỉ thị lô và kiểm thử kế thừa trong mã nguồn (2026-12-27)
+- **Phạm vi:** /SO/ChiThiLoXuat, SQ1 → SO1 → TO2 → HDA, PR0 → PO1 → YCN và PO1 → PR1
+- **Phát hiện:** DATABASE_INVENTORY.md ghi khóa ct96lo (stt_rec, ln_item, ln). Mã cũ dùng ln_ct96 và cộng chung các dòng trùng mã vật tư. Có cả hai hàm post_to2(varchar) và post_to2(json). PR1 trên UI đang tham chiếu PO1, cần đối chiếu YCN → PR1 với 1002.
+- **Đã sửa:** Dùng ln_item khi đọc và ghi, khóa đầu phiếu, đối chiếu đơn vị, kho, vật tư và số lượng còn lại theo dòng. Xóa gợi ý FIFO cũ khi tải lại. Giữ post_to2(varchar). Thêm ca Lab lưu lô, rollback, vượt số lượng và kiểm tra khóa nguồn của chứng từ nháp.
+- **Kiểm thử lại:** Node kiểm tra cú pháp đạt, Vite build đạt, Python đối chiếu báo cáo đạt 8/8. Docker từ chối truy cập, chưa chạy được Lab. CDP 19344 và UAT 4173 không kết nối được. Cần xác nhận ln_item từ FIFO, kiểm tra hai dòng cùng mã, chạy Lab và đối chiếu UI trước nghiệm thu. Chưa triển khai, giữ nguyên trạng thái 200 màn hình.
+
+### Đợt 26: Kiểm chứng FIFO và kế thừa chứng từ trong Lab (2026-12-27)
+- **Phạm vi:** ChiThiLoXuat, SQ1 → SO1 → TO2 → HDA, PR0 → PO1 → YCN → PR1, PO1 → PR1
+- **Phát hiện:** Đính chính đợt 25. Hàm so_chithiloxuat_getdata trả ln_ct96 AS ln_item. Chỉ 61.127/3.498.567 dòng ct96lo có hai khóa bằng nhau. Trong 106.691 dòng ct77, có 106.110 dòng mang khóa YCN, 105.337 dòng có cả PO1 và YCN. Trong 105.318 dòng có PO1 nối được với YCN theo khóa dòng, 104.740 khớp cả bộ khóa PO1. Cần rà 578 dòng khác biệt trước khi kết luận quy tắc chung.
+- **Đã sửa:** Dùng ln_ct96 để liên kết dòng giao, chuẩn hóa khoảng trắng mã phiếu. Thêm nguồn YCN bên cạnh PO1 cho PR1. Khi lấy từ YCN, sao chép cặp khóa PO1 nếu có trên dòng nguồn. Chưa xác định quy tắc sinh ln_item riêng cho mọi trường hợp lịch sử. Chỉ thử ghi Lab.
+- **Kiểm thử lại:** T305824134 đạt. scripts/voucherTrial.mjs kiểm tra FIFO, hai dòng cùng mã, lưu, rollback, vượt số lượng, đọc lại khi hai khóa khác nhau và đối chiếu khóa nháp qua API/SQL. scripts/voucherStockUI.py kiểm tra Chromium kéo một dòng YCN vào PR1. npm test, Vite build, Python 8/8 đạt. CDP 1002 vào Dashboard, chưa xác minh form PR1 gốc. Chưa triển khai 4173, giữ PARTIAL.
+
+### Đợt 27: CRUD danh mục, cây tài liệu, cột BOM và lọc đơn vị (2026-12-27)
+- **Phạm vi:** 55 mục loại list và /Document
+- **Phát hiện:** Lượt đầu 45/55. Thiếu quyền trigger, kiểu ngày dạng domain và khóa duy nhất WO2. Không có FK khai báo giữa bảng nghiệp vụ public. Không suy ra kiểm tra đủ ràng buộc từ việc chặn trùng. Màn trạng thái máy dùng machines/latest, chỉ thử ghi bảng nguồn trong Lab.
+- **Đã sửa:** Dùng khóa duy nhất so_ct của mes_scheduling, nhận kiểu cơ sở domain, phản hồi 409 khi trùng, lọc đơn vị theo phiên cho API dùng chung. Bổ sung cột ghi_chu dựa vào batch7/compare.json. Lưu cây thư mục theo đơn vị trong itg2_app.document_folders, phân trang tệp, đồng bộ giới hạn tải lên 5 MiB. Chưa triển khai UAT.
+- **Kiểm thử lại:** T306709241 đạt 55/55 ở mức API và SQL, Chromium kiểm tra BOM và thư mục. Chưa xác minh 55 form thủ công, toàn bộ ràng buộc và phân quyền thao tác. Xem docs/evidence/20261226/master_crud27.json và ISS-013/014.
+
+### Đợt 29: Đối chiếu 9 báo cáo xoay/lệch 1002↔ITG2 và sửa InBCTonTheoKho, POBCLSGia (2026-12-27)
+- **Phạm vi:** QcBcTLLoiNVL, InBCTonTheoKho, POBCLSGia, QcBkIQCIPQC, BCTKHSX, INBCTonLoTheoViTriDemo, QcBcTHLoiNVL, INBCViTriKhoTrong, BKCTQCDmvt
+- **Phát hiện:** Phát hiện 3 nguyên nhân thực: (1) public.inbctontheokho cắt ct70 tại 06:00:00 (HH:MI:SS) thiếu 310.497,70 so với 1002; hàm chuẩn 1002 dùng là inbctontheokho_hatest (khớp 100% 6.629 VT + 1 tổng = 6.630 và 14.787.066,47); (2) pgLocal.js gọi readPivot sau khi chạy SQL nên trang 2 truyền limit/offset vào hàm SQL trước pivot; (3) pgReportPivot.js bỏ qua 93 dòng nhóm NCC sysorder=1,systotal=1 của POBCLSGia. Ngoài ra chứng minh QcBcTLLoiNVL 1002 lỗi HTTP 500 trên kỳ 20 ngày nhưng khớp 100% trên kỳ 01/12/2026 (277 dòng, loi=58, tong=277, tile=5800); INBCTonLoTheoViTriDemo khớp 100% cả 3 cấp (1.766/4.878/7.270, ton13=4.445.377); QcBcTHLoiNVL khớp 100% (60 dòng, 67 lần lỗi); BCTKHSX khớp 100% 56/56 ô 7 kỳ lịch sử (T9–T11, tuần 48–51), chỉ T12 chênh do dữ liệu sau snapshot 23/12; QcBkIQCIPQC cùng 18.380 ô nguồn nhưng 1002 gộp đè 18 dòng trùng do xdimension_yn thiếu so_ct/ma_chi_tieu/stt; INBCViTriKhoTrong (ngay_ct<=current_date) và BKCTQCDmvt (không lọc ngày) chỉ chênh sau snapshot.
+- **Đã sửa:** Ánh xạ inbctontheokho -> inbctontheokho_hatest và đưa readPivot lên trước khi tạo limit/offset SQL trong backend/src/pgLocal.js; giữ dòng nhóm NCC sysorder=1,systotal=1 (không tạo cột giả 01/01/1900) cho POBCLSGia trong backend/src/pgReportPivot.js; bổ sung unit test trong scripts/testPivotReports.mjs. Chưa triển khai lên 4173.
+- **Kiểm thử lại:** node scripts/testPivotReports.mjs đạt; unittest scripts.test_compare_reports 8/8 đạt; scripts/checkPivotReports.mjs chạy container read-only nối erp_full/itg2_app đạt cả 7/7 báo cáo (kể cả kiểm trang 2 === exportAll). Bằng chứng: docs/evidence/20261226/reports29_verify.json, docs/evidence/20261226/pivots29.jsonl.
+
+### Đợt 30: Kiểm toán RBAC user_id/userinfo, 20 báo cáo 0 dòng và kiểm kê trigger/ràng buộc DB (2026-12-27)
+- **Phạm vi:** RBAC payload báo cáo (pgLocal.js/sys_getrolerecord), 20 báo cáo 0 dòng trên kỳ 2025–2026, kiểm kê trigger/ràng buộc public
+- **Phát hiện:** RBAC: pgLocal.js đang truyền cứng user_id='1' (is_super=1 trong public.userinfo) nên sys_getrolerecord trả rỗng cho mọi user; itg2_app không có quyền SELECT trên public.userinfo và id của itg2_app.users không khớp userinfo.user_id (id=3 SX.USER -> AND FALSE); có 3 hàm báo cáo (inbctonkhotheochithi, mfthncsx, sobklenhgiaohang) gọi sys_getrolerecord nhưng không lọc cma_dvcs (ISS-017). Báo cáo 0 dòng (2025-01-01..2026-12-20): phát hiện 6 báo cáo có dữ liệu thật (QcBcTLLoiTP=2.066, QCBKTemTheoPhieuTCHH=331, MESBKDKep=5, QCBCTKCDXL=1, QCBCTCHH=1, QcBcTHLoiTP=1); phát hiện lỗi pgLocal.js lọc mất toàn bộ dòng của MESBKDKep vì mọi dòng đều có systotal=1; phát hiện MESBKNGLinhKien lỗi SQLSTATE 22001 trên dữ liệu lịch sử 2025–2026 (ISS-018). Kiểm kê DB public: 87 trigger, 41 UNIQUE, 0 CHECK, 0 FK, 10 hàm kiểm tra nghiệp vụ gốc (so1/po1check_exist_in_process, sys_checkbeforesave_inventory_*, sys_checkduplvouchernumber, sys_check_lockdata...).
+- **Đã sửa:** Sửa pgLocal.js thêm chốt hasOnlyTotalFlag để không bỏ trống bảng khi mọi dòng báo cáo đều đặt systotal=1 (MESBKDKep từ 0 dòng -> 5/5 dòng). Ghi nhận ISS-017 (RBAC user_id/userinfo) và ISS-018 (MESBKNGLinhKien 22001) làm đầu mục chốt trước triển khai. Chưa triển khai lên 4173.
+- **Kiểm thử lại:** MESBKDKep trả 5/5 dòng trên kỳ 2025–2026 qua container read-only erp_full/itg2_app; node scripts/testPivotReports.mjs và unittest 8/8 đạt. Bằng chứng: docs/evidence/20261226/db_rules_inventory29.json, docs/evidence/20261226/zero_reports_wide29.jsonl.
+
+### Đợt 31: Sửa MESBKNGLinhKien (22001+22003), đối chiếu QC 2025–2026, phân tích PR1/HDA và chạy full Lab E2E (2026-12-27)
+- **Phạm vi:** MESBKNGLinhKien, QcBcTLLoiTP, QCBKTemTheoPhieuTCHH, phân tích PR1<-YCN & HDA, kiểm tra nút theo vai trò UI, full build & runVoucherLab.sh
+- **Phát hiện:** MESBKNGLinhKien có 2 lỗi tràn kiểu trong hàm gốc trên kỳ rộng (TMP_DATA.product_code varchar(35) -> 22001 và _total ud_smallint -> 22003 với 57.269 dòng). Đối chiếu 1002 trên kỳ 2025-01-01..2026-12-20: QcBcTLLoiTP khớp 100% (2.066/2.066), QCBKTemTheoPhieuTCHH khớp 100% (331/331). Phân tích lịch sử PR1<-YCN (ct77 vs ctycn): 105.315/106.091 dòng (99,27%) giữ nguyên stt_rec_po1 từ YCN, 773 dòng PR1 không có PO1, chỉ 3 dòng khác PO1. HDA: 169.093 đã ghi sổ, 23 chờ, 2 nháp, 0 hủy (status='3'); ct00 dừng từ 2024-10-04 (634.916 dòng). UI VoucherOverview.jsx/ErpSubpage.jsx chưa ẩn nút theo role dù backend pgRbac.js đã chặn 403 (ISS-019).
+- **Đã sửa:** Bổ sung bản sửa phiên pg_temp.mesbknglinhkien (SECURITY INVOKER, ép b.product_code::ud_ten và _total bigint, không sửa hàm public) trong backend/src/pgLocal.js. Đã build tạm và chạy toàn bộ Lab E2E T309339604 (55/55 CRUD danh mục, 200/200 màn hình Chromium, RBAC 5 vai trò, cách ly 001/002, đồng thời, FIFO TO2, DX2, chuỗi SQ1->HDA và PR0->PR1, tài liệu, BOM, Excel 209 VT). Chưa triển khai lên 4173.
+- **Kiểm thử lại:** PASS T309339604 (runVoucherLab.sh), MESBKNGLinhKien trả 57.269 dòng HTTP 200, QcBcTLLoiTP 2.066/2.066, QCBKTemTheoPhieuTCHH 331/331, auditVoucherPrints.py 26 mẫu, testPivotReports.mjs & unittest 8/8 đạt.
+
+### Đợt 32: Bổ sung ẩn nút UI theo vai trò (ISS-019) và triển khai bản sửa đợt 25–32 lên UAT 4173 (2026-12-27)
+- **Phạm vi:** Triển khai dist/ + backend đợt 25–32 lên itg2full-snapshot-1 (4173) và xác minh runtime thực tế
+- **Phát hiện:** Đã bổ sung hasUiPermission trong src/services/api.js, ẩn/khóa nút Thêm/Sửa/Xóa/Lưu/Duyệt theo quyền write/approve trong ErpSubpage.jsx và VoucherOverview.jsx (ISS-019). Sau khi build dist/ và khởi động lại itg2full-snapshot-1 (giữ nguyên ITG_ENABLE_RBAC=1, ITG_VOUCHER_LAB tắt, không đổi quyền hay dữ liệu erp_full), toàn bộ kiểm tra runtime trực tiếp trên 4173 đều đạt.
+- **Đã sửa:** src/services/api.js, src/components/erp/ErpSubpage.jsx, src/components/erp/VoucherOverview.jsx, dist/ + khởi động lại itg2full-snapshot-1.
+- **Kiểm thử lại:** Live 4173: /api/health ok (erp_full, postgresql-native, ITG_ENABLE_RBAC=1), InBCTonTheoKho=6.629 + summaryTotal=14.787.066,47, POBCLSGia=537, BCTKHSX=8, INBCTonLoTheoViTriDemo=1.766, QcBkIQCIPQC=3.676, MESBKDKep=5, MESBKNGLinhKien=57.269, DX2=15, MfBOM có ghi_chu, /api/document-folders HTTP 200, auditVoucherPrints.py đạt 26/26 mẫu trên dist/ + 4173.
+
+### Đợt 33: Kiểm thử duyệt/ghi sổ/hủy duyệt trọn chuỗi chứng từ, sửa lỗi PXB (ISS-020) và đối chiếu thêm báo cáo 1002 (2026-12-27)
+- **Phạm vi:** Chuỗi duyệt/hủy SQ1->SO1->TO2->HDA, PO1->YCN->PR1, HDF, PXC, PXB trong Lab; đối chiếu SOBCTienDoGH & SOBCQuyTrinhBH trên 1002
+- **Phát hiện:** Phát hiện lỗi ẩn nghiêm trọng trong pgVoucherPosting.js (ISS-020): post_pxb ghi dòng xuất kho ct70 và bút toán Có ct00 dưới stt_rec (...PXB), còn dòng nhập kho ct70 (stt_rec_dc=stt_rec) và bút toán Nợ ct00 dưới stt_rec_dc (...PNF); ngoài ra erp_full.ct00 xác nhận PXB/PXC chỉ sinh ct00 khi tk_vt<>ma_nx (0 dòng lịch sử). Do chỉ kiểm tra WHERE stt_rec=$1 nên trước đây duyệt PXB luôn bị chặn 409. Đối chiếu 1002: SOBCTienDoGH 28.860 vs 28.845 (0,05%, sau snapshot 23/12), SOBCQuyTrinhBH 11.915 vs 11.914 (99,99%).
+- **Đã sửa:** Sửa backend/src/pgVoucherPosting.js kiểm tra cả 2 vế ct70 (stt_rec=$1 OR stt_rec_dc=$1) và ct00 (stt_rec và ...PNF) cho chứng từ điều chuyển PXB; bổ sung kiểm thử duyệt/ghi sổ/hủy duyệt trọn chuỗi SQ1->SO1->TO2->HDA (kèm kiểm tra chặn 409 khi SO1 còn tham chiếu), PO1->YCN->PR1, HDF, PXC, PXB trong scripts/voucherTrial.mjs; khởi động lại itg2full-snapshot-1 (4173).
+- **Kiểm thử lại:** PASS T310606855 (runVoucherLab.sh): toàn bộ chuỗi duyệt & hủy duyệt + kiểm tồn kho/sổ cái đều đạt 100%; live 4173 /api/health ok; testPivotReports.mjs & unittest 8/8 đạt.
+
+### Đợt 34: Kiểm tra form 55 danh mục trên Chromium live 4173, chốt lập mới DX2 (ma_gd=4) và đóng gói Git đợt 25–34 (2026-12-27)
+- **Phạm vi:** 55 màn hình danh mục (mở modal Thêm mới + kiểm 0 lỗi JS/HTTP trên live 4173), lập mới /SO/DX2, đóng gói mốc Git sạch
+- **Phát hiện:** Chromium trực tiếp trên live 4173 (master_forms34.json): 55/55 màn danh mục mở sạch (pageErrors=0, consoleErrors=0, badReqs=0), 49/49 màn có quyền thêm mở được modal Thêm mới (6 màn còn lại cố tình read-only/hệ thống). Phát hiện lập mới trực tiếp qua /SO/DX2 trước đây chưa tự gắn ma_gd='4' nên dễ trôi ra ngoài danh sách DX2. Riêng lượt đối chiếu bổ sung 59 báo cáo phụ trên 1002 bị gián đoạn do cổng Edge CDP 127.0.0.1:19344 timeout không phản hồi.
+- **Đã sửa:** Sửa backend/src/pgWrite.js tự gắn ma_gd='4' (và chặn ma_gd khác 4) khi lập mới /SO/DX2; bổ sung test lập mới DX2 trong scripts/voucherTrial.mjs; khởi động lại itg2full-snapshot-1 (4173); dọn scripts/__pycache__/ và đóng gói commit Git cục bộ (không push).
+- **Kiểm thử lại:** PASS T311301162 (runVoucherLab.sh), master_forms34.json 55/55 sạch lỗi (49/49 modal), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt.
 

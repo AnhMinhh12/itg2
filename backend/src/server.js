@@ -50,6 +50,7 @@ app.use(
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
   })
 )
+app.use('/api/documents', express.json({ limit: '7mb' }))
 app.use(express.json({ limit: '2mb' }))
 
 if (snapshot) {
@@ -357,6 +358,8 @@ app.delete('/api/data/:table', (req, res, next) => {
 })
 
 app.use((err, _req, res, _next) => {
+  if (err.code === '23505') return res.status(409).json({ error: 'Khóa bản ghi đã tồn tại.' })
+  if (err.code === '23503') return res.status(409).json({ error: 'Dữ liệu liên kết không tồn tại hoặc bản ghi đang được sử dụng.' })
   res.status(err.status || 500).json({ error: err.message || 'Internal Server Error' })
 })
 

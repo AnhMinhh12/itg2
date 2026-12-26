@@ -1,3 +1,4 @@
+import { readPivot, pivotReport, lotReportPage } from './pgReportPivot.js'
 // Local PostgreSQL engine for running the real 1,197+ exported 3SERP / 3SMES PL/pgSQL functions.
 // Connects to local Docker PostgreSQL (127.0.0.1:5439/3serp_local) or a server via LOCAL_PG_* env vars.
 import pg from 'pg'
@@ -97,6 +98,45 @@ export async function callLocalPgFunction(name, args = []) {
   const client = await pool.connect()
   try {
     await client.query('DISCARD TEMP')
+    if (fnName === 'sobctinhtrangdoihang') {
+      // Hàm gốc lọc a.ma_dvcs trên ct66, trong khi đơn vị nằm ở ph66 (bí danh b).
+      // Chỉ tạo bản sửa trong phiên này, giữ nguyên quyền người gọi và hàm public.
+      const {rows:[source]} = await client.query(`
+        SELECT prosrc FROM pg_proc
+        WHERE oid='public.sobctinhtrangdoihang(varchar)'::regprocedure
+          AND NOT prosecdef AND has_function_privilege(oid,'EXECUTE')`)
+      const original = source?.prosrc || ''
+      const pattern = /(_where_dvcs\s*:=\s*_where_dvcs[^;]*?"table_name":"ph61"[^;]*?"alias":\s*)"a"/gi
+      if (original.match(pattern)?.length !== 1 || !/from ct66 a left join ph66 b/i.test(original)) {
+        throw Error('Cấu hình lọc đơn vị báo cáo đổi hàng đã thay đổi.')
+      }
+      const fixed = original.replace(pattern,'$1"b"')
+      const {rows:[quoted]} = await client.query('SELECT quote_literal($1::text) AS body',[fixed])
+      await client.query(`CREATE FUNCTION pg_temp.sobctinhtrangdoihang(params varchar)
+        RETURNS SETOF public.sobctinhtrangdoihang_return LANGUAGE plpgsql SECURITY INVOKER AS ${quoted.body}`)
+      const {rows} = await client.query('SELECT * FROM pg_temp.sobctinhtrangdoihang($1::varchar)',params)
+      return {ok:true,function:fnName,count:rows.length,rows}
+    }
+    if (fnName === 'mesbknglinhkien') {
+      // Hàm gốc suy kiểu TMP_DATA.product_code theo varchar(35) rồi gán string_agg(' / ') gây lỗi 22001.
+      // Ép kiểu sang ud_ten trong pg_temp (SECURITY INVOKER), không sửa hàm public.
+      const {rows:[source]} = await client.query(`
+        SELECT prosrc FROM pg_proc
+        WHERE oid='public.mesbknglinhkien(varchar)'::regprocedure
+          AND NOT prosecdef AND has_function_privilege(oid,'EXECUTE')`)
+      const original = source?.prosrc || ''
+      const pattern = /b\.mes_scheduling_code,\s*b\.product_code,\s*a\.material_code/i
+      if (pattern.test(original)) {
+        const fixed = original
+          .replace(pattern, 'b.mes_scheduling_code, b.product_code::ud_ten AS product_code, a.material_code')
+          .replace(/_total\s+ud_smallint;/i, '_total bigint;')
+        const {rows:[quoted]} = await client.query('SELECT quote_literal($1::text) AS body',[fixed])
+        await client.query(`CREATE FUNCTION pg_temp.mesbknglinhkien(params varchar)
+          RETURNS SETOF public.mesbknglinhkien_return LANGUAGE plpgsql SECURITY INVOKER AS ${quoted.body}`)
+        const {rows} = await client.query('SELECT * FROM pg_temp.mesbknglinhkien($1::varchar)',params)
+        return {ok:true,function:fnName,count:rows.length,rows}
+      }
+    }
     const { rows } = await client.query(`SELECT * FROM public."${exists[0].proname}"(${placeholders})`, params)
     return { ok: true, function: exists[0].proname, count: rows.length, rows }
   } finally {
@@ -186,6 +226,7 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     mesbcsoshotbatthuong: 'bcsoshotbatthuong',
     bcthldc: 'mesbcthldc',
     bctkhsx: 'mesbctkhsx',
+    inbctontheokho: 'inbctontheokho_hatest',
   }
   const aliasFn = FN_ALIASES[state.toLowerCase()] || FN_ALIASES[lastSeg.toLowerCase()]
 
@@ -217,6 +258,11 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
   const rawLimit = Number(requestedLimit) || 100
   const limit = exportAll ? MAX_EXPORT_LIMIT : Math.min(Math.max(1, rawLimit), 1000)
   const offset = (page - 1) * limit
+  const lotGrouped = matchedFn === 'inbctonlotheovitridemo' && ['001', '002'].includes(repId)
+  const pivot = lotGrouped ? null : await readPivot(getLocalPgPool(), gridId)
+  const pgLimit = (pivot || lotGrouped) ? MAX_EXPORT_LIMIT : limit
+  const pgOffset = (pivot || lotGrouped) ? 0 : offset
+  const pgPage = (pivot || lotGrouped) ? 1 : page
 
   // Native PostgreSQL replacements for reports that originally used lib.dblink
   if (matchedFn === 'bcnxtserialcarton') {
@@ -239,7 +285,20 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
   }
 
   const normalized = {}
+  // Chỉ áp dụng mặc định cấu hình khi bên gọi bỏ hẳn trường. Giữ lựa chọn xóa bộ lọc.
+  for (const f of repMeta.filters || []) {
+    if (['cgroup_by','cgroup'].includes(f.key) && f.options?.length && typeof f.options[0]==='object') {
+      const raw = String(values[f.key] ?? '').trim()
+      const chosen = f.options.find(o=>o.value===raw || o.label===raw)
+      if (raw && !chosen) throw Object.assign(Error('Nhóm báo cáo không hợp lệ.'),{status:400})
+      normalized[f.key] = chosen?.value || (f.required ? f.options.find(o=>o.value)?.value : '') || ''
+    }
+    if (['cma_kho','cphan_loai'].includes(f.key) && !Object.hasOwn(values,f.key) && f.defaultValue) {
+      normalized[f.key]=f.defaultValue
+    }
+  }
   for (const [k, v] of Object.entries(values || {})) {
+    if (['cgroup_by','cgroup'].includes(k) && Object.hasOwn(normalized,k)) continue
     if (v === null || v === undefined || v === 'Tất cả' || v === 'Chọn') continue
     if (k === 'keyword') {
       const kw = String(v).trim().replaceAll("'", "''")
@@ -280,12 +339,12 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     cnam: String(new Date().getFullYear()),
     cthang1: '01',
     cthang2: '12',
-    index: String(page - 1),
+    index: String(pgPage - 1),
     cshow_all_yn: '1',
     cnguon: '0',
     ccap: '0',
     cty_le: '0',
-    cstatus: ['inbcthnxt', 'inbctontheokho'].includes(matchedFn) ? '*' : '',
+    cstatus: ['inbcthnxt', 'inbctontheokho', 'inbctontheokho_hatest'].includes(matchedFn) ? '*' : '',
     ...(state.toLowerCase() === 'inbknhap' ? { nxt: '1' } : {}),
     ...(state.toLowerCase() === 'inbkxuat' ? { nxt: '2' } : {}),
     cma_kho: '',
@@ -304,11 +363,11 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     mau_bc: repId,
     gridid: gridId || state,
     culture: 'vi-VN',
-    limit: String(limit),
-    offset: String(offset),
-    plimit: String(limit),
-    poffset: String(offset),
-    cpage: String(page),
+    limit: String(pgLimit),
+    offset: String(pgOffset),
+    plimit: String(pgLimit),
+    poffset: String(pgOffset),
+    cpage: String(pgPage),
   }
 
   const payload = JSON.stringify({
@@ -326,9 +385,20 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
 
   try {
     const res = await callLocalPgFunction(matchedFn, [payload])
-    // Preserve 3SERP synthetic total row (systotal === 1) as summaryRow so full-report totals survive pagination
-    const summaryRow = res.rows.find((r) => Number(r.systotal || 0) === 1) || null
-    const dataRows = res.rows.filter((r) => Number(r.systotal || 0) !== 1)
+    if (lotGrouped) {
+      const columns = activeTpl?.columns?.length ? activeTpl.columns : repMeta.columns || []
+      return {...lotReportPage(res.rows,columns,repId,offset,limit),page,limit,engine:'postgresql',pgFunction:matchedFn}
+    }
+    if (pivot && res.rows.length) {
+      const result = pivotReport(pivot,res.rows,activeTpl?.columns?.length ? activeTpl.columns : repMeta.columns || [])
+      return {...result,rows:result.rows.slice(offset,offset+limit),page,limit,ignored:[],engine:'postgresql',pgFunction:matchedFn}
+    }
+    // Preserve 3SERP synthetic total row (systotal === 1) as summaryRow so full-report totals survive pagination.
+    // Guard: some PL/pgSQL reports (e.g. mesbkdkep) set systotal=1 on every returned row; do not drop all rows.
+    const nonTotalRows = res.rows.filter((r) => Number(r.systotal || 0) !== 1)
+    const hasOnlyTotalFlag = res.rows.length > 1 && nonTotalRows.length === 0
+    const summaryRow = hasOnlyTotalFlag ? null : (res.rows.find((r) => Number(r.systotal || 0) === 1) || null)
+    const dataRows = hasOnlyTotalFlag ? res.rows : nonTotalRows
     const reportedTotal = Number(dataRows[0]?.total || res.rows[0]?.total || dataRows.length)
     // If PL/pgSQL already paginated via plimit/poffset, keep dataRows; otherwise slice for current page
     const pagedRows = dataRows.length > limit ? dataRows.slice(offset, offset + limit) : dataRows

@@ -157,13 +157,14 @@ export async function postLabVoucher(client, table, row, status) {
   }
 
   // 5. Verify inventory ledger (ct70) independently
+  // Note: post_pxb posts outbound (sl_xuat) under stt_rec and inbound (sl_nhap) with stt_rec_dc = stt_rec.
   const { rows: [counts] } = qty === 'transfer'
     ? await client.query(`
       WITH expected AS (
         SELECT d.ln,d.ma_vt,round(d.so_luong*d.he_so,sys_getoptions('M_ROUND_SL')::int) qty
         FROM ${detail} d JOIN dmvt v USING(ma_vt) WHERE d.stt_rec=$1 AND v.vt_ton_kho
-      ), actual AS (SELECT ln,ma_vt,sum(sl_xuat) sx,sum(sl_nhap) sn FROM ct70 WHERE stt_rec=$1 GROUP BY ln,ma_vt)
-      SELECT (SELECT count(*)::int FROM ct70 WHERE stt_rec=$1) AS posted,
+      ), actual AS (SELECT ln,ma_vt,sum(coalesce(sl_xuat,0)) sx,sum(coalesce(sl_nhap,0)) sn FROM ct70 WHERE stt_rec=$1 OR stt_rec_dc=$1 GROUP BY ln,ma_vt)
+      SELECT (SELECT count(*)::int FROM ct70 WHERE stt_rec=$1 OR stt_rec_dc=$1) AS posted,
         (SELECT count(*) FROM actual)<>(SELECT count(*) FROM expected) OR EXISTS(
           SELECT FROM expected e FULL JOIN actual a USING(ln,ma_vt)
           WHERE e.qty IS NULL OR a.sx IS NULL OR a.sx<>e.qty OR a.sn<>e.qty OR e.qty<=0) AS mismatch`, [row.stt_rec])
@@ -178,13 +179,21 @@ export async function postLabVoucher(client, table, row, status) {
   if (approved ? (!counts.posted || counts.mismatch) : counts.posted)
     throw Object.assign(Error('Sổ kho không khớp chi tiết. Đã hoàn tác.'), { status: 409 })
 
-  // 6. Verify GL balance in both base currency and transaction currency (HDA excluded by upstream post_hda)
-  const { rows: [gl] } = await client.query(`
-    SELECT count(*)::int n,
-           (sum(ps_no) = sum(ps_co)) AS balanced,
-           (sum(coalesce(ps_no_nt, 0)) = sum(coalesce(ps_co_nt, 0))) AS balanced_nt
-    FROM ct00 WHERE stt_rec=$1`, [row.stt_rec])
-  if (flags.post_ledger_yn && code !== 'HDA' ? (!gl.n || !gl.balanced || !gl.balanced_nt) : gl.n)
+  // 6. Verify GL balance in both base currency and transaction currency.
+  // Upstream erp_full posts ct00 for HDF, PND, PXA (and HDA until 2024-10-04); PXB/PXC have 0 historical ct00 rows.
+  const { rows: [gl] } = qty === 'transfer'
+    ? await client.query(`
+      SELECT count(*)::int n,
+             (sum(coalesce(ps_no, 0)) = sum(coalesce(ps_co, 0))) AS balanced,
+             (sum(coalesce(ps_no_nt, 0)) = sum(coalesce(ps_co_nt, 0))) AS balanced_nt
+      FROM ct00 WHERE btrim(stt_rec) IN (btrim($1::text), substr(btrim($1::text), 1, GREATEST(length(btrim($1::text)) - 3, 0)) || 'PNF')`, [row.stt_rec])
+    : await client.query(`
+      SELECT count(*)::int n,
+             (sum(coalesce(ps_no, 0)) = sum(coalesce(ps_co, 0))) AS balanced,
+             (sum(coalesce(ps_no_nt, 0)) = sum(coalesce(ps_co_nt, 0))) AS balanced_nt
+      FROM ct00 WHERE stt_rec=$1`, [row.stt_rec])
+  const expectsGl = flags.post_ledger_yn && !['HDA', 'PXB', 'PXC'].includes(code)
+  if (expectsGl ? (!gl.n || !gl.balanced || !gl.balanced_nt) : (gl.n && (!gl.balanced || !gl.balanced_nt)))
     throw Object.assign(Error('Sổ cái không khớp trạng thái hoặc lệch Nợ/Có ngoại tệ.'), { status: 409 })
 
   // 7. Block negative stock across all affected (ma_vt, ma_kho)

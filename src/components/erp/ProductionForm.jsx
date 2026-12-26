@@ -101,6 +101,8 @@ export default function ProductionForm({page}) {
   const print = section === 'In tem'
 
   async function loadChiThiLo(filterVals) {
+    setSuggestedLots([])
+    setRawLotData({ ct96: [], ct96lo: [] })
     const from = filterVals['Từ ngày'] || '2026-01-01'
     const to = filterVals['Đến ngày'] || '2026-12-31'
     if (from && to && from > to) throw Error('Ngày kết thúc phải từ ngày bắt đầu trở đi.')
@@ -171,6 +173,7 @@ export default function ProductionForm({page}) {
     if (!rawLotData.ct96.length || busy) return
     setBusy(true)
     try {
+      setSuggestedLots([])
       const sample = rawLotData.ct96.slice(0, 20)
       const res = await fetchChiThiLoXuatTonLo({ ct96: sample, ct96lo: rawLotData.ct96lo })
       if (!res.ok) {
@@ -209,6 +212,8 @@ export default function ProductionForm({page}) {
     }
   }
   function reset() {
+    setSuggestedLots([])
+    setRawLotData({ ct96: [], ct96lo: [] })
     setValues({})
     setCollapsed(false)
     setMessage('')

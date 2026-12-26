@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-27",
+  "route": "/SO/DX2",
+  "origin": "http://10.0.6.2:1002",
+  "endpoint": "GET /SOAPI/api/Vouchers/HDAAPI/GetData",
+  "rows1002": 15,
+  "rows1002MaGd4": 15,
+  "snapshotTable": "public.ph81",
+  "snapshotMaCt": "HDA",
+  "snapshotMaGd": "4",
+  "rowsSnapshot": 15,
+  "distinctSttRecIntersection": 15,
+  "scope": "Đối chiếu tại chỗ trên Edge và SQL, không lưu khóa. Chỉ xác minh dữ liệu lịch sử."
+}

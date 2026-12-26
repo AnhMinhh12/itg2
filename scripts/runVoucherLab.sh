@@ -37,6 +37,8 @@ for t in sys_command sys_listinfo sys_dmct sys_reports sys_gridconfig sys_report
 docker exec itg2-full-db pg_dump -U postgres -d erp_full --data-only --no-owner "${tables[@]}" | target_psql
 target_psql <<'SQL'
 UPDATE itg2_app.table_stats SET row_count=0;
+-- Định danh báo cáo nội bộ cho sys_getrolerecord, chỉ đơn vị 001, không có mật khẩu.
+INSERT INTO public.userinfo(user_id,is_super,ds_branchs) VALUES (1,0,'001');
 INSERT INTO dmdvcs(ma_dvcs,ten_dvcs,status) VALUES('001','Lab 001','1'),('002','Lab 002','1');
 GRANT USAGE ON SCHEMA itg2_app TO itg2_app;
 GRANT ALL ON ALL TABLES IN SCHEMA itg2_app TO itg2_app;
@@ -44,6 +46,11 @@ GRANT USAGE ON ALL SEQUENCES IN SCHEMA itg2_app TO itg2_app;
 GRANT INSERT, UPDATE, DELETE ON ctlo,ctdsbh,ctdsmh,ctgt20,ctgt30,ctlsxvt TO itg2_app;
 GRANT CREATE ON SCHEMA itg2_app TO itg2_app;
 GRANT INSERT, DELETE ON mfkhsx_po_fc TO itg2_app;
+-- Chỉ trong Lab, cho trigger gốc xóa chi tiết của bản ghi thử.
+GRANT DELETE ON palletct, mfbom_operation, mfbom_step,
+  mflist_station_account, mflist_station_machine, mflist_station_tools,
+  mflist_line_station_account, mflist_line_station_manager,
+  mflist_line_station_machine, mflist_line_station_tools, ctqltnvlct, ctqltdg, ctqltdgct TO itg2_app;
 INSERT INTO dmvt(ma_vt,ten_vt,dvt,lo_yn,seri_yn,tk_vt,status,vt_ton_kho)
 VALUES('LAB-FG','Test FG','PCS',0,0,'155','1',true),('TEST-RM','Test RM','PCS',0,0,'152','1',true);
 INSERT INTO dmkh(ma_kh,ten_kh,status) VALUES ('TEST-CUSTOMER','Test','1');

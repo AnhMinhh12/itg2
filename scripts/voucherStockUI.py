@@ -1,5 +1,6 @@
 """Optional Chromium check. Receive the disposable session over stdin."""
 import json
+import openpyxl
 import os
 import secrets
 import sys
@@ -60,5 +61,46 @@ with sync_playwright() as pw:
         dialog.get_by_label('Tìm tài khoản').fill('UI.LAB')
         dialog.get_by_role('row').filter(has_text='UI.LAB').get_by_text('Đã khóa').wait_for()
         print('Chromium account creation, role assignment, lock and search passed')
+        page.reload()
+        page.goto(origin + "/#/Document")
+        page.get_by_title('/QA/2026',exact=True).click()
+        page.get_by_role('button',name='Tạo thư mục',exact=True).click()
+        page.get_by_label('Tên thư mục').fill('Kiểm tra')
+        page.get_by_role('button',name='Tạo',exact=True).click()
+        page.get_by_title('/QA/2026/Kiểm tra',exact=True).wait_for()
+        page.locator('input[type=file]').first.set_input_files({'name':'kiemtra.txt','mimeType':'text/plain','buffer':b'ITG2'})
+        page.get_by_text('kiemtra.txt',exact=True).first.wait_for()
+        page.reload()
+        page.get_by_title('/QA/2026/Kiểm tra',exact=True).click()
+        page.get_by_text('kiemtra.txt',exact=True).first.wait_for()
+        page.get_by_title('Lên một cấp').click()
+        page.get_by_text('kiemtra.txt',exact=True).first.wait_for(state='hidden')
+        print('Chromium tạo thư mục con, tải tệp, mở lại và lên cấp cha đạt')
+        page.goto(origin + "/#/MF/Lists/MfBOM")
+        page.get_by_text("Nội dung update", exact=True).first.wait_for()
+        print("Chromium MfBOM hiển thị Nội dung update")
+        page.goto(origin + "/#/IN/List/DMVatTu")
+        page.locator('tbody tr').filter(has_text='XL').first.wait_for()
+        with page.expect_download(timeout=15000) as event:
+            page.get_by_title('Xuất Excel (.xlsx)',exact=True).click()
+        book = root / 'lab-items.xlsx'
+        event.value.save_as(book)
+        sheet = openpyxl.load_workbook(book).active
+        assert sheet.max_row == session['items'] + 1, (sheet.max_row,session['items'])
+        codes = {v for row in sheet.values for v in row}
+        assert all('XL'+str(i) in codes for i in range(205))
+        print('Chromium xuất Excel đủ',session['items'],'vật tư qua nhiều trang')
+        page.goto(origin + "/#/PO/PR1/PR1Overview")
+        page.locator("button[title*=YCN]").click()
+        picker = page.get_by_role("dialog", name="Lấy dữ liệu từ Yêu cầu nhập hàng (YCN)")
+        picker.locator("tr").filter(has_text="PO1YCN").get_by_role("button").click()
+        page.get_by_text("Đã kéo đầu phiếu và 1 dòng vật tư chi tiết", exact=False).wait_for()
+        with page.expect_download() as event:
+            page.get_by_title('Xuất Excel tab chi tiết').click()
+        detail = root / 'lab-pr1.xlsx'
+        event.value.save_as(detail)
+        sheet = openpyxl.load_workbook(detail).active
+        assert sheet.max_row==2 and 'LAB-FG' in list(sheet.values)[1]
+        print("Chromium PR1 lấy một dòng từ YCN và xuất Excel đạt")
     finally:
         browser.close()
