@@ -1,0 +1,696 @@
+[
+  {
+    "route": "/SO/Report/SOBCLSGia",
+    "ep": "/SOAPI/api/Reports/SOBCLSGiaAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "err1002": "Page.wait_for_function: Timeout 8000ms exceeded.",
+    "itgHttp": 200,
+    "itgTotal": 65
+  },
+  {
+    "route": "/SO/Report/SOBKBaoGia",
+    "ep": "/SOAPI/api/Reports/SOBKBaoGiaAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 151,
+    "itgHttp": 200,
+    "itgTotal": 151
+  },
+  {
+    "route": "/SO/Report/SOBKYCDoiTra",
+    "ep": "/SOAPI/api/Reports/SOBKYCDoiTraAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "23:59:00",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 285,
+    "itgHttp": 200,
+    "itgTotal": 285
+  },
+  {
+    "route": "/SO/Report/SOBKDuBaoTieuThu",
+    "ep": "/SOAPI/api/Reports/SOBKDuBaoTieuThuAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 70324
+  },
+  {
+    "route": "/SO/Report/SOBC2ChiTieu",
+    "ep": "/SOAPI/api/Reports/SOBC2ChiTieuAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001",
+      "cloai_bc": "1"
+    },
+    "total1002": 1213,
+    "itgHttp": 200,
+    "itgTotal": 1213
+  },
+  {
+    "route": "/SO/Report/SOBCDSTheoNhomVT",
+    "ep": "/SOAPI/api/Reports/SOBCDSTheoNhomVTAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 1218,
+    "itgHttp": 200,
+    "itgTotal": 1213
+  },
+  {
+    "route": "/SO/Report/SOTongHopHangTraLai",
+    "ep": "/SOAPI/api/Reports/SOTongHopHangTraLaiAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 202,
+    "itgHttp": 200,
+    "itgTotal": 202
+  },
+  {
+    "route": "/SO/Report/SOBCBHCostDown",
+    "ep": "/POAPI/api/Reports/SOBCBHCostDownAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 2477
+  },
+  {
+    "route": "/SO/Report/SOBCPTThoiGian",
+    "ep": "/SOAPI/api/Reports/SOBCPTThoiGianAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 700,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/SO/Report/SOBCTinhTrangDoiHang",
+    "ep": "/SOAPI/api/Reports/SOBCTinhTrangDoiHangAPI/GetData",
+    "status1002": 500,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "itgHttp": 200,
+    "itgTotal": 332
+  },
+  {
+    "route": "/PO/Report/POBkYcnhap",
+    "ep": "/POAPI/api/Reports/POBKYCNhapAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 1881,
+    "itgHttp": 200,
+    "itgTotal": 1879
+  },
+  {
+    "route": "/PO/Report/POBKHoaDon",
+    "ep": "/POAPI/api/Reports/POBKHoaDonAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/PO/Report/POBKYCDoiTra",
+    "ep": "/POAPI/api/Reports/POBKYCDoiTraAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 3,
+    "itgHttp": 200,
+    "itgTotal": 3
+  },
+  {
+    "route": "/PO/Report/POBKXuatTra",
+    "ep": "/POAPI/api/Reports/POBKXuatTraAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 2,
+    "itgHttp": 200,
+    "itgTotal": 2
+  },
+  {
+    "route": "/PO/Report/POTHXuatTra",
+    "ep": "/POAPI/api/Reports/POTHXuatTraAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 2,
+    "itgHttp": 200,
+    "itgTotal": 2
+  },
+  {
+    "route": "/IN/Report/INBKKiemKe",
+    "ep": "/INAPI/api/Reports/BKKiemKeAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cstatus": "*",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/IN/Report/INBCTonTheoThoiGian",
+    "ep": "/INAPI/api/Reports/INBCTonTheoThoiGianAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 16649,
+    "itgHttp": 200,
+    "itgTotal": 16649
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoLo",
+    "ep": "/INAPI/api/Reports/TonTheoLoAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoVitri",
+    "ep": "/INAPI/api/Reports/TonTheoViTriAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/IN/Report/INBCTuoiThoTheoLo",
+    "ep": "/INAPI/api/Reports/INBCTuoiThoTheoLoAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 676614
+  },
+  {
+    "route": "/IN/Report/BCCanhBaoHSD",
+    "ep": "/INAPI/api/Reports/BCCanhBaoHSDAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 6955
+  },
+  {
+    "route": "/IN/Report/INBCTonKhoTheoSoKhuon",
+    "ep": "/INAPI/api/Reports/TonKhoTheoSoKhuonAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cstatus": "*",
+      "cloai_kho": "0"
+    },
+    "total1002": 12250,
+    "itgHttp": 200,
+    "itgTotal": 15415
+  },
+  {
+    "route": "/IN/Report/INBCChenhLechKhoTem",
+    "ep": "/INAPI/api/Reports/ChenhLechTonKhoTemAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 240075
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoMaChuan",
+    "ep": "/INAPI/api/Reports/TonTheoMaChuanAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 0,
+    "itgTotal": null
+  },
+  {
+    "route": "/IN/Report/INBCTrangThaiKho",
+    "ep": "/INAPI/api/Reports/INBCTrangThaiKhoAPI/GetDataWarehouse",
+    "err1002": "no-btn",
+    "itgHttp": 422,
+    "itgTotal": null
+  },
+  {
+    "route": "/IN/Report/INBCTKTheoTTTem",
+    "ep": "/INAPI/api/Reports/INBCTKTheoTTTemAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 34311
+  },
+  {
+    "route": "/MF/Reports/MfBKHistoryBomChange",
+    "ep": "/MFAPI/api/Reports/MfBKHistoryBomChangeAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "total1002": 150,
+    "itgHttp": 200,
+    "itgTotal": 150
+  },
+  {
+    "route": "/MES/Report/MESBCTTSPTHSK",
+    "ep": "/MESAPI/api/Reports/MESBCTTSPTHSKAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "cstatus": "*"
+    },
+    "total1002": 3500,
+    "itgHttp": 200,
+    "itgTotal": 3487
+  },
+  {
+    "route": "/MES/Report/MESBKThayKhuon",
+    "ep": "/MESAPI/api/Reports/MESBKThayKhuonAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cstatus": "2"
+    },
+    "total1002": 2316,
+    "itgHttp": 200,
+    "itgTotal": 2316
+  },
+  {
+    "route": "/MES/Report/MESBKSetup",
+    "ep": "/MESAPI/api/Reports/MESBKSetupAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00"
+    },
+    "total1002": 2506,
+    "itgHttp": 200,
+    "itgTotal": 2506
+  },
+  {
+    "route": "/MES/Report/MESBKPhatSinh",
+    "ep": "/MESAPI/api/Reports/MESBKPhatSinhAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00"
+    },
+    "total1002": 15732,
+    "itgHttp": 200,
+    "itgTotal": 15732
+  },
+  {
+    "route": "/MES/MF/Reports/BKCLTK",
+    "ep": "/MFAPI/api/Reports/BKCLTKAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "23:59:00"
+    },
+    "total1002": 2436,
+    "itgHttp": 200,
+    "itgTotal": 2436
+  },
+  {
+    "route": "/MES/Report/MESBCThuHoiNVL",
+    "ep": "/MESAPI/api/Reports/MESBCThuHoiNVLAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cgroup_yn": "0",
+      "cma_dvcs": "001"
+    },
+    "total1002": 2151,
+    "itgHttp": 200,
+    "itgTotal": 2151
+  },
+  {
+    "route": "/MES/Report/MESBCNSVH",
+    "ep": "/MESAPI/api/Reports/MESBCNSVHAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "0"
+    },
+    "total1002": 10076,
+    "itgHttp": 200,
+    "itgTotal": 10076
+  },
+  {
+    "route": "/MES/Report/MESBCDangKyNGByIdOI",
+    "ep": "/MESAPI/api/Reports/MESBCDangKyNGByIdOIAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 6061,
+    "itgHttp": 200,
+    "itgTotal": 6061
+  },
+  {
+    "route": "/MES/Report/MfBCTGDC",
+    "ep": "/MESAPI/api/Reports/BCTGDCAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 12736
+  },
+  {
+    "route": "/MES/Report/MfBCNVLByMaLoKH",
+    "ep": "/MESAPI/api/Reports/MfBCNVLByMaLoKHAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 77253
+  },
+  {
+    "route": "/MES/Report/MESBCVersionOI",
+    "ep": "/MESAPI/api/Reports/MESBCVersionOIAPI/GetData",
+    "status1002": 200,
+    "filters": {},
+    "total1002": 225,
+    "itgHttp": 200,
+    "itgTotal": 224
+  },
+  {
+    "route": "/MES/Reports/BCTHLDC",
+    "ep": "/MESAPI/api/Reports/BCTHLDCAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "total1002": 2636,
+    "itgHttp": 200,
+    "itgTotal": 2636
+  },
+  {
+    "route": "/MES/Report/MESBKCBSX",
+    "ep": "/MESAPI/api/Reports/MESBKCBSXAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 3812
+  },
+  {
+    "route": "/MES/Report/MESBKCapNVL",
+    "ep": "/MESAPI/api/Reports/MESBKCapNVLAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00"
+    },
+    "total1002": 42639,
+    "itgHttp": 200,
+    "itgTotal": 42639
+  },
+  {
+    "route": "/MES/Report/MESBKPhanBoTGDung",
+    "ep": "/MESAPI/api/Reports/MESBKPhanBoTGDungAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "23:59:00",
+      "cgroup": "1",
+      "cstatus": "0"
+    },
+    "total1002": 45255,
+    "itgHttp": 200,
+    "itgTotal": 36445
+  },
+  {
+    "route": "/MES/Report/MESBKNGLinhKien",
+    "ep": "/MESAPI/api/Reports/MESBKNGLinhKienAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "23:59:00",
+      "cphan_loai": "0"
+    },
+    "total1002": 4524,
+    "itgHttp": 200,
+    "itgTotal": 4524
+  },
+  {
+    "route": "/MES/Report/MESBKDangKyNG",
+    "ep": "/MESAPI/api/Reports/MESBKDangKyNGAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cma_dvcs": "001"
+    },
+    "total1002": 5382,
+    "itgHttp": 200,
+    "itgTotal": 5382
+  },
+  {
+    "route": "/MES/Report/BKDSNVDM",
+    "ep": "/MESAPI/api/Reports/BKDSNVDMAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 8203,
+    "itgHttp": 200,
+    "itgTotal": 8203
+  },
+  {
+    "route": "/MES/Report/MESBKDTDG",
+    "ep": "/INAPI/api/Reports/MESBKDTDGAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 1101229,
+    "itgHttp": 200,
+    "itgTotal": 1101229
+  },
+  {
+    "route": "/MES/Report/BKDGDT",
+    "ep": "/INAPI/api/Reports/BKDGDTAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 200,
+    "itgTotal": 345830
+  },
+  {
+    "route": "/MES/Report/MESBKGopTachThung",
+    "ep": "/MESAPI/api/Reports/MESBKGopTachThungAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "total1002": 8799,
+    "itgHttp": 200,
+    "itgTotal": 8799
+  },
+  {
+    "route": "/MES/Report/MESBKWO",
+    "ep": "/MESAPI/api/Reports/MESBKWOAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 5638,
+    "itgHttp": 200,
+    "itgTotal": 5637
+  },
+  {
+    "route": "/MES/Report/MESBKDongThung",
+    "ep": "/MESAPI/api/Reports/MESBKDongThungAPI/GetData",
+    "err1002": "TimeoutError",
+    "itgHttp": 0,
+    "itgTotal": null
+  },
+  {
+    "route": "/MES/Report/MESBKBoSungShot",
+    "ep": "/MESAPI/api/Reports/MESBKBoSungShotAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "total1002": 2375,
+    "itgHttp": 200,
+    "itgTotal": 2375
+  },
+  {
+    "route": "/MES/Report/MESBKCTBoShot",
+    "ep": "/MESAPI/api/Reports/MESBKCTBoShotAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 1806,
+    "itgHttp": 200,
+    "itgTotal": 1806
+  },
+  {
+    "route": "/MES/Report/MESBKTDCavity",
+    "ep": "/MESAPI/api/Reports/MESBKTDCavityAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 7195,
+    "itgHttp": 200,
+    "itgTotal": 7195
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCLPSTPYC",
+    "ep": "/QCAPI/api/Reports/QCBCLPSTPYCAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup": "0",
+      "cma_dvcs": "001"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCTKCDXL",
+    "ep": "/QCAPI/api/Reports/QCBCTKCDXLAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup": "1",
+      "cma_dvcs": "001"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCTCHH",
+    "ep": "/QCAPI/api/Reports/QCBCTCHHAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cma_dvcs": "001"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCTHSLMLSPTT",
+    "ep": "/QCAPI/api/Reports/QCBCTHSLMLSPTTAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "err1002": "Page.wait_for_function: Timeout 8000ms exceeded.",
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTHLoiTP",
+    "ep": "/QCAPI/api/Reports/QcBcTHLoiTPAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  },
+  {
+    "route": "/MES/QC/Report/QcBkctloi",
+    "ep": "/QCAPI/api/Reports/QcBkctloiAPI/GetData",
+    "status1002": 200,
+    "filters": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cloai_phieu": "0"
+    },
+    "total1002": 0,
+    "itgHttp": 200,
+    "itgTotal": 0
+  }
+]

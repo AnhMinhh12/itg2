@@ -1,6 +1,6 @@
 # Danh sách lỗi và thiếu sót ITG2 · 26/12/2026
 
-Cập nhật lúc `2026-12-27 02:03:38`.
+Cập nhật lúc `2026-12-27 02:15:05`.
 
 | Mã | Mức độ | Phạm vi / Route | Mô tả lỗi / thiếu sót | Nguyên nhân | File sửa | Trạng thái | Bằng chứng |
 | --- | --- | --- | --- | --- | --- | --- | --- |

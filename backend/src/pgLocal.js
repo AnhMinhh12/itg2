@@ -293,7 +293,7 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
       if (raw && !chosen) throw Object.assign(Error('Nhóm báo cáo không hợp lệ.'),{status:400})
       normalized[f.key] = chosen?.value || (f.required ? f.options.find(o=>o.value)?.value : '') || ''
     }
-    if (['cma_kho','cphan_loai'].includes(f.key) && !Object.hasOwn(values,f.key) && f.defaultValue) {
+    if (['cma_kho','cphan_loai','ctype','cky_bc'].includes(f.key) && !Object.hasOwn(values,f.key) && f.defaultValue) {
       normalized[f.key]=f.defaultValue
     }
   }

@@ -1,6 +1,6 @@
 # Tiến độ khôi phục hệ thống ERP/MES ITG2 · 26/12/2026
 
-- **Cập nhật:** `2026-12-27 02:03:38`
+- **Cập nhật:** `2026-12-27 02:15:05`
 - **Runtime UAT:** `http://127.0.0.1:4173` (`erp_full`, PostgreSQL 15 native, `ITG_ENABLE_RBAC=1`, chốt ghi sổ `ITG_VOUCHER_LAB` tắt)
 - **Mốc snapshot:** `2026-12-23T08:02:37.554Z`
 

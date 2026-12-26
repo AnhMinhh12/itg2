@@ -1,6 +1,6 @@
 # Kiểm toán toàn bộ 200 màn hình ERP/MES ITG2 · 26/12/2026
 
-- **Cập nhật lần cuối:** `2026-12-27 02:03:38`
+- **Cập nhật lần cuối:** `2026-12-27 02:15:05`
 - **Mốc snapshot DB (`itg2_app.snapshot_meta`):** `2026-12-23T08:02:37.554Z` (15:02:37 ngày 23/12/2026 giờ VN)
 - **File ma trận chi tiết:** [MA_TRAN_200_MAN_HINH.xlsx](MA_TRAN_200_MAN_HINH.xlsx)
 - **Nguyên tắc:** Không tính `UNVERIFIED` hoặc `BLOCKED` là `PASS`. Không dùng số liệu cảm tính 85–90% trước đây.
