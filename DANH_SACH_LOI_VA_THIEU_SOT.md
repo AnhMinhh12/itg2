@@ -1,6 +1,6 @@
 # Danh sách lỗi và thiếu sót ITG2 · 26/12/2026
 
-Cập nhật lúc `2026-12-27 02:15:05`.
+Cập nhật lúc `2026-12-27 02:15:40`.
 
 | Mã | Mức độ | Phạm vi / Route | Mô tả lỗi / thiếu sót | Nguyên nhân | File sửa | Trạng thái | Bằng chứng |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,3 +24,4 @@ Cập nhật lúc `2026-12-27 02:15:05`.
 | ISS-018 | Medium | `/MES/Report/MESBKDKep, /MES/Report/MESBKNGLinhKien` | MESBKDKep từng trả 0 dòng dù total=4 trên kỳ 2025–2026 do mọi dòng đều đặt systotal=1; MESBKNGLinhKien lỗi HTTP 422 (SQLSTATE 22001) khi chạy kỳ 2025–2026. | pgLocal.js lọc bỏ toàn bộ dòng systotal=1 kể cả khi không có dòng systotal=0; hàm gốc public.mesbknglinhkien bị tràn độ dài varchar trên dữ liệu lịch sử 2025–2026. | `backend/src/pgLocal.js` | Đã sửa cả 2 ở workspace: MESBKDKep (hasOnlyTotalFlag -> 5/5 dòng) và MESBKNGLinhKien (pg_temp ép ud_ten + _total bigint -> 57.269 dòng). Đã triển khai & xác minh runtime trên UAT 4173. | docs/evidence/20261226/zero_reports_wide29.jsonl |
 | ISS-019 | Low | `VoucherOverview.jsx, ErpSubpage.jsx` | Các nút Thêm/Sửa/Xóa/Duyệt trên giao diện chưa ẩn/khóa theo vai trò (VIEWER/QC/OPERATOR) trước khi bấm; hiện dựa vào backend pgRbac.js trả HTTP 403. | Frontend chưa lọc hiển thị nút hành động theo req.user.permissions. | `src/components/erp/VoucherOverview.jsx, src/components/erp/ErpSubpage.jsx` | Đã sửa & triển khai lên UAT 4173 (ẩn nút write/approve theo permissions, backend vẫn chặn 403). | scripts/voucherTrial.mjs · T309339604 |
 | ISS-020 | High | `/IN/PXB (pgVoucherPosting.js)` | Duyệt phiếu điều chuyển kho PXB luôn bị chặn HTTP 409 ('Sổ kho không khớp chi tiết' / 'Sổ cái không khớp trạng thái'). | post_pxb ghi dòng nhập ct70 với stt_rec_dc=stt_rec và vế Nợ ct00 dưới stt_rec kết thúc 'PNF', nhưng pgVoucherPosting.js chỉ truy vấn WHERE stt_rec=$1 và bắt buộc ct00 kể cả khi PXB/PXC không định khoản. | `backend/src/pgVoucherPosting.js, scripts/voucherTrial.mjs` | Đã sửa, pass Lab E2E T310606855 (PXB xuất -2 / nhập +2 / hủy về 0, cân Nợ/Có) & đồng bộ lên UAT 4173. | scripts/voucherTrial.mjs · T310606855 |
+| ISS-021 | Medium | `/SO/Report/SOBCPTThoiGian` | Báo cáo phân tích bán hàng theo thời gian trả 0 dòng khi không truyền tường minh ctype/cky_bc/mau_bc. | pgLocal.js chưa áp dụng value_df từ sys_reportparams cho ctype ('3'), cky_bc ('1') và mau_bc ('002'). | `backend/src/pgLocal.js` | Đã sửa & xác minh runtime trên UAT 4173 (HTTP 200, 1.253 dòng). | docs/evidence/20261226/remaining_reports36.json |

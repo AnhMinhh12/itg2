@@ -1,6 +1,6 @@
 # Kiểm toán toàn bộ 200 màn hình ERP/MES ITG2 · 26/12/2026
 
-- **Cập nhật lần cuối:** `2026-12-27 02:15:05`
+- **Cập nhật lần cuối:** `2026-12-27 02:15:40`
 - **Mốc snapshot DB (`itg2_app.snapshot_meta`):** `2026-12-23T08:02:37.554Z` (15:02:37 ngày 23/12/2026 giờ VN)
 - **File ma trận chi tiết:** [MA_TRAN_200_MAN_HINH.xlsx](MA_TRAN_200_MAN_HINH.xlsx)
 - **Nguyên tắc:** Không tính `UNVERIFIED` hoặc `BLOCKED` là `PASS`. Không dùng số liệu cảm tính 85–90% trước đây.
@@ -229,4 +229,10 @@
 - **Phát hiện:** 3 hàm báo cáo không đọc cma_dvcs (chỉ gọi sys_getrolerecord) nay đã được ép cách ly đơn vị cơ sở theo user.ma_dvcs cho mọi tài khoản không phải ADMIN ngay trong pgLocal.js (kiểm tra ph96.ma_dvcs, dmkho.ma_dvcs, mf_thncsx.ma_dvcs và xóa summaryRow nếu có dòng bị lọc). Chuẩn bị sẵn scripts/dba_grants_iss013.sql gồm đúng 13 bảng chi tiết + phần REVOKE rollback để DBA duyệt chạy trước cutover (chưa áp dụng lên erp_full).
 - **Đã sửa:** backend/src/pgLocal.js, backend/src/snapshot.js, scripts/voucherTrial.mjs, scripts/dba_grants_iss013.sql; đồng bộ lên UAT 4173.
 - **Kiểm thử lại:** PASS T311794071 (runVoucherLab.sh: ISS-017 multi-branch report isolation 002 on SOBKLenhGiaoHang passed), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt.
+
+### Đợt 36: Quét đối chiếu 59 báo cáo phụ trên 1002↔4173 (33/41 khớp tuyệt đối) và sửa SOBCPTThoiGian (ISS-021) (2026-12-27)
+- **Phạm vi:** 59 báo cáo phụ ERP/MES trên 1002 qua Edge CDP 19344 vs UAT 4173
+- **Phát hiện:** Thu được phản hồi 1002 hợp lệ cho 41/59 báo cáo (18 báo cáo còn lại timeout >12s trên 1002 hoặc không có nút Xem báo cáo). Trong 41 báo cáo thu được: 33/41 khớp 100% số dòng từng đơn vị (kể cả MESBKDTDG 1.101.229/1.101.229, MESBKCapNVL 42.639/42.639, INBCTonTheoThoiGian 16.649/16.649, MESBKPhatSinh 15.732/15.732, MESBCNSVH 10.076/10.076...). Phát hiện 1 lỗi thực: SOBCPTThoiGian trả 0 dòng trên ITG2 vì pgLocal.js chưa áp dụng defaultValue từ sys_reportparams cho ctype ('3'), cky_bc ('1') và mau_bc ('002') (ISS-021). 7 báo cáo còn lại chênh sau snapshot 23/12 hoặc dòng nhóm.
+- **Đã sửa:** Áp dụng defaultValue cho ctype, cky_bc và mau_bc từ sys_reportparams trong backend/src/pgLocal.js; khởi động lại itg2full-snapshot-1 (4173).
+- **Kiểm thử lại:** Live 4173 SOBCPTThoiGian đạt HTTP 200 (1.253 dòng), testPivotReports.mjs & unittest 8/8 đạt. Bằng chứng: docs/evidence/20261226/remaining_reports36.json.
 

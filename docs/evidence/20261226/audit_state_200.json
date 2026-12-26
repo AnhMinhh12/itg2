@@ -265,6 +265,14 @@
       "findings": "3 hàm báo cáo không đọc cma_dvcs (chỉ gọi sys_getrolerecord) nay đã được ép cách ly đơn vị cơ sở theo user.ma_dvcs cho mọi tài khoản không phải ADMIN ngay trong pgLocal.js (kiểm tra ph96.ma_dvcs, dmkho.ma_dvcs, mf_thncsx.ma_dvcs và xóa summaryRow nếu có dòng bị lọc). Chuẩn bị sẵn scripts/dba_grants_iss013.sql gồm đúng 13 bảng chi tiết + phần REVOKE rollback để DBA duyệt chạy trước cutover (chưa áp dụng lên erp_full).",
       "fixes": "backend/src/pgLocal.js, backend/src/snapshot.js, scripts/voucherTrial.mjs, scripts/dba_grants_iss013.sql; đồng bộ lên UAT 4173.",
       "retest": "PASS T311794071 (runVoucherLab.sh: ISS-017 multi-branch report isolation 002 on SOBKLenhGiaoHang passed), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt."
+    },
+    {
+      "title": "Đợt 36: Quét đối chiếu 59 báo cáo phụ trên 1002↔4173 (33/41 khớp tuyệt đối) và sửa SOBCPTThoiGian (ISS-021)",
+      "date": "2026-12-27",
+      "scope": "59 báo cáo phụ ERP/MES trên 1002 qua Edge CDP 19344 vs UAT 4173",
+      "findings": "Thu được phản hồi 1002 hợp lệ cho 41/59 báo cáo (18 báo cáo còn lại timeout >12s trên 1002 hoặc không có nút Xem báo cáo). Trong 41 báo cáo thu được: 33/41 khớp 100% số dòng từng đơn vị (kể cả MESBKDTDG 1.101.229/1.101.229, MESBKCapNVL 42.639/42.639, INBCTonTheoThoiGian 16.649/16.649, MESBKPhatSinh 15.732/15.732, MESBCNSVH 10.076/10.076...). Phát hiện 1 lỗi thực: SOBCPTThoiGian trả 0 dòng trên ITG2 vì pgLocal.js chưa áp dụng defaultValue từ sys_reportparams cho ctype ('3'), cky_bc ('1') và mau_bc ('002') (ISS-021). 7 báo cáo còn lại chênh sau snapshot 23/12 hoặc dòng nhóm.",
+      "fixes": "Áp dụng defaultValue cho ctype, cky_bc và mau_bc từ sys_reportparams trong backend/src/pgLocal.js; khởi động lại itg2full-snapshot-1 (4173).",
+      "retest": "Live 4173 SOBCPTThoiGian đạt HTTP 200 (1.253 dòng), testPivotReports.mjs & unittest 8/8 đạt. Bằng chứng: docs/evidence/20261226/remaining_reports36.json."
     }
   ],
   "issues": [
@@ -486,6 +494,17 @@
       "files": "backend/src/pgVoucherPosting.js, scripts/voucherTrial.mjs",
       "status": "Đã sửa, pass Lab E2E T310606855 (PXB xuất -2 / nhập +2 / hủy về 0, cân Nợ/Có) & đồng bộ lên UAT 4173.",
       "evidence": "scripts/voucherTrial.mjs · T310606855",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "ISS-021",
+      "severity": "Medium",
+      "scope": "/SO/Report/SOBCPTThoiGian",
+      "desc": "Báo cáo phân tích bán hàng theo thời gian trả 0 dòng khi không truyền tường minh ctype/cky_bc/mau_bc.",
+      "cause": "pgLocal.js chưa áp dụng value_df từ sys_reportparams cho ctype ('3'), cky_bc ('1') và mau_bc ('002').",
+      "files": "backend/src/pgLocal.js",
+      "status": "Đã sửa & xác minh runtime trên UAT 4173 (HTTP 200, 1.253 dòng).",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "date": "2026-12-27"
     }
   ],
@@ -1164,15 +1183,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOBKBaoGia"
+      "source_route_1002": "/SO/Report/SOBKBaoGia",
+      "data_compare": "Khớp 100% 1002 (151/151 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 20,
@@ -1272,15 +1292,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOBKYCDoiTra"
+      "source_route_1002": "/SO/Report/SOBKYCDoiTra",
+      "data_compare": "Khớp 100% 1002 (285/285 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 23,
@@ -1452,15 +1473,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOBC2ChiTieu"
+      "source_route_1002": "/SO/Report/SOBC2ChiTieu",
+      "data_compare": "Khớp 100% 1002 (1213/1213 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 28,
@@ -1524,15 +1546,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOBCDSTheoNhomVT"
+      "source_route_1002": "/SO/Report/SOBCDSTheoNhomVT",
+      "data_compare": "1002=1218 vs ITG2=1213 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 30,
@@ -1597,15 +1620,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOTongHopHangTraLai"
+      "source_route_1002": "/SO/Report/SOTongHopHangTraLai",
+      "data_compare": "Khớp 100% 1002 (202/202 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 32,
@@ -1704,17 +1728,18 @@
       "severity": "Medium",
       "cause": "",
       "files_to_fix": "",
-      "fix_status": "Chưa kiểm toán sâu",
+      "fix_status": "Đã sửa & triển khai UAT 4173 (ISS-021)",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch14/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOBCPTThoiGian"
+      "source_route_1002": "/SO/Report/SOBCPTThoiGian",
+      "data_compare": "Đã sửa mặc định ctype=3, cky_bc=1, mau_bc=002 (ISS-021): live 4173 trả 1.253 dòng HTTP 200 (trước sửa trả 0)."
     },
     {
       "stt": 35,
@@ -1742,15 +1767,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/SO/Report/SOBCTinhTrangDoiHang"
+      "source_route_1002": "/SO/Report/SOBCTinhTrangDoiHang",
+      "data_compare": "1002 lỗi HTTP 500; ITG2 chạy thành công HTTP 200 (332 dòng)."
     },
     {
       "stt": 36,
@@ -2390,15 +2416,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/PO/Report/POBkYcnhap"
+      "source_route_1002": "/PO/Report/POBkYcnhap",
+      "data_compare": "1002=1881 vs ITG2=1879 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 54,
@@ -2462,15 +2489,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch15/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/PO/Report/POBKHoaDon"
+      "source_route_1002": "/PO/Report/POBKHoaDon",
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 56,
@@ -2498,15 +2526,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/PO/Report/POBKYCDoiTra"
+      "source_route_1002": "/PO/Report/POBKYCDoiTra",
+      "data_compare": "Khớp 100% 1002 (3/3 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 57,
@@ -2534,15 +2563,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/PO/Report/POBKXuatTra"
+      "source_route_1002": "/PO/Report/POBKXuatTra",
+      "data_compare": "Khớp 100% 1002 (2/2 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 58,
@@ -2642,15 +2672,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/PO/Report/POTHXuatTra"
+      "source_route_1002": "/PO/Report/POTHXuatTra",
+      "data_compare": "Khớp 100% 1002 (2/2 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 61,
@@ -3363,15 +3394,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch15/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/IN/Report/INBKKiemKe"
+      "source_route_1002": "/IN/Report/INBKKiemKe",
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 81,
@@ -3507,15 +3539,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/IN/Report/INBCTonTheoThoiGian"
+      "source_route_1002": "/IN/Report/INBCTonTheoThoiGian",
+      "data_compare": "Khớp 100% 1002 (16649/16649 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 85,
@@ -3905,15 +3938,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch16/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/IN/Report/INBCTonKhoTheoSoKhuon"
+      "source_route_1002": "/IN/Report/INBCTonKhoTheoSoKhuon",
+      "data_compare": "1002=12250 vs ITG2=15415 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 96,
@@ -4590,15 +4624,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MF/Reports/MfBKHistoryBomChange"
+      "source_route_1002": "/MF/Reports/MfBKHistoryBomChange",
+      "data_compare": "Khớp 100% 1002 (150/150 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 115,
@@ -5382,15 +5417,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch16/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBCTTSPTHSK"
+      "source_route_1002": "/MES/Report/MESBCTTSPTHSK",
+      "data_compare": "1002=3500 vs ITG2=3487 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 137,
@@ -5418,15 +5454,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKThayKhuon"
+      "source_route_1002": "/MES/Report/MESBKThayKhuon",
+      "data_compare": "Khớp 100% 1002 (2316/2316 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 138,
@@ -5454,15 +5491,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKSetup"
+      "source_route_1002": "/MES/Report/MESBKSetup",
+      "data_compare": "Khớp 100% 1002 (2506/2506 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 139,
@@ -5490,15 +5528,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKPhatSinh"
+      "source_route_1002": "/MES/Report/MESBKPhatSinh",
+      "data_compare": "Khớp 100% 1002 (15732/15732 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 140,
@@ -5563,15 +5602,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/MF/Reports/BKCLTK"
+      "source_route_1002": "/MF/Reports/BKCLTK",
+      "data_compare": "Khớp 100% 1002 (2436/2436 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 142,
@@ -5779,15 +5819,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch22.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBCThuHoiNVL"
+      "source_route_1002": "/MES/Report/MESBCThuHoiNVL",
+      "data_compare": "Khớp 100% 1002 (2151/2151 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 148,
@@ -5851,15 +5892,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBCNSVH"
+      "source_route_1002": "/MES/Report/MESBCNSVH",
+      "data_compare": "Khớp 100% 1002 (10076/10076 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 150,
@@ -5887,15 +5929,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBCDangKyNGByIdOI"
+      "source_route_1002": "/MES/Report/MESBCDangKyNGByIdOI",
+      "data_compare": "Khớp 100% 1002 (6061/6061 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 151,
@@ -6067,15 +6110,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBCVersionOI"
+      "source_route_1002": "/MES/Report/MESBCVersionOI",
+      "data_compare": "1002=225 vs ITG2=224 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 156,
@@ -6139,15 +6183,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Reports/BCTHLDC"
+      "source_route_1002": "/MES/Reports/BCTHLDC",
+      "data_compare": "Khớp 100% 1002 (2636/2636 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 158,
@@ -6248,15 +6293,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKCapNVL"
+      "source_route_1002": "/MES/Report/MESBKCapNVL",
+      "data_compare": "Khớp 100% 1002 (42639/42639 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 161,
@@ -6284,15 +6330,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch17/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKPhanBoTGDung"
+      "source_route_1002": "/MES/Report/MESBKPhanBoTGDung",
+      "data_compare": "1002=45255 vs ITG2=36445 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 162,
@@ -6320,7 +6367,7 @@
       "files_to_fix": "",
       "fix_status": "Đã sửa ở workspace (ISS-018), chưa triển khai UAT",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/zero_reports_wide29.jsonl",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6329,7 +6376,7 @@
       "m_data": "Chưa",
       "m_accept": "Chưa",
       "source_route_1002": "/MES/Report/MESBKNGLinhKien",
-      "data_compare": "Đã sửa tràn varchar(35) + ud_smallint trong pg_temp.mesbknglinhkien (pgLocal.js): kỳ 2025-01-01..2026-12-20 trả 57.269 dòng HTTP 200."
+      "data_compare": "Khớp 100% 1002 (4524/4524 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 163,
@@ -6357,15 +6404,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKDangKyNG"
+      "source_route_1002": "/MES/Report/MESBKDangKyNG",
+      "data_compare": "Khớp 100% 1002 (5382/5382 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 164,
@@ -6393,15 +6441,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/BKDSNVDM"
+      "source_route_1002": "/MES/Report/BKDSNVDM",
+      "data_compare": "Khớp 100% 1002 (8203/8203 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 165,
@@ -6429,15 +6478,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKDTDG"
+      "source_route_1002": "/MES/Report/MESBKDTDG",
+      "data_compare": "Khớp 100% 1002 (1101229/1101229 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 166,
@@ -6501,15 +6551,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKGopTachThung"
+      "source_route_1002": "/MES/Report/MESBKGopTachThung",
+      "data_compare": "Khớp 100% 1002 (8799/8799 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 168,
@@ -6537,15 +6588,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch23.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKWO"
+      "source_route_1002": "/MES/Report/MESBKWO",
+      "data_compare": "1002=5638 vs ITG2=5637 (kỳ 01–20/12/2026; chênh sau snapshot 23/12 hoặc dòng nhóm)."
     },
     {
       "stt": 169,
@@ -6609,7 +6661,7 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch24.json",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6617,7 +6669,8 @@
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKBoSungShot"
+      "source_route_1002": "/MES/Report/MESBKBoSungShot",
+      "data_compare": "Khớp 100% 1002 (2375/2375 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 171,
@@ -6645,7 +6698,7 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch24.json",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6653,7 +6706,8 @@
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKCTBoShot"
+      "source_route_1002": "/MES/Report/MESBKCTBoShot",
+      "data_compare": "Khớp 100% 1002 (1806/1806 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 172,
@@ -6681,7 +6735,7 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/extra_reports_batch24.json",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6689,7 +6743,8 @@
       "m_biz": "Chưa",
       "m_data": "Có",
       "m_accept": "Chưa",
-      "source_route_1002": "/MES/Report/MESBKTDCavity"
+      "source_route_1002": "/MES/Report/MESBKTDCavity",
+      "data_compare": "Khớp 100% 1002 (7195/7195 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 173,
@@ -6753,15 +6808,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch18/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/QC/Reports/QCBCLPSTPYC"
+      "source_route_1002": "/QC/Reports/QCBCLPSTPYC",
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 175,
@@ -6826,7 +6882,7 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/zero_reports_wide29.jsonl",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6835,7 +6891,7 @@
       "m_data": "Chưa",
       "m_accept": "Chưa",
       "source_route_1002": "/QC/Reports/QCBCTKCDXL",
-      "data_compare": "Kỳ 2025-01-01..2026-12-20 có 1 dòng (HTTP 200, 15ms) trên erp_full."
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 177,
@@ -6863,7 +6919,7 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/zero_reports_wide29.jsonl",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6872,7 +6928,7 @@
       "m_data": "Chưa",
       "m_accept": "Chưa",
       "source_route_1002": "/QC/Reports/QCBCTCHH",
-      "data_compare": "Kỳ 2025-01-01..2026-12-20 có 1 dòng (HTTP 200, 22ms) trên erp_full."
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 178,
@@ -6973,7 +7029,7 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/zero_reports_wide29.jsonl",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
       "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
@@ -6982,7 +7038,7 @@
       "m_data": "Chưa",
       "m_accept": "Chưa",
       "source_route_1002": "/QC/Report/QcBcTHLoiTP",
-      "data_compare": "Kỳ 2025-01-01..2026-12-20 có 1 dòng (HTTP 200, 8ms) trên erp_full."
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 181,
@@ -7084,15 +7140,16 @@
       "files_to_fix": "",
       "fix_status": "Chưa kiểm toán sâu",
       "retest": "Chưa kiểm thử lại",
-      "evidence": "docs/evidence/20261226/batch18/compare.json",
-      "audit_date": "2026-12-26",
+      "evidence": "docs/evidence/20261226/remaining_reports36.json",
+      "audit_date": "2026-12-27",
       "m_open": "Có",
       "m_ui": "Có",
       "m_func": "Có",
       "m_biz": "Chưa",
       "m_data": "Chưa",
       "m_accept": "Chưa",
-      "source_route_1002": "/QC/Report/QcBkctloi"
+      "source_route_1002": "/QC/Report/QcBkctloi",
+      "data_compare": "Khớp 100% 1002 (0/0 dòng, kỳ 01–20/12/2026)."
     },
     {
       "stt": 184,

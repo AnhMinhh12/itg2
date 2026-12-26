@@ -207,7 +207,8 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
 
   const state = String(repMeta.state || '').trim()
   const gridId = String(activeTpl?.gridId || state).trim()
-  const repId = String(activeTpl?.repId || '001').trim()
+  const defaultMauBc = (repMeta.filters || []).find((f) => f.key === 'mau_bc' && f.defaultValue)?.defaultValue
+  const repId = String((template ? activeTpl?.repId : (defaultMauBc || activeTpl?.repId)) || '001').trim()
   const lastSeg = String(route || '').split('/').filter(Boolean).pop() || ''
 
   const FN_ALIASES = {
