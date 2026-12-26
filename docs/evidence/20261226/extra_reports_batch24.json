@@ -1,0 +1,140 @@
+[
+  {
+    "app": "MES",
+    "title": "Bảng kê đóng thùng theo NV đứng máy",
+    "route": "/MES/Report/MESBKDongThung",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 597826,
+    "httpItg2": 200,
+    "totalItg2": 597826,
+    "pgFn": "mesbkdongthung",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê bổ sung shot",
+    "route": "/MES/Report/MESBKBoSungShot",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 2375,
+    "httpItg2": 200,
+    "totalItg2": 2375,
+    "pgFn": "mesbkbosungshot",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê chi tiết bỏ shot",
+    "route": "/MES/Report/MESBKCTBoShot",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 1806,
+    "httpItg2": 200,
+    "totalItg2": 1806,
+    "pgFn": "mesbkctboshot",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê thay đổi cavity",
+    "route": "/MES/Report/MESBKTDCavity",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 7195,
+    "httpItg2": 200,
+    "totalItg2": 7195,
+    "pgFn": "mesbktdcavity",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo tỷ lệ lỗi nguyên vật liệu",
+    "route": "/MES/QC/Report/QcBcTLLoiNVL",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 7195,
+    "httpItg2": 200,
+    "totalItg2": 2547,
+    "pgFn": "qcbctlloinvl",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo tổng hợp lỗi nguyên vật liệu",
+    "route": "/MES/QC/Report/QcBcTHLoiNVL",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 7195,
+    "httpItg2": 200,
+    "totalItg2": 60,
+    "pgFn": "qcbcthloinvl",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê phiếu IQC, IPQC",
+    "route": "/MES/QC/Report/QcBkIQCIPQC",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 7195,
+    "httpItg2": 200,
+    "totalItg2": 18380,
+    "pgFn": "qcbkiqcipqc",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê chi tiết bài kiểm tra theo mã hàng",
+    "route": "/MES/QC/Report/BKCTQCDmvt",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 7195,
+    "httpItg2": 200,
+    "totalItg2": 15162,
+    "pgFn": "bkctqcdmvt",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  }
+]

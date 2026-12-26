@@ -62,6 +62,7 @@ function Logo3SERP({ app, onClick }) {
 }
 
 export function TopNavbar({
+  account,
   app = 'ERP',
   currentRoute,
   onNavigate,
@@ -334,7 +335,7 @@ export function TopNavbar({
               userOpen ? 'bg-[#2a7fb2]' : 'bg-[#005E9C] hover:bg-[#2a7fb2]'
             }`}
           >
-            <span>IT.ERP</span>
+            <span>{account?.username || 'IT.ERP'}</span>
             <ChevronDown className="w-3.5 h-3.5 fill-white" />
           </button>
 
@@ -351,6 +352,11 @@ export function TopNavbar({
                 <LayoutGrid className="w-4 h-4 text-[#005E9C] fill-[#005E9C]" />
                 <span>{app==='MES'?'Chọn ứng dụng':'CHỌN ỨNG DỤNG'}</span>
               </button>
+              {account?.role === 'ADMIN' && <button type="button"
+                className="w-full px-3.5 py-2 flex items-center gap-2.5 hover:bg-[#edf5fc] text-left cursor-pointer"
+                onClick={() => {setUserOpen(false); onUserAction('accounts')}}>
+                <User className="w-4 h-4 text-[#005E9C]" />Quản trị tài khoản
+              </button>}
               {app!=='MES' && <button
                 type="button"
                 onClick={() => {

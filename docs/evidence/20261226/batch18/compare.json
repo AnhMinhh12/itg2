@@ -1,0 +1,4916 @@
+[
+  {
+    "route": "/MES/Report/MESBKDTDG",
+    "name": "Bảng kê đóng thùng, đóng gói theo serial sản phẩm",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKDTDG",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKDTDG",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKDTDG",
+        "title": "Bảng kê đóng thùng, đóng gói theo serial sản phẩm",
+        "headings": [
+          "BẢNG KÊ ĐÓNG THÙNG, ĐÓNG GÓI THEO SERIAL SẢN PHẨM"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã sản phẩm",
+          "Serial tem thùng",
+          "Serial tem SP",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 285
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKDTDG",
+        "title": "Bảng kê đóng thùng, đóng gói theo serial sản phẩm - 3SMES",
+        "headings": [
+          "BẢNG KÊ ĐÓNG THÙNG, ĐÓNG GÓI THEO SERIAL SẢN PHẨM"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã sản phẩm",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã sản phẩm",
+          "Serial tem thùng",
+          "Serial tem SP",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 308
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 22
+    }
+  },
+  {
+    "route": "/MES/Report/BKDGDT",
+    "name": "Bảng kê đóng gói, đóng thùng",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/BKDGDT",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/BKDGDT",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/BKDGDT",
+        "title": "Bảng kê đóng gói, đóng thùng",
+        "headings": [
+          "BẢNG KÊ ĐÓNG GÓI, ĐÓNG THÙNG"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã VT",
+          "Mã dây chuyền",
+          "Số WO",
+          "Serial thùng TP",
+          "Mã ĐVCS",
+          "Nhóm theo phiên",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 335
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/BKDGDT",
+        "title": "Bảng kê đóng gói, đóng thùng - 3SMES",
+        "headings": [
+          "BẢNG KÊ ĐÓNG GÓI, ĐÓNG THÙNG"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã VT",
+          "Chọn Mã dây chuyền",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày *",
+          "Đến ngày *",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã VT",
+          "Mã dây chuyền",
+          "Số WO",
+          "Serial thùng TP",
+          "Mã ĐVCS",
+          "Nhóm theo phiên *",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 400
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 24
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKGopTachThung",
+    "name": "Bảng kê gộp, tách thùng",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKGopTachThung",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKGopTachThung",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKGopTachThung",
+        "title": "Bảng kê gộp, tách thùng",
+        "headings": [
+          "BẢNG KÊ GỘP, TÁCH THÙNG"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã sản phẩm",
+          "ID Tem",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 5,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 183
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKGopTachThung",
+        "title": "Bảng kê gộp, tách thùng - 3SMES",
+        "headings": [
+          "BẢNG KÊ GỘP, TÁCH THÙNG"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã sản phẩm",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày *",
+          "Đến ngày *",
+          "Mã sản phẩm",
+          "ID Tem",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 206
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 21
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKWO",
+    "name": "Bảng kê Work Order",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKWO",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKWO",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKWO",
+        "title": "Bảng kê Work Order",
+        "headings": [
+          "BẢNG KÊ WORK ORDER"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Mã WO",
+          "Mã sản phẩm",
+          "Lệnh sản xuất",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 226
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKWO",
+        "title": "Bảng kê Work Order - 3SMES",
+        "headings": [
+          "BẢNG KÊ WORK ORDER"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã dây chuyền",
+          "Chọn Mã sản phẩm",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Mã WO",
+          "Mã sản phẩm",
+          "Lệnh sản xuất",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 249
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 23
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKDongThung",
+    "name": "Bảng kê đóng thùng theo nhân viên đứng máy",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKDongThung",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKDongThung",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:502695\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:502969\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:503127\n    at Scope.$broadcast (http"
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKDongThung",
+        "title": "Bảng kê đóng thùng theo nhân viên đứng máy",
+        "headings": [
+          "BẢNG KÊ ĐÓNG THÙNG THEO NHÂN VIÊN ĐỨNG MÁY"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã dây chuyền",
+          "Mã sản phẩm",
+          "Mã W/O",
+          "Mã nhân viên",
+          "Serial",
+          "Mã lô",
+          "Số thùng",
+          "Mã ĐVCS",
+          "Nhóm theo phiên",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 14,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 343
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKDongThung",
+        "title": "Bảng kê đóng thùng theo nhân viên đứng máy - 3SMES",
+        "headings": [
+          "BẢNG KÊ ĐÓNG THÙNG THEO NHÂN VIÊN ĐỨNG MÁY"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã dây chuyền",
+          "Chọn Mã sản phẩm",
+          "Chọn Mã nhân viên",
+          "Chọn Mã lô",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã dây chuyền",
+          "Mã sản phẩm",
+          "Mã W/O",
+          "Mã nhân viên",
+          "Serial",
+          "Mã lô",
+          "Số thùng",
+          "Mã ĐVCS",
+          "Nhóm theo phiên *",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 15,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 408
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 26
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKBoSungShot",
+    "name": "Bảng kê bổ sung shot",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKBoSungShot",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKBoSungShot",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKBoSungShot",
+        "title": "Bảng kê bổ sung shot",
+        "headings": [
+          "BẢNG KÊ BỔ SUNG SHOT"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Work order",
+          "Phiên làm việc",
+          "Mã sản phẩm",
+          "Mã nhân viên",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 233
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKBoSungShot",
+        "title": "Bảng kê bổ sung shot - 3SMES",
+        "headings": [
+          "BẢNG KÊ BỔ SUNG SHOT"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã dây chuyền",
+          "Chọn Mã sản phẩm",
+          "Chọn Mã nhân viên",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Work order",
+          "Phiên làm việc",
+          "Mã sản phẩm",
+          "Mã nhân viên",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 256
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 23
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKCTBoShot",
+    "name": "Bảng kê chi tiết bỏ shot",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKCTBoShot",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKCTBoShot",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:487510\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:487784\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:488173\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:487942\n    at Scope.$broadcast (http"
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKCTBoShot",
+        "title": "Bảng kê chi tiết bỏ shot",
+        "headings": [
+          "BẢNG KÊ CHI TIẾT BỎ SHOT"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Work Order",
+          "Phiên làm việc",
+          "Mã sản phẩm",
+          "Mã nhân viên",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 261
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKCTBoShot",
+        "title": "Bảng kê chi tiết bỏ shot - 3SMES",
+        "headings": [
+          "BẢNG KÊ CHI TIẾT BỎ SHOT"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã dây chuyền",
+          "Chọn Work Order",
+          "Chọn Mã sản phẩm",
+          "Chọn Mã nhân viên",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày *",
+          "Đến ngày *",
+          "Mã dây chuyền",
+          "Work Order",
+          "Phiên làm việc",
+          "Mã sản phẩm",
+          "Mã nhân viên",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 284
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 25
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKTDCavity",
+    "name": "Bảng kê thay đổi cavity",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKTDCavity",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKTDCavity",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:530335\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:530609\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:530998\n    at Scope.$broadcast (http",
+        "TypeError: Cannot read properties of undefined (reading 'where_search')\n    at http://10.0.6.2:1002/bundles/ERPMES?v=fgMEyAoIvbevm8NmdB-wweTE-6poP4PnPGcflrTUYsE1:1:530767\n    at Scope.$broadcast (http"
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKTDCavity",
+        "title": "Bảng kê thay đổi cavity",
+        "headings": [
+          "BẢNG KÊ THAY ĐỔI CAVITY"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Work Order",
+          "Phiên làm việc",
+          "Mã khuôn",
+          "Mã sản phẩm",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 255
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKTDCavity",
+        "title": "Bảng kê thay đổi cavity - 3SMES",
+        "headings": [
+          "BẢNG KÊ THAY ĐỔI CAVITY"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã dây chuyền",
+          "Chọn Work Order",
+          "Chọn Mã khuôn",
+          "Chọn Mã sản phẩm",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày *",
+          "Đến ngày *",
+          "Mã dây chuyền",
+          "Work Order",
+          "Phiên làm việc",
+          "Mã khuôn",
+          "Mã sản phẩm",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 278
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 25
+    }
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCLPSTPYC",
+    "name": "Báo cáo lỗi phát sinh từ phiếu yêu cầu",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCLPSTPYC",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCLPSTPYC",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCLPSTPYC",
+        "title": "Báo cáo lỗi phát sinh từ phiếu yêu cầu",
+        "headings": [
+          "BÁO CÁO LỖI PHÁT SINH TỪ PHIẾU YÊU CẦU"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Loại giao dịch",
+          "Mã vật tư",
+          "Mã lỗi",
+          "Mã nhân viên",
+          "ĐVCS",
+          "Nhóm theo phiếu",
+          "Mãu báo cáo"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 383
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCLPSTPYC",
+        "title": "Báo cáo lỗi phát sinh từ phiếu yêu cầu - 3SMES",
+        "headings": [
+          "BÁO CÁO LỖI PHÁT SINH TỪ PHIẾU YÊU CẦU"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã vật tư",
+          "Chọn Mã lỗi",
+          "Chọn Mã nhân viên",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Loại giao dịch",
+          "Mã vật tư",
+          "Mã lỗi",
+          "Mã nhân viên",
+          "ĐVCS",
+          "Nhóm theo phiếu *",
+          "Mãu báo cáo *"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 373
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 24
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTLLoiNVL",
+    "name": "Báo cáo tỷ lệ lỗi nguyên vật liệu",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTLLoiNVL",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTLLoiNVL",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTLLoiNVL",
+        "title": "Báo cáo tỷ lệ lỗi nguyên vật liệu",
+        "headings": [
+          "BÁO CÁO TỶ LỆ LỖI NGUYÊN VẬT LIỆU"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã VT",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 266
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTLLoiNVL",
+        "title": "Báo cáo tỷ lệ lỗi nguyên vật liệu - 3SMES",
+        "headings": [
+          "BÁO CÁO TỶ LỆ LỖI NGUYÊN VẬT LIỆU"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã VT",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã VT",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 268
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 27
+    }
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCTKCDXL",
+    "name": "Báo cáo tồn kho chưa được xử lý",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCTKCDXL",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCTKCDXL",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCTKCDXL",
+        "title": "Báo cáo tồn kho chưa được xử lý",
+        "headings": [
+          "BÁO CÁO TỒN KHO CHƯA ĐƯỢC XỬ LÝ"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Loại giao dịch",
+          "Mã lỗi",
+          "Mã nhân viên",
+          "Mã sản phẩm",
+          "ĐVCS",
+          "Nhóm theo phiếu",
+          "Mãu báo cáo"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 367
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCTKCDXL",
+        "title": "Báo cáo tồn kho chưa được xử lý - 3SMES",
+        "headings": [
+          "BÁO CÁO TỒN KHO CHƯA ĐƯỢC XỬ LÝ"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã lỗi",
+          "Chọn Mã nhân viên",
+          "Chọn Mã sản phẩm",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Loại giao dịch",
+          "Mã lỗi",
+          "Mã nhân viên",
+          "Mã sản phẩm",
+          "ĐVCS",
+          "Nhóm theo phiếu",
+          "Mãu báo cáo *"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 357
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 24
+    }
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCTCHH",
+    "name": "Báo cáo tuyển chọn hàng hóa",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCTCHH",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCTCHH",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCTCHH",
+        "title": "Báo cáo tuyển chọn hàng hóa",
+        "headings": [
+          "BÁO CÁO TUYỂN CHỌN HÀNG HÓA"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Loại giao dịch",
+          "Mã lỗi phát sinh",
+          "Mã NV thống kê",
+          "Mã sản phẩm",
+          "Mã ĐVCS",
+          "Nhóm theo phiếu",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 336
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCTCHH",
+        "title": "Báo cáo tuyển chọn hàng hóa - 3SMES",
+        "headings": [
+          "BÁO CÁO TUYỂN CHỌN HÀNG HÓA"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã lỗi phát sinh",
+          "Chọn Mã NV thống kê",
+          "Chọn Mã sản phẩm",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Loại giao dịch",
+          "Mã lỗi phát sinh",
+          "Mã NV thống kê",
+          "Mã sản phẩm",
+          "Mã ĐVCS",
+          "Nhóm theo phiếu",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 379
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 25
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTLLoiTP",
+    "name": "Báo cáo tỷ lệ lỗi sản phẩm sản xuất",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTLLoiTP",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTLLoiTP",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTLLoiTP",
+        "title": "Báo cáo tỷ lệ lỗi sản phẩm sản xuất",
+        "headings": [
+          "BÁO CÁO TỶ LỆ LỖI SẢN PHẨM SẢN XUẤT"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Đơn vị cơ sở",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 276
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTLLoiTP",
+        "title": "Báo cáo tỷ lệ lỗi sản phẩm sản xuất - 3SMES",
+        "headings": [
+          "BÁO CÁO TỶ LỆ LỖI SẢN PHẨM SẢN XUẤT"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Vật tư",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Đơn vị cơ sở",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 275
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 27
+    }
+  },
+  {
+    "route": "/MES/QC/Reports/QCBCTHSLMLSPTT",
+    "name": "Báo cáo tổng hợp số lượng mã lỗi sản phẩm theo tháng",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCTHSLMLSPTT",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCTHSLMLSPTT",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Reports/QCBCTHSLMLSPTT",
+        "title": "Báo cáo tổng hợp số lượng mã lỗi sản phẩm theo tháng",
+        "headings": [
+          "BÁO CÁO TỔNG HỢP SỐ LƯỢNG MÃ LỖI SẢN PHẨM THEO THÁNG"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Loại giao dịch",
+          "Mã lỗi phát sinh",
+          "Mã nv thống kê",
+          "Mã vật tư",
+          "Mã đvcs",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 339
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Reports/QCBCTHSLMLSPTT",
+        "title": "Báo cáo tổng hợp số lượng mã lỗi sản phẩm theo tháng - 3SMES",
+        "headings": [
+          "BÁO CÁO TỔNG HỢP SỐ LƯỢNG MÃ LỖI SẢN PHẨM THEO THÁNG"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã lỗi phát sinh",
+          "Chọn Mã nv thống kê",
+          "Chọn Mã vật tư",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Loại giao dịch",
+          "Mã lỗi phát sinh",
+          "Mã nv thống kê",
+          "Mã vật tư",
+          "Mã đvcs",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 340
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 24
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTHLoiTP",
+    "name": "Báo cáo tổng hợp lỗi sản phẩm sản xuất",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTHLoiTP",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTHLoiTP",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTHLoiTP",
+        "title": "Báo cáo tổng hợp lỗi sản phẩm sản xuất",
+        "headings": [
+          "BÁO CÁO TỔNG HỢP LỖI SẢN PHẨM SẢN XUẤT"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Mã ĐVCS",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 295
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTHLoiTP",
+        "title": "Báo cáo tổng hợp lỗi sản phẩm sản xuất - 3SMES",
+        "headings": [
+          "BÁO CÁO TỔNG HỢP LỖI SẢN PHẨM SẢN XUẤT"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 318
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 27
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QcBcTHLoiNVL",
+    "name": "Báo cáo tổng hợp lỗi nguyên vật liệu",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTHLoiNVL",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTHLoiNVL",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBcTHLoiNVL",
+        "title": "Báo cáo tổng hợp lỗi nguyên vật liệu",
+        "headings": [
+          "BÁO CÁO TỔNG HỢP LỖI NGUYÊN VẬT LIỆU"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã VT",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 272
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QcBcTHLoiNVL",
+        "title": "Báo cáo tổng hợp lỗi nguyên vật liệu - 3SMES",
+        "headings": [
+          "BÁO CÁO TỔNG HỢP LỖI NGUYÊN VẬT LIỆU"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã VT",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã VT",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 271
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 27
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QcBkIQCIPQC",
+    "name": "Bảng kê phiếu IQC, IPQC",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBkIQCIPQC",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QcBkIQCIPQC",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBkIQCIPQC",
+        "title": "Bảng kê phiếu IQC, IPQC",
+        "headings": [
+          "BẢNG KÊ PHIẾU IQC, IPQC"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Loại phiếu",
+          "Từ ngày CT",
+          "Đến ngày CT",
+          "Mã vật tư",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Mã bài kiểm tra",
+          "Mã công đoạn kiểm tra",
+          "Mã dây chuyền",
+          "Mã NCC",
+          "Mã chi tiêu",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 16,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 464
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QcBkIQCIPQC",
+        "title": "Bảng kê phiếu IQC, IPQC - 3SMES",
+        "headings": [
+          "BẢNG KÊ PHIẾU IQC, IPQC"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT1",
+          "Chọn Nhóm VT2",
+          "Chọn Nhóm VT3",
+          "Chọn Nhóm VT4",
+          "Chọn Nhóm VT5",
+          "Chọn Nhóm VT6",
+          "Chọn Mã bài kiểm tra",
+          "Chọn Mã công đoạn kiểm tra",
+          "Chọn Mã dây chuyền",
+          "Chọn Mã NCC",
+          "Chọn Mã chi tiêu",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Loại phiếu *",
+          "Từ ngày CT",
+          "Đến ngày CT",
+          "Mã vật tư",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Mã bài kiểm tra",
+          "Mã công đoạn kiểm tra",
+          "Mã dây chuyền",
+          "Mã NCC",
+          "Mã chi tiêu",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 18,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 421
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 32
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QcBkctloi",
+    "name": "Bảng kê chi tiết lỗi của phiếu IQC, IPQC",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBkctloi",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QcBkctloi",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QcBkctloi",
+        "title": "Bảng kê chi tiết lỗi của phiếu IQC, IPQC",
+        "headings": [
+          "BẢNG KÊ CHI TIẾT LỖI CỦA PHIẾU IQC, IPQC"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Loại phiếu",
+          "Từ ngày CT",
+          "Đến ngày CT",
+          "Mã vật tư",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Mã bài kiểm tra",
+          "Mã công đoạn kiểm tra",
+          "Mã dây chuyền",
+          "Mã NCC",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 15,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 416
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QcBkctloi",
+        "title": "Bảng kê chi tiết lỗi của phiếu IQC, IPQC - 3SMES",
+        "headings": [
+          "BẢNG KÊ CHI TIẾT LỖI CỦA PHIẾU IQC, IPQC"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT1",
+          "Chọn Nhóm VT2",
+          "Chọn Nhóm VT3",
+          "Chọn Nhóm VT4",
+          "Chọn Nhóm VT5",
+          "Chọn Nhóm VT6",
+          "Chọn Mã bài kiểm tra",
+          "Chọn Mã công đoạn kiểm tra",
+          "Chọn Mã dây chuyền",
+          "Chọn Mã NCC",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Loại phiếu *",
+          "Từ ngày CT",
+          "Đến ngày CT",
+          "Mã vật tư",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Mã bài kiểm tra",
+          "Mã công đoạn kiểm tra",
+          "Mã dây chuyền",
+          "Mã NCC",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 17,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 354
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 31
+    }
+  },
+  {
+    "route": "/MES/QC/Report/QCBKTemTheoPhieuTCHH",
+    "name": "Bảng kê tem theo tình trạng phiếu tuyển chọn hàng hóa",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QCBKTemTheoPhieuTCHH",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/QCBKTemTheoPhieuTCHH",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/QCBKTemTheoPhieuTCHH",
+        "title": "QCBKTemTheoPhieuTCHH",
+        "headings": [
+          "BẢNG KÊ TEM THEO TÌNH TRẠNG PHIẾU TUYỂN CHỌN HÀNG HÓA"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Số CT",
+          "Mã sản phẩm",
+          "Serial thùng",
+          "Mã lô",
+          "Lỗi phát sinh",
+          "Mã ĐVCS",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 316
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/QCBKTemTheoPhieuTCHH",
+        "title": "Bảng kê tem theo tình trạng phiếu tuyển chọn hàng hóa - 3SMES",
+        "headings": [
+          "BẢNG KÊ TEM THEO TÌNH TRẠNG PHIẾU TUYỂN CHỌN HÀNG HÓA"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã sản phẩm",
+          "Chọn Mã lô",
+          "Chọn Lỗi phát sinh",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Số CT",
+          "Mã sản phẩm",
+          "Serial thùng",
+          "Mã lô",
+          "Lỗi phát sinh",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 306
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 25
+    }
+  },
+  {
+    "route": "/MES/QC/Report/BKCTQCDmvt",
+    "name": "Bảng kê chi tiết bài kiểm tra theo mã hàng",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/BKCTQCDmvt",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/Report/BKCTQCDmvt",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/Report/BKCTQCDmvt",
+        "title": "Bảng kê chi tiết bài kiểm tra theo mã hàng",
+        "headings": [
+          "BẢNG KÊ CHI TIẾT BÀI KIỂM TRA THEO MÃ HÀNG"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã vật tư",
+          "Mã bài kiểm tra",
+          "Mã công đoạn kiểm tra",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Phân loại",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 325
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/Report/BKCTQCDmvt",
+        "title": "Bảng kê chi tiết bài kiểm tra theo mã hàng - 3SMES",
+        "headings": [
+          "BẢNG KÊ CHI TIẾT BÀI KIỂM TRA THEO MÃ HÀNG"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Chọn Mã vật tư",
+          "Chọn Mã bài kiểm tra",
+          "Chọn Mã công đoạn kiểm tra",
+          "Chọn Nhóm VT1",
+          "Chọn Nhóm VT2",
+          "Chọn Nhóm VT3",
+          "Chọn Nhóm VT4",
+          "Chọn Nhóm VT5",
+          "Chọn Nhóm VT6",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã vật tư",
+          "Mã bài kiểm tra",
+          "Mã công đoạn kiểm tra",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Phân loại *",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 312
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 27
+    }
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "app": "ERP",
+    "title": "Lịch sử thay đổi giá",
+    "route": "/SO/Report/SOBCLSGia",
+    "qtyKey": "so_luong",
+    "verdict": "NO_1002",
+    "http1002": 0,
+    "total1002": null,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 65,
+    "qtyItg2": null,
+    "pgFn": "sobclsgia",
+    "filters1002": {},
+    "error1002": "ReportResponseTimeout"
+  },
+  {
+    "app": "ERP",
+    "title": "Bảng kê giấy báo giá",
+    "route": "/SO/Report/SOBKBaoGia",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 151,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 151,
+    "qtyItg2": null,
+    "pgFn": "sobkbaogia",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Bảng kê phiếu yêu cầu đổi trả hàng bán",
+    "route": "/SO/Report/SOBKYCDoiTra",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 285,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 285,
+    "qtyItg2": null,
+    "pgFn": "sobkycdoitra",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "23:59:00",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Bảng kê chi tiết hàng bán trả lại",
+    "route": "/SO/Report/SOBKCTHangTraLai",
+    "qtyKey": "so_luong",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 275,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 43,
+    "qtyItg2": null,
+    "pgFn": null,
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Báo cáo bán hàng theo 2 chỉ tiêu",
+    "route": "/SO/Report/SOBC2ChiTieu",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 1213,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 1213,
+    "qtyItg2": null,
+    "pgFn": "sobc2chitieu",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Doanh số bán hàng theo nhóm hàng",
+    "route": "/SO/Report/SOBCDSTheoNhomVT",
+    "qtyKey": "so_luong",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 1218,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 1213,
+    "qtyItg2": null,
+    "pgFn": "sobcdsnhvt",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Tổng hợp hàng bán bị trả lại",
+    "route": "/SO/Report/SOTongHopHangTraLai",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 202,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 202,
+    "qtyItg2": null,
+    "pgFn": "sothtralai",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Báo cáo bán hàng CostDown",
+    "route": "/SO/Report/SOBCBHCostDown",
+    "qtyKey": "so_luong",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 2483,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 2477,
+    "qtyItg2": null,
+    "pgFn": "sobccostdown",
+    "filters1002": {
+      "cnam": "2026",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Tình trạng đổi trả hàng bán",
+    "route": "/SO/Report/SOBCTinhTrangDoiHang",
+    "qtyKey": "so_luong",
+    "verdict": "NO_1002",
+    "http1002": 0,
+    "total1002": null,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 332,
+    "qtyItg2": null,
+    "pgFn": "sobctinhtrangdoihang",
+    "filters1002": {},
+    "error1002": "ReportResponseTimeout"
+  },
+  {
+    "app": "ERP",
+    "title": "Bảng kê phiếu yêu cầu nhập hàng",
+    "route": "/PO/Report/POBkYcnhap",
+    "qtyKey": "so_luong",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 1881,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 1879,
+    "qtyItg2": null,
+    "pgFn": "pobkycnhap",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Bảng kê phiếu yêu cầu đổi trả NCC",
+    "route": "/PO/Report/POBKYCDoiTra",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 3,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 3,
+    "qtyItg2": null,
+    "pgFn": "pobkycdoitra",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Bảng kê phiếu xuất trả lại NCC",
+    "route": "/PO/Report/POBKXuatTra",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 2,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 2,
+    "qtyItg2": null,
+    "pgFn": "pobkxuattra",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Tổng hợp hàng xuất trả lại NCC",
+    "route": "/PO/Report/POTHXuatTra",
+    "qtyKey": "so_luong",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 2,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 2,
+    "qtyItg2": null,
+    "pgFn": "pothxuattra",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Lịch sử thay đổi giá NCC",
+    "route": "/PO/Report/POBCLSGia",
+    "qtyKey": "so_luong",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 592,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 8880,
+    "qtyItg2": null,
+    "pgFn": "pobclsgia",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "ERP",
+    "title": "Báo cáo cấu trúc sản phẩm",
+    "route": "/MF/Reports/MfBcCauTrucSP",
+    "qtyKey": "sl_dinh_muc",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 13839,
+    "qty1002": null,
+    "httpItg2": 200,
+    "totalItg2": 13811,
+    "qtyItg2": null,
+    "pgFn": "mfbccautrucsp",
+    "filters1002": {
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  }
+]

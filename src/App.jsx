@@ -1,3 +1,4 @@
+import AccountAdmin from './components/AccountAdmin'
 import SnapshotHome from './components/SnapshotHome'
 import {snapshotMode, currentUser, logoutLocal} from './services/api'
 import LoginScreen from './components/LoginScreen'
@@ -112,9 +113,10 @@ function getAppFromRoute(route) {
 }
 
 export default function App() {
+  const [account,setAccount] = useState(null)
   const [authenticated,setAuthenticated]=useState(snapshotMode ? null : true)
   useEffect(()=>{
-    if(snapshotMode) currentUser().then(({user})=>setAuthenticated(Boolean(user?.username))).catch(()=>setAuthenticated(false))
+    if(snapshotMode) currentUser().then(({user})=>{setAccount(user); setAuthenticated(Boolean(user?.username))}).catch(()=>setAuthenticated(false))
   },[])
   const [route, setRoute] = useState(readHashRoute)
   const [prodTab, setProdTab] = useState('list')
@@ -215,13 +217,14 @@ export default function App() {
   }, [])
 
   if(authenticated===null) return <p className="p-4">Đang kiểm tra phiên đăng nhập…</p>
-  if(!authenticated) return <LoginScreen app={app} onLogin={()=>{
+  if(!authenticated) return <LoginScreen app={app} onLogin={(_,user)=>{
+    setAccount(user)
     setAuthenticated(true)
     if(route.endsWith('/Account/Login'))navigate('/Main/Dashboards')
   }}/>
   if (route.endsWith('/Account/Login')) {
     const target = app === 'IOTHUB' ? '/IOTHUB/devices' : app === 'MES' ? '/MES/Main/Dashboards' : '/Main/Dashboards'
-    return <LoginScreen app={app} onLogin={() => navigate(target)} />
+    return <LoginScreen app={app} onLogin={(_,user) => {setAccount(user); navigate(target)}} />
   }
 
   const overview = overviewFor(route)
@@ -231,6 +234,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-[#393939]">
       <TopNavbar
+        account={snapshotMode ? account : null}
         app={app}
         currentRoute={route}
         onNavigate={navigate}
@@ -243,6 +247,8 @@ export default function App() {
               logoutLocal().catch(()=>{})
               localStorage.removeItem('itg_local_token')
               localStorage.removeItem('itg_local_user')
+              setAccount(null)
+              setUtilModal(null)
               setAuthenticated(false)
             }
             navigate((app === 'ERP' ? '' : '/' + app) + '/Account/Login')
@@ -351,7 +357,9 @@ export default function App() {
           navigate(target.defaultRoute)
         }}
       />
-      {utilModal==='options'?<SystemOptions close={()=>setUtilModal(null)}/>:<UserUtilityModal mode={utilModal} onClose={()=>setUtilModal(null)}/>}
+      {utilModal==='accounts' && snapshotMode && account?.role==='ADMIN'
+        ? <AccountAdmin actor={account} close={()=>setUtilModal(null)} />
+        : utilModal==='options'?<SystemOptions close={()=>setUtilModal(null)}/>:<UserUtilityModal mode={utilModal} onClose={()=>setUtilModal(null)}/>}
     </div>
   )
 }

@@ -1,0 +1,3793 @@
+[
+  {
+    "route": "/PO/BG0",
+    "name": "Cập nhật báo giá NCC",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/BG0",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/BG0",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/BG0",
+        "title": "Cập nhật báo giá NCC",
+        "headings": [
+          "CẬP NHẬT BÁO GIÁ NCC (12 593)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã nhà cung cấp",
+          "Tên nhà cung cấp",
+          "Liên hệ",
+          "Điện thoại",
+          "Địa chỉ",
+          "Diễn giải",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_BG0Grid_7",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 111,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 11079
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/BG0",
+        "title": "Cập nhật báo giá NCC - 3SERP",
+        "headings": [
+          "CẬP NHẬT BÁO GIÁ NCC(12555)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã nhà cung cấp",
+          "Tên nhà cung cấp",
+          "Liên hệ",
+          "Điện thoại",
+          "Địa chỉ",
+          "Diễn giải"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "12555 dòng",
+          "Trang 1 / 252"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 10260
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 24,
+      "colsItg2Count": 12,
+      "rows1002": 111,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/PO/PR0",
+    "name": "Phiếu yêu cầu mua hàng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/PR0",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/PR0",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/PR0",
+        "title": "Phiếu yêu cầu mua hàng",
+        "headings": [
+          "PHIẾU YÊU CẦU MUA HÀNG (258)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Giao dịch",
+          "Mã Nhân viên",
+          "Tên nhân viên",
+          "Tên bộ phận",
+          "Mức độ",
+          "Diễn giải",
+          "Tổng số lượng",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nv",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_bp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_md",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR0Grid_8",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 110,
+        "pagerHints": [
+          "Tổng số lượng × × × × × × × × × × 1 GĐ duyệt 23"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 5337
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/PR0",
+        "title": "Phiếu yêu cầu mua hàng - 3SERP",
+        "headings": [
+          "PHIẾU YÊU CẦU MUA HÀNG(12908)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Giao dịch",
+          "Mã Nhân viên",
+          "Tên nhân viên",
+          "Tên bộ phận",
+          "Mức độ",
+          "Diễn giải",
+          "Tổng số lượng"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng 1 Hoàn thành 23/12/2026 001-2612-",
+          "12908 dòng",
+          "Trang 1 / 259"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 4455
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 22,
+      "colsItg2Count": 11,
+      "rows1002": 110,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/PO/PO1",
+    "name": "Đơn hàng mua",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/PO1",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/PO1",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/PO1",
+        "title": "Đơn hàng mua",
+        "headings": [
+          "ĐƠN HÀNG MUA (37 170)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã NCC",
+          "Tên NCC",
+          "Người liên lạc",
+          "Điện thoại",
+          "Địa chỉ",
+          "Bộ phận",
+          "Người phụ trách",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Thanh toán",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_bp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_nguoi_phu_trach",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien_mua",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_thue",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 119,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Thanh toán × × × ×"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 15564
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/PO1",
+        "title": "Đơn hàng mua - 3SERP",
+        "headings": [
+          "ĐƠN HÀNG MUA(37083)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã NCC",
+          "Tên NCC",
+          "Người liên lạc",
+          "Điện thoại",
+          "Địa chỉ",
+          "Bộ phận",
+          "Người phụ trách",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Thanh toán"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Thanh toán 1 Đóng ",
+          "37083 dòng",
+          "Trang 1 / 742"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 13285
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 40,
+      "colsItg2Count": 20,
+      "rows1002": 119,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/PO/YCN",
+    "name": "Phiếu yêu cầu nhập hàng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/YCN",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/YCN",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/YCN",
+        "title": "Phiếu yêu cầu nhập hàng",
+        "headings": [
+          "PHIẾU YÊU CẦU NHẬP HÀNG (42 587)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Ngày nhận hàng",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Tên NCC",
+          "Người giao hàng",
+          "Địa chỉ",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_hua_nh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_YCNGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_YCNGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_YCNGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_YCNGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_YCNGrid_5",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 113,
+        "pagerHints": [
+          "Tổng số lượng × × × × × × × × × × × × × 1 Chờ n"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 12803
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/YCN",
+        "title": "Phiếu yêu cầu nhập hàng - 3SERP",
+        "headings": [
+          "PHIẾU YÊU CẦU NHẬP HÀNG(42456)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Ngày nhận hàng",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Tên NCC",
+          "Người giao hàng",
+          "Địa chỉ",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng 1 Duyệt 23/12/2026 001-2612-00080",
+          "42456 dòng",
+          "Trang 1 / 850"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 11943
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 28,
+      "colsItg2Count": 14,
+      "rows1002": 113,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/PO/PR1",
+    "name": "Phiếu nhập hàng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/PR1",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/PR1",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/PR1",
+        "title": "Phiếu nhập hàng",
+        "headings": [
+          "PHIẾU NHẬP HÀNG (42 546)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Ngày HĐ",
+          "Số HĐ",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Tên NCC",
+          "Người giao hàng",
+          "Địa chỉ",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Thanh toán",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_hd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_hd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien_mua",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_thue",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tt",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PR1Grid_1",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 117,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Thanh toán × × × ×"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 12812
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/PR1",
+        "title": "Phiếu nhập hàng - 3SERP",
+        "headings": [
+          "PHIẾU NHẬP HÀNG(42403)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Import dữ liệu từ file Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Ngày HĐ",
+          "Số HĐ",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Tên NCC",
+          "Người giao hàng",
+          "Địa chỉ",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Thanh toán"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Thanh toán 1 Chờ d",
+          "42403 dòng",
+          "Trang 1 / 849"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 13206
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 36,
+      "colsItg2Count": 18,
+      "rows1002": 117,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/PO/RQ2",
+    "name": "Phiếu yêu cầu xuất đổi, trả lại NCC",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/RQ2",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/RQ2",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/RQ2",
+        "title": "Phiếu yêu cầu xuất đổi, trả lại NCC",
+        "headings": [
+          "PHIẾU YÊU CẦU XUẤT ĐỔI, TRẢ LẠI NCC (370)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã NCC",
+          "Tên NCC",
+          "Người liên lạc",
+          "Điện thoại",
+          "Địa chỉ",
+          "Mã NVYC",
+          "Tên NVYC",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Chiết khấu",
+          "Thanh toán",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nvyc",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_nvyc",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien_nt0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_thue",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 120,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Chiết khấu Thanh t"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 13746
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/RQ2",
+        "title": "Phiếu yêu cầu xuất đổi, trả lại NCC - 3SERP",
+        "headings": [
+          "PHIẾU YÊU CẦU XUẤT ĐỔI, TRẢ LẠI NCC(369)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã NCC",
+          "Tên NCC",
+          "Người liên lạc",
+          "Điện thoại",
+          "Địa chỉ",
+          "Mã NVYC",
+          "Tên NVYC",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Chiết khấu",
+          "Thanh toán"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Chiết khấu Thanh t",
+          "369 dòng",
+          "Trang 1 / 8"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 12724
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 42,
+      "colsItg2Count": 21,
+      "rows1002": 120,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/PO/PXC",
+    "name": "Phiếu xuất trả lại NCC",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/PXC",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/PXC",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/PXC",
+        "title": "Phiếu xuất trả lại NCC",
+        "headings": [
+          "PHIẾU XUẤT TRẢ LẠI NCC (339)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã NCC",
+          "Tên NCC",
+          "Người liên lạc",
+          "Điện thoại",
+          "Địa chỉ",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Thuế",
+          "Thanh toán",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_thue",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tt",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXCGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXCGrid_2",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 116,
+        "pagerHints": [
+          "Tổng số lượng Thuế Thanh toán × × × × × × × × ×"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 11839
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/PXC",
+        "title": "Phiếu xuất trả lại NCC - 3SERP",
+        "headings": [
+          "PHIẾU XUẤT TRẢ LẠI NCC(338)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã NCC",
+          "Tên NCC",
+          "Người liên lạc",
+          "Điện thoại",
+          "Địa chỉ",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Thuế",
+          "Thanh toán"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng Thuế Thanh toán 1 Duyệt 14/12/202",
+          "338 dòng",
+          "Trang 1 / 7"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 11385
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 34,
+      "colsItg2Count": 17,
+      "rows1002": 116,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/IN/DXV",
+    "name": "Phiếu yêu cầu xuất kho",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/DXV",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/DXV",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/DXV",
+        "title": "Phiếu yêu cầu xuất kho",
+        "headings": [
+          "PHIẾU YÊU CẦU XUẤT KHO (161)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã bộ phận",
+          "Tên bộ phận",
+          "Mã nhân viên",
+          "Tổng số lượng",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_bp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_bp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nv",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DXVGrid_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 109,
+        "pagerHints": [
+          "Tổng số lượng × × × × × × × × × 1 Thực hiện 26/"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 6021
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/DXV",
+        "title": "Phiếu yêu cầu xuất kho - 3SERP",
+        "headings": [
+          "PHIẾU YÊU CẦU XUẤT KHO(158)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Mã bộ phận",
+          "Tên bộ phận",
+          "Mã nhân viên",
+          "Tổng số lượng"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng 1 Duyệt 23/12/2026 001-2612-00001",
+          "158 dòng",
+          "Trang 1 / 4"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 4600
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 10,
+      "rows1002": 109,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/IN/PXA",
+    "name": "Phiếu xuất kho",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/PXA",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/PXA",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/PXA",
+        "title": "Phiếu xuất kho",
+        "headings": [
+          "PHIẾU XUẤT KHO (572 141)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Kho xuất",
+          "Mã KH",
+          "Tên khách hàng",
+          "Loại nhập xuất",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kho",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_loainx",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PXAGrid_7",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 111,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền × × × × × × × × × × × 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 6238
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/PXA",
+        "title": "Phiếu xuất kho - 3SERP",
+        "headings": [
+          "PHIẾU XUẤT KHO(570758)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Kho xuất",
+          "Mã KH",
+          "Tên khách hàng",
+          "Loại nhập xuất",
+          "Tổng số lượng",
+          "Tổng tiền"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền 1 Duyệt 23/12/2026 001-",
+          "570758 dòng",
+          "Trang 1 / 11416"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 5292
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 24,
+      "colsItg2Count": 12,
+      "rows1002": 111,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/IN/PND",
+    "name": "Phiếu nhập kho",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/PND",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/PND",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/PND",
+        "title": "Phiếu nhập kho",
+        "headings": [
+          "PHIẾU NHẬP KHO (531 998)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Kho nhận",
+          "Mã KH",
+          "Tên khách hàng",
+          "Loại nhập xuất",
+          "Tên loại NX",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kho",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_loainx",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_loai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PNDGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PNDGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PNDGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PNDGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PNDGrid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PNDGrid_6",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 112,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền × × × × × × × × × × × ×"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 7019
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/PND",
+        "title": "Phiếu nhập kho - 3SERP",
+        "headings": [
+          "PHIẾU NHẬP KHO(530523)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Duyệt chứng từ đang chọn",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Tìm kiếm nâng cao",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Kho nhận",
+          "Mã KH",
+          "Tên khách hàng",
+          "Loại nhập xuất",
+          "Tên loại NX",
+          "Tổng số lượng",
+          "Tổng tiền"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền 1 Duyệt 23/12/2026 001-",
+          "530523 dòng",
+          "Trang 1 / 10611"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 5640
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 26,
+      "colsItg2Count": 13,
+      "rows1002": 112,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  }
+]

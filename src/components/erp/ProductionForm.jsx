@@ -1,7 +1,7 @@
 import { businessDate } from '../../data/voucherPricing'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { LocalQr, IndustrialLabelCard, printLocalLabel } from './LocalQr'
-import { localRows, lookupCarton, generateLocalQr, splitLocalCarton, mergeLocalCartons, packLocalPallet } from '../../services/api'
+import { localRows, lookupCarton, generateLocalQr, splitLocalCarton, mergeLocalCartons, packLocalPallet, fetchChiThiLoXuatData, fetchChiThiLoXuatTonLo, saveChiThiLoXuat, snapshotMode } from '../../services/api'
 import { ChevronUp, ChevronDown, RotateCw, Search, Printer, Trash2, Plus } from 'lucide-react'
 import Lookup from './Lookup'
 import { formatCellValue } from './gridFormat'
@@ -93,10 +93,121 @@ export default function ProductionForm({page}) {
   const [busy, setBusy] = useState(false)
   const [copies, setCopies] = useState(1)
   const [gridRows, setGridRows] = useState({})
+  const [rawLotData, setRawLotData] = useState({ ct96: [], ct96lo: [] })
+  const [suggestedLots, setSuggestedLots] = useState([])
   const [lookup, setLookup] = useState(null)
   const [section, ...fields] = tabs[index]
   const isLot = code === 'ChiThiLoXuat'
   const print = section === 'In tem'
+
+  async function loadChiThiLo(filterVals) {
+    const from = filterVals['Từ ngày'] || '2026-01-01'
+    const to = filterVals['Đến ngày'] || '2026-12-31'
+    if (from && to && from > to) throw Error('Ngày kết thúc phải từ ngày bắt đầu trở đi.')
+    if (snapshotMode) {
+      const res = await fetchChiThiLoXuatData({
+        dfrom: from,
+        dto: to,
+        cso_ct: filterVals['Số CT'] || '',
+        cstatus: filterVals['Trạng thái'] || '1',
+        cma_vt: filterVals['Mã vật tư'] || '',
+        cma_kh: filterVals['Khách hàng'] || '',
+      })
+      const fOrders = res.ct96 || []
+      const fLots = res.ct96lo || []
+      setRawLotData({ ct96: fOrders, ct96lo: fLots })
+      setGridRows({
+        0: fOrders.map(r => ({
+          'Ngày CT': formatCellValue(r.ngay_ct, { format: 'FORMAT_DATE_GRID' }),
+          'Mã vật tư': r.ma_vt, 'Tên vật tư': r.ten_vt || '', 'ĐVT': r.dvt, 'Mã kho': r.ma_kho,
+          'Số lượng': r.so_luong, 'SL đã chỉ thị lô': r.so_luong_da_lo ?? 0, 'SL còn lại': r.so_luong_cl ?? 0,
+          'Ngày GH': formatCellValue(r.ngay_gh || r.ngay_gh_ph, { format: 'FORMAT_DATE_GRID' }), 'Giờ GH': r.gio_gh || r.gio_gh_ph || '',
+        })),
+        1: fLots.map(r => ({
+          'Mã vật tư': r.ma_vt, 'Mã lô': r.ma_lo, 'Tồn': r.ton13 ?? 0, 'Số lượng': r.so_luong ?? 0,
+          'Ngày nhập': formatCellValue(r.ngay_nhap, { format: 'FORMAT_DATE_GRID' }),
+        })),
+      })
+      return setMessage(`Tìm thấy ${fOrders.length} dòng lệnh giao hàng chờ chỉ thị lô và ${fLots.length} dòng lô đã chỉ thị (so_chithiloxuat_getdata).`)
+    }
+    const [orders, lots, headers, materials] = await Promise.all(['ct96', 'ct96lo', 'ph96', 'dmvt'].map(t => localRows(t)))
+    const key = v => String(v ?? '').trim().toLowerCase()
+    const byId = new Map(headers.map(h => [key(h.stt_rec), h]))
+    const bySku = new Map(materials.map(m => [key(m.ma_vt), m]))
+    const matches = r => {
+      const h = byId.get(key(r.stt_rec))
+      const day = businessDate(r.ngay_ct || h?.ngay_ct)
+      return (!from || day >= from) && (!to || (day && day <= to)) &&
+        key(r.ma_vt).includes(key(filterVals['Mã vật tư'])) &&
+        key(r.so_ct || h?.so_ct).includes(key(filterVals['Số CT'])) &&
+        key(h?.ma_kh).includes(key(filterVals['Khách hàng'])) &&
+        (!key(filterVals['Trạng thái']) || key(h?.status) === key(filterVals['Trạng thái']))
+    }
+    const fOrders = orders.filter(matches), fLots = lots.filter(matches)
+    setGridRows({
+      0: fOrders.map(r => ({
+        'Ngày CT': formatCellValue(r.ngay_ct, { format: 'FORMAT_DATE_GRID' }),
+        'Mã vật tư': r.ma_vt, 'Tên vật tư': bySku.get(key(r.ma_vt))?.ten_vt || '', 'ĐVT': r.dvt, 'Mã kho': r.ma_kho,
+        'Số lượng': r.so_luong, 'SL đã chỉ thị lô': r.so_luong_da_lo ?? 0, 'SL còn lại': r.so_luong_cl ?? 0,
+        'Ngày GH': formatCellValue(r.ngay_gh, { format: 'FORMAT_DATE_GRID' }), 'Giờ GH': r.gio_gh || '',
+      })),
+      1: fLots.map(r => ({
+        'Mã vật tư': r.ma_vt, 'Mã lô': r.ma_lo, 'Tồn': r.ton13 ?? 0, 'Số lượng': r.so_luong ?? 0,
+        'Ngày nhập': formatCellValue(r.ngay_nhap, { format: 'FORMAT_DATE_GRID' }),
+      })),
+    })
+    return setMessage(`Tìm thấy ${fOrders.length} dòng lệnh giao hàng và ${fLots.length} dòng chỉ thị lô.`)
+  }
+
+  useEffect(() => {
+    if (!isLot || !snapshotMode) return
+    const defaults = { 'Từ ngày': '2026-01-01', 'Đến ngày': '2026-12-31', 'Trạng thái': '1' }
+    setValues(defaults)
+    setBusy(true)
+    loadChiThiLo(defaults).catch(err => setMessage(err.message)).finally(() => setBusy(false))
+  }, [isLot])
+
+  async function suggestFifoLots() {
+    if (!rawLotData.ct96.length || busy) return
+    setBusy(true)
+    try {
+      const sample = rawLotData.ct96.slice(0, 20)
+      const res = await fetchChiThiLoXuatTonLo({ ct96: sample, ct96lo: rawLotData.ct96lo })
+      if (!res.ok) {
+        setSuggestedLots([])
+        setMessage(res.message || 'Không thể phân bổ lô FIFO (có lệnh giao sớm hơn chưa chỉ thị lô).')
+      } else {
+        setSuggestedLots(res.rows || [])
+        setGridRows(prev => ({
+          ...prev,
+          1: res.rows.map(r => ({
+            'Mã vật tư': r.ma_vt, 'Mã lô': r.ma_lo, 'Tồn': r.ton13 ?? 0, 'Số lượng': r.so_luong ?? 0,
+            'Ngày nhập': formatCellValue(r.ngay_nhap, { format: 'FORMAT_DATE_GRID' }),
+          })),
+        }))
+        setMessage(`Đã gợi ý phân bổ ${res.rows.length} dòng lô FIFO (so_chithiloxuat_get_tonlo).`)
+      }
+    } catch (err) {
+      setMessage(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function commitSuggestedLots() {
+    if (!suggestedLots.length || busy) return
+    setBusy(true)
+    try {
+      const res = await saveChiThiLoXuat({ allocations: suggestedLots })
+      setSuggestedLots([])
+      setMessage(`Đã lưu ${res.saved} dòng chỉ thị lô cho ${res.vouchers?.length || 0} lệnh giao hàng.`)
+      await loadChiThiLo(values)
+    } catch (err) {
+      setMessage(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
   function reset() {
     setValues({})
     setCollapsed(false)
@@ -216,35 +327,7 @@ export default function ProductionForm({page}) {
     if (isLot) {
       setCollapsed(true)
       try {
-        const [orders,lots,headers,materials]=await Promise.all(['ct96','ct96lo','ph96','dmvt'].map(t=>localRows(t)))
-        const key=v=>String(v??'').trim().toLowerCase()
-        const byId=new Map(headers.map(h=>[key(h.stt_rec),h]))
-        const bySku=new Map(materials.map(m=>[key(m.ma_vt),m]))
-        const from=values['Từ ngày'],to=values['Đến ngày']
-        if(from&&to&&from>to)throw Error('Ngày kết thúc phải từ ngày bắt đầu trở đi.')
-        const matches=r=>{
-          const h=byId.get(key(r.stt_rec))
-          const day=businessDate(r.ngay_ct||h?.ngay_ct)
-          return (!from||day>=from)&&(!to||(day&&day<=to))&&
-            key(r.ma_vt).includes(key(values['Mã vật tư']))&&
-            key(r.so_ct||h?.so_ct).includes(key(values['Số CT']))&&
-            key(h?.ma_kh).includes(key(values['Khách hàng']))&&
-            (!key(values['Trạng thái'])||key(h?.status)===key(values['Trạng thái']))
-        }
-        const fOrders=orders.filter(matches),fLots=lots.filter(matches)
-        setGridRows({
-          0: fOrders.map(r => ({
-            'Ngày CT': formatCellValue(r.ngay_ct, { format: 'FORMAT_DATE_GRID' }),
-            'Mã vật tư': r.ma_vt, 'Tên vật tư': bySku.get(key(r.ma_vt))?.ten_vt||'', 'ĐVT': r.dvt, 'Mã kho': r.ma_kho,
-            'Số lượng': r.so_luong, 'SL đã chỉ thị lô': r.so_luong_da_lo ?? 0, 'SL còn lại': r.so_luong_cl ?? 0,
-            'Ngày GH': formatCellValue(r.ngay_gh, { format: 'FORMAT_DATE_GRID' }), 'Giờ GH': r.gio_gh || '',
-          })),
-          1: fLots.map(r => ({
-            'Mã vật tư': r.ma_vt, 'Mã lô': r.ma_lo, 'Tồn': r.ton13 ?? 0, 'Số lượng': r.so_luong ?? 0,
-            'Ngày nhập': formatCellValue(r.ngay_nhap, { format: 'FORMAT_DATE_GRID' }),
-          })),
-        })
-        return setMessage(`Tìm thấy ${fOrders.length} dòng lệnh giao hàng và ${fLots.length} dòng chỉ thị lô.`)
+        return await loadChiThiLo(values)
       } catch (error) {
         return setMessage(error.message)
       }
@@ -292,11 +375,25 @@ export default function ProductionForm({page}) {
           </label>
         })}
       </div>
-      <button disabled={busy} className="mt-4 flex items-center gap-2 bg-[#005e9c] text-white px-4 py-1.5">
-        {print ? <Printer size={15}/> : <Search size={15}/>}
-        {busy ? 'Đang xử lý…' : print ? 'Tạo tem và xem trước' : code === 'SplitCarton' ? 'Tách thùng' :
-          code === 'MergeCartons' ? 'Gộp thùng' : section === 'Đóng pallet' ? 'Đóng pallet' : 'Tra cứu'}
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <button disabled={busy} className="flex items-center gap-2 bg-[#005e9c] text-white px-4 py-1.5 cursor-pointer">
+          {print ? <Printer size={15}/> : <Search size={15}/>}
+          {busy ? 'Đang xử lý…' : print ? 'Tạo tem và xem trước' : code === 'SplitCarton' ? 'Tách thùng' :
+            code === 'MergeCartons' ? 'Gộp thùng' : section === 'Đóng pallet' ? 'Đóng pallet' : 'Tra cứu'}
+        </button>
+        {isLot && snapshotMode && (
+          <>
+            <button type="button" disabled={busy || !rawLotData.ct96.length} onClick={suggestFifoLots}
+              className="flex items-center gap-2 border border-[#005e9c] bg-white text-[#005e9c] hover:bg-[#f0f6fb] px-3 py-1.5 disabled:opacity-50 cursor-pointer">
+              Gợi ý phân bổ lô (FIFO)
+            </button>
+            <button type="button" disabled={busy || !suggestedLots.length} onClick={commitSuggestedLots}
+              className="flex items-center gap-2 bg-[#2e7d32] hover:bg-[#256628] text-white px-3 py-1.5 disabled:opacity-50 cursor-pointer">
+              Lưu chỉ thị lô ({suggestedLots.length})
+            </button>
+          </>
+        )}
+      </div>
     </form>
     {grids[code]?.map((layout, position) => {
       if (code === 'Products' && index !== 0) return null

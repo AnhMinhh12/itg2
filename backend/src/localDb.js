@@ -875,6 +875,8 @@ export function resolvePageMetadata({ route = '', label = '', moduleCode = '', a
         pkey: li.pkey || '',
         displayColumns: displayGrid([li.gridid_list, li.state, state, tInfo.name], tInfo, li.state || state, columns),
         state: li.state,
+        whereDef: String(li.where_def || '').trim(),
+        unitLoginYn: Boolean(li.unit_login_yn),
         remoteApproxRows: st?.remote_approx_rows ?? null,
         columns,
       }
@@ -911,6 +913,8 @@ export function resolvePageMetadata({ route = '', label = '', moduleCode = '', a
         table: tInfo.name,
         detailTable: dm.m_ct ? String(dm.m_ct).toLowerCase() : null,
         state: dm.ma_ct,
+        whereDef: String((listInfos.find((r) => r._stateLower === dm._mactLower) || li)?.where_def || '').trim(),
+        unitLoginYn: Boolean((listInfos.find((r) => r._stateLower === dm._mactLower) || li)?.unit_login_yn),
         remoteApproxRows: st?.remote_approx_rows ?? null,
         columns,
       }

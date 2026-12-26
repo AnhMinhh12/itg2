@@ -32,7 +32,7 @@ import {
   reportDate,
 } from './localDb.js'
 import { isDeniedTable } from './constants.js'
-import { getLocalPgPool, checkLocalPgHealth, tryRunPgReport } from './pgLocal.js'
+import { getLocalPgPool, checkLocalPgHealth, tryRunPgReport, callLocalPgFunction } from './pgLocal.js'
 import { loadPgMetadata } from './pgMetadata.js'
 import { getPgDashboardCharts } from './pgDashboards.js'
 import {
@@ -53,7 +53,7 @@ import {
   getPgSessionUser,
   logoutPgUser,
   changePgPassword,
-  listPgUsers,
+  pgUserDirectory, savePgUser,
 } from './pgAuth.js'
 
 const quote = (name) => '"' + name.replaceAll('"', '""') + '"'
@@ -107,6 +107,34 @@ async function pageData(name, params, meta = {}, quality) {
   const args = []
   const where = []
   const bind = (v) => '$' + args.push(v)
+  // Apply sys_listinfo.where_def safely (only verified equality predicates on existing columns)
+  if (!quality && meta.whereDef) {
+    const parts = String(meta.whereDef)
+      .split(/\band\b/i)
+      .map((s) => s.trim().replace(/^\(+|\)+$/g, '').trim())
+      .filter((s) => s && !/^1\s*=\s*1$/i.test(s) && !/^true$/i.test(s))
+    for (const part of parts) {
+      const m = /^(?:a\.)?([a-z_][a-z0-9_]*)\s*=\s*(true|false|\d+|'[A-Za-z0-9_-]+')$/i.exec(part)
+      if (!m) continue
+      const col = t.cols.get(m[1].toLowerCase())
+      if (!col) continue
+      const raw = m[2]
+      if (/^(true|false)$/i.test(raw)) where.push('src.' + quote(col) + ' = ' + raw.toLowerCase())
+      else if (/^\d+$/.test(raw)) where.push('src.' + quote(col) + ' = ' + bind(Number(raw)))
+      else where.push('src.' + quote(col) + ' = ' + bind(raw.slice(1, -1)))
+    }
+  }
+  // Multi-branch data isolation (sys_listinfo.unit_login_yn or voucher header tables with ma_dvcs)
+  const userUnit = String(params._userUnit || '').trim()
+  if (!quality && userUnit && (meta.unitLoginYn || name.startsWith('ph'))) {
+    const dvcsCol = t.cols.get('ma_dvcs')
+    const dsCol = t.cols.get('ds_ma_dvcs')
+    if (dvcsCol) {
+      where.push(`(coalesce(trim(src.${quote(dvcsCol)}::text), '') = '' OR trim(src.${quote(dvcsCol)}::text) = ${bind(userUnit)})`)
+    } else if (dsCol) {
+      where.push(`(coalesce(trim(src.${quote(dsCol)}::text), '') = '' OR ${bind(userUnit)} = ANY(string_to_array(src.${quote(dsCol)}::text, ',')))`)
+    }
+  }
   const like = (v) => bind('%' + String(v).trim().replace(/[\\%_]/g, '\\$&') + '%')
   for (const [k, v] of Object.entries(params)) {
     if (!k.startsWith('filter_') || !String(v).trim()) continue
@@ -178,7 +206,7 @@ async function pageData(name, params, meta = {}, quality) {
   return { table: name, rows, localTotal, total: localTotal, page, lastPage, limit, engine: 'erp_full', readOnly, remoteApproxRows: null }
 }
 
-async function voucher({ route, id }) {
+async function voucher({ route, id }, user) {
   const meta = formTable(route)
   const result = readVoucher(route)
   if (!id) return result
@@ -198,6 +226,11 @@ async function voucher({ route, id }) {
     fail(400, 'Mã chứng từ không hợp lệ.')
   }
   if (!fields) fail(404, 'Không tìm thấy chứng từ.')
+  const userUnit = String(user?.ma_dvcs || '').trim()
+  const docUnit = String(fields.ma_dvcs || '').trim()
+  if (userUnit && docUnit && docUnit !== userUnit) {
+    fail(403, `Chứng từ thuộc đơn vị ${docUnit}, tài khoản đang đăng nhập đơn vị ${userUnit}.`)
+  }
   await labels(meta, [fields])
   result.fields = fields
   result.rawLines = []
@@ -427,7 +460,7 @@ export async function snapshotRouter() {
         sqliteUsed: false,
         readOnly: false,
         writableBy: 'IT.ERP',
-        syncedAt: captured,
+        syncedAt: metaStore.snapshotMeta.captured || null,
         tableCount,
         accessibleTables: tables.size,
       }
@@ -466,7 +499,12 @@ export async function snapshotRouter() {
     }
   })
 
-  api.get('/auth/users', send(async () => ({ users: await listPgUsers(pool) })))
+  api.use('/auth/users', (req, res, next) => req.user.role === 'ADMIN'
+    ? next() : res.status(403).json({ error: 'Chỉ ADMIN được quản trị tài khoản.' }))
+  api.get('/auth/users', send(() => pgUserDirectory(pool)))
+  api.post('/auth/users', send(req => savePgUser(pool, req.user, null, req.body)))
+  api.put('/auth/users/:id', send(req => savePgUser(pool, req.user, req.params.id, req.body)))
+  api.put('/auth/users', send(req => savePgUser(pool, req.user, req.body?.id ?? '', req.body)))
   api.get(
     '/audit-log',
     send(async (req) => {
@@ -484,7 +522,7 @@ export async function snapshotRouter() {
   api.get(
     ['/meta/page', '/page'],
     send(async (req) => {
-      const p = { ...req.query, _canWrite: isDefaultAdmin(req.user) }
+      const p = { ...req.query, _canWrite: isDefaultAdmin(req.user), _userUnit: req.user?.ma_dvcs || '' }
       if (snapshotViews.has(p.route)) {
         const [name, title, fields] = snapshotViews.get(p.route)
         const columns = Object.entries(fields).map(([key, label]) => ({ key, label, width: 150 }))
@@ -536,7 +574,7 @@ export async function snapshotRouter() {
   api.post('/documents', send(req => createPgDocument(pool, req.user, req.body || {})))
   api.put('/documents/:id', send(req => updatePgDocument(pool, req.user, req.params.id, req.body || {})))
   api.delete('/documents/:id', send(req => deletePgDocument(pool, req.user, req.params.id)))
-  api.get('/voucher', send((req) => voucher(req.query)))
+  api.get('/voucher', send((req) => voucher(req.query, req.user)))
   api.post('/voucher', send((req) => savePgVoucher(pool, table, req.body || {}, req.user)))
   api.post('/voucher/approve', send((req) => approvePgVouchers(pool, table, req.body || {}, req.user)))
   api.get('/dashboards/summary', send(dashboard))
@@ -632,14 +670,170 @@ export async function snapshotRouter() {
     }))
   )
   api.post(
-    '/reports/documents',
+    '/so/chithiloxuat/data',
+    send(async ({ body, user }) => {
+      const cleanDate = (v, fb) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || '').trim()) ? String(v).trim() : fb)
+      const dfrom = cleanDate(body?.dfrom, '2026-01-01')
+      const dto = cleanDate(body?.dto, '2026-12-31')
+      const cma_kh = String(body?.cma_kh || '').trim()
+      const cma_vt = String(body?.cma_vt || '').trim()
+      const cso_ct = String(body?.cso_ct || '').trim()
+      const cstatus = String(body?.cstatus || '1').trim()
+      const cma_dvcs = String(body?.cma_dvcs || user?.ma_dvcs || '001').trim()
+
+      // PG15-compatible equivalent of public.so_chithiloxuat_getdata (upstream used PG<12 system column a.oid)
+      const ct96 = await query(
+        `SELECT ROW_NUMBER() OVER (PARTITION BY a.stt_rec ORDER BY a.stt_rec, a.ma_vt)::int AS stt,
+                a.*, v.ten_vt, v.lo_yn, p.ma_kh, p.ten_kh, p.ngay_gh AS ngay_gh_ph, p.gio_gh AS gio_gh_ph
+         FROM public.ct96 a
+         JOIN public.ph96 p ON p.stt_rec = a.stt_rec
+         JOIN public.dmvt v ON v.ma_vt = a.ma_vt AND v.lo_yn <> 0
+         WHERE p.status = $1
+           AND p.ngay_ct BETWEEN $2::date AND $3::date
+           AND ($4 = '' OR p.ma_dvcs = ANY(string_to_array($4, ',')))
+           AND ($5 = '' OR p.ma_kh = ANY(string_to_array($5, ',')))
+           AND ($6 = '' OR a.ma_vt = ANY(string_to_array($6, ',')))
+           AND ($7 = '' OR p.so_ct ILIKE '%' || $7 || '%')
+           AND NOT EXISTS (SELECT 1 FROM public.ct81 b WHERE a.stt_rec = b.stt_rec_to2)
+         ORDER BY p.so_ct, p.ngay_gh, p.gio_gh, a.ma_vt`,
+        [cstatus, dfrom, dto, cma_dvcs, cma_kh, cma_vt, cso_ct]
+      )
+      const sttRecs = [...new Set(ct96.map((r) => r.stt_rec).filter(Boolean))]
+      const ct96lo = sttRecs.length
+        ? await query(
+            `SELECT a.stt_rec, max(a.ma_ct) AS ma_ct, max(a.ma_gd) AS ma_gd, max(a.ngay_ct) AS ngay_ct,
+                    max(a.so_ct) AS so_ct, max(a.ma_kho) AS ma_kho, a.ma_lo, max(a.ton13) AS ton13,
+                    max(a.ql_vi_tri) AS ql_vi_tri, a.ma_vt, max(a.dvt) AS dvt, max(a.he_so) AS he_so,
+                    sum(a.so_luong) AS so_luong, max(a.ngay_nhap) AS ngay_nhap, max(a.ln) AS ln,
+                    a.ln_ct96 AS ln_item, max(v.ten_vt) AS ten_vt
+             FROM public.ct96lo a
+             LEFT JOIN public.dmvt v ON v.ma_vt = a.ma_vt
+             WHERE a.stt_rec = ANY($1::text[])
+               AND NOT EXISTS (SELECT 1 FROM public.ct81 b WHERE a.stt_rec = b.stt_rec_to2)
+             GROUP BY a.stt_rec, a.ma_lo, a.ma_vt, a.ln_ct96
+             ORDER BY a.stt_rec`,
+            [sttRecs]
+          )
+        : []
+      return { ct96, ct96lo, engine: 'postgresql', pgCompat: 'so_chithiloxuat_getdata_pg15' }
+    })
+  )
+  api.post(
+    '/so/chithiloxuat/tonlo',
     send(async ({ body }) => {
+      const ct96 = Array.isArray(body?.ct96) ? body.ct96 : []
+      const ct96lo = Array.isArray(body?.ct96lo) ? body.ct96lo : []
+      if (!ct96.length) fail(400, 'Cần chọn ít nhất một dòng lệnh giao hàng để tính tồn lô.')
+      const payload = JSON.stringify({
+        culture: 'vi-VN',
+        state: 'ChiThiLoXuat',
+        ct96,
+        ct96lo,
+      })
+      const res = await callLocalPgFunction('so_chithiloxuat_get_tonlo', [payload])
+      const row = res.rows?.[0] || {}
+      return {
+        ok: Boolean(row.pstatus),
+        message: row.pmessage || '',
+        rows: Array.isArray(row.presult) ? row.presult : [],
+        engine: 'postgresql',
+      }
+    })
+  )
+  api.post(
+    '/so/chithiloxuat/save',
+    send(async ({ body, user }) => {
+      if (process.env.ITG_VOUCHER_LAB !== '1') {
+        fail(403, 'Ghi chỉ thị lô xuất hàng chỉ bật trong môi trường Lab (ITG_VOUCHER_LAB=1).')
+      }
+      const allocations = Array.isArray(body?.allocations) ? body.allocations : []
+      if (!allocations.length) fail(400, 'Cần ít nhất một dòng phân bổ lô để lưu.')
+      const client = await pool.connect()
+      try {
+        await client.query('BEGIN')
+        const { rows: [guard] } = await client.query("SELECT current_setting('itg2.lab', true) AS lab")
+        if (guard?.lab !== 'itg2_voucher_lab') fail(403, 'Sai môi trường Lab cho ghi chỉ thị lô.')
+        const touched = new Set()
+        const userUnit = String(user?.ma_dvcs || '001').trim()
+        for (const row of allocations) {
+          const sttRec = String(row.stt_rec || '').trim()
+          const maVt = String(row.ma_vt || '').trim()
+          const maLo = String(row.ma_lo || '').trim()
+          const maKho = String(row.ma_kho || '').trim()
+          const qty = Number(row.so_luong || 0)
+          if (!sttRec || !maVt || !maLo || !maKho || !Number.isFinite(qty) || qty <= 0) {
+            fail(400, 'Dòng chỉ thị lô thiếu stt_rec, ma_vt, ma_lo, ma_kho hoặc số lượng <= 0.')
+          }
+          const { rows: [hdr] } = await client.query(
+            `SELECT stt_rec, so_ct, ngay_ct, ma_dvcs FROM public.ph96 WHERE stt_rec = $1 LIMIT 1`,
+            [sttRec]
+          )
+          if (!hdr) fail(404, `Không tìm thấy lệnh giao hàng ${sttRec}.`)
+          if (hdr.ma_dvcs && String(hdr.ma_dvcs).trim() !== userUnit) {
+            fail(403, `Lệnh giao hàng ${sttRec} thuộc đơn vị khác.`)
+          }
+          const { rows: [maxLn] } = await client.query(
+            `SELECT COALESCE(MAX(ln), -32769)::int + 1 AS next_ln FROM public.ct96lo WHERE stt_rec = $1`,
+            [sttRec]
+          )
+          const ln = Number(maxLn?.next_ln ?? -32768)
+          const lnCt96 = Number(row.ln_ct96 ?? row.ln_item ?? 1)
+          await client.query(
+            `INSERT INTO public.ct96lo (stt_rec, ma_ct, ngay_ct, so_ct, ma_kho, ma_lo, ton13, ma_vt, dvt, he_so, so_luong, ngay_nhap, ln, ln_ct96)
+             VALUES ($1, 'TO2', $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
+            [
+              sttRec,
+              hdr.ngay_ct,
+              hdr.so_ct || '',
+              maKho,
+              maLo,
+              Number(row.ton13 || 0),
+              maVt,
+              String(row.dvt || 'PCS'),
+              Number(row.he_so || 1),
+              qty,
+              row.ngay_nhap || hdr.ngay_ct,
+              ln,
+              lnCt96,
+            ]
+          )
+          touched.add(sttRec)
+        }
+        for (const sttRec of touched) {
+          await client.query(
+            `UPDATE public.ct96 c
+             SET so_luong_da_lo = COALESCE((SELECT sum(l.so_luong) FROM public.ct96lo l WHERE l.stt_rec = c.stt_rec AND l.ma_vt = c.ma_vt), 0),
+                 so_luong_cl = GREATEST(0, COALESCE(c.so_luong, 0) - COALESCE((SELECT sum(l.so_luong) FROM public.ct96lo l WHERE l.stt_rec = c.stt_rec AND l.ma_vt = c.ma_vt), 0))
+             WHERE c.stt_rec = $1`,
+            [sttRec]
+          )
+          await client.query(`SELECT public.post_to2($1::varchar)`, [sttRec])
+        }
+        await client.query('COMMIT')
+        return { ok: true, saved: allocations.length, vouchers: [...touched] }
+      } catch (err) {
+        await client.query('ROLLBACK').catch(() => {})
+        throw err
+      } finally {
+        client.release()
+      }
+    })
+  )
+  api.post(
+    '/reports/documents',
+    send(async ({ body, user }) => {
       const route = String(body.route || '')
-      if (route === '/IN/Report/InBCTonTheoKho') return stock(body.values || {}, body.requestedPage)
+      const userUnit = String(user?.ma_dvcs || '').trim()
+      const isAdmin = String(user?.role || '').toUpperCase() === 'ADMIN'
+      const rawValues = { ...(body.values || {}) }
+      if (userUnit) {
+        if (!isAdmin || !String(rawValues.cma_dvcs || '').trim()) rawValues.cma_dvcs = userUnit
+        if (!isAdmin || !String(rawValues.branch_code || '').trim()) rawValues.branch_code = userUnit
+      }
       if (!knownReports.has(route) && !Object.hasOwn(localDocumentReports, route)) fail(422, 'Báo cáo chưa hỗ trợ trên bản sao.')
       const repMeta = resolvePageMetadata({ route, app: route.startsWith('/MES') ? 'MES' : 'ERP' })
       try {
-        const data = await tryRunPgReport({ ...body, route, repMeta })
+        const data = await tryRunPgReport({ ...body, values: rawValues, route, repMeta })
         if (data) {
           await labels({ displayColumns: data.columns, state: repMeta.state }, data.rows)
           return data
@@ -647,7 +841,7 @@ export async function snapshotRouter() {
       } catch (err) {
         if (!Object.hasOwn(localDocumentReports, route)) throw err
       }
-      if (Object.hasOwn(localDocumentReports, route)) return documentList(localDocumentReports[route], body.values || {}, body.requestedPage)
+      if (Object.hasOwn(localDocumentReports, route)) return documentList(localDocumentReports[route], rawValues, body.requestedPage)
       fail(422, 'Báo cáo chưa chạy được trên erp_full.')
     })
   )

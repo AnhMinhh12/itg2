@@ -37,6 +37,7 @@ for t in sys_command sys_listinfo sys_dmct sys_reports sys_gridconfig sys_report
 docker exec itg2-full-db pg_dump -U postgres -d erp_full --data-only --no-owner "${tables[@]}" | target_psql
 target_psql <<'SQL'
 UPDATE itg2_app.table_stats SET row_count=0;
+INSERT INTO dmdvcs(ma_dvcs,ten_dvcs,status) VALUES('001','Lab 001','1'),('002','Lab 002','1');
 GRANT USAGE ON SCHEMA itg2_app TO itg2_app;
 GRANT ALL ON ALL TABLES IN SCHEMA itg2_app TO itg2_app;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA itg2_app TO itg2_app;

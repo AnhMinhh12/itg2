@@ -1,6 +1,7 @@
 """Optional Chromium check. Receive the disposable session over stdin."""
 import json
 import os
+import secrets
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -36,12 +37,28 @@ with sync_playwright() as pw:
         page.locator('#ma_kho').fill(session['warehouse'])
         page.get_by_role('button', name='Tính thử', exact=True).click()
         page.get_by_text('0 chênh lệch', exact=True).wait_for()
-        for item, qty in [('LAB-FG','4'), ('TEST-RM','80')]:
+        for item, qty in [('LAB-FG','4'), ('TEST-RM',str(80 + 2 * 12))]:
             row = page.locator('tr').filter(has_text=item)
             row.wait_for()
             cells = row.locator('td').all_inner_texts()
             print('Chromium', cells)
             assert cells.count(qty) >= 2
-    finally:
         page.screenshot(path=str(root / 'lab-stock.png'))
+        page.get_by_role('button', name='IT.ERP', exact=True).click()
+        page.get_by_text('Quản trị tài khoản', exact=True).click()
+        dialog = page.get_by_role('dialog', name='Quản trị tài khoản')
+        dialog.get_by_role('button', name='Tạo tài khoản').click()
+        form = page.get_by_role('dialog')
+        form.get_by_label('Tên đăng nhập').fill('UI.LAB')
+        form.get_by_label('Họ tên').fill('Kiểm thử giao diện')
+        form.get_by_label('Vai trò').select_option('QC')
+        form.get_by_label('Mật khẩu mới').fill(secrets.token_urlsafe(20))
+        form.get_by_role('button', name='Lưu tài khoản').click()
+        dialog.get_by_role('button', name='Sửa UI.LAB').click()
+        form.get_by_label('Cho phép đăng nhập').uncheck()
+        form.get_by_role('button', name='Lưu tài khoản').click()
+        dialog.get_by_label('Tìm tài khoản').fill('UI.LAB')
+        dialog.get_by_role('row').filter(has_text='UI.LAB').get_by_text('Đã khóa').wait_for()
+        print('Chromium account creation, role assignment, lock and search passed')
+    finally:
         browser.close()

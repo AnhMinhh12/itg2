@@ -272,6 +272,10 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
       return
     }
 
+    if (snapshotMode) {
+      onNotify('Không thể lưu: màn hình chưa gắn bảng dữ liệu PostgreSQL.')
+      return
+    }
     if (modalMode === 'add') {
       const nextId = rows.reduce((m, r) => Math.max(m, r.id), 0) + 1
       setRows([{ ...formData, id: nextId }, ...rows])
@@ -297,6 +301,10 @@ function ErpGridView({ page, config, onNotify, liveMeta, onReloadLive }) {
       } catch (err) {
         onNotify(`Lỗi xóa DB: ${err.message}`)
       }
+      return
+    }
+    if (snapshotMode) {
+      onNotify('Không thể xóa: màn hình chưa gắn bảng dữ liệu PostgreSQL.')
       return
     }
     setRows((prev) => prev.filter((r) => !selected.has(r.id)))
@@ -1840,7 +1848,7 @@ export default function ErpSubpage({ page }) {
   if(snapshotMode && ['/MES/Production','/IN/MesInventory'].includes(page.route))
     return <StandardPage page={{...page,kind:page.route.includes('/Vouchers/')?'voucher':'list'}}/>
   if (page.route === '/IN/List/INTonKhoTucThoi') return <InstantStock page={page}/>
-  if (page.route === '/MF/Reports/MfBcCauTrucSP') return <BomComponentsReport />
+  if (!snapshotMode && page.route === '/MF/Reports/MfBcCauTrucSP') return <BomComponentsReport />
   if (page.route === '/MES/PhanBoTGDung') return <StopLineAllocation />
   if (page.route === '/MES/Vouchers/CNKhuon') return <MoldSetupWorkspace mode="mold" />
   if (page.route === '/MES/Vouchers/CNSetupMay') return <MoldSetupWorkspace mode="setup" />

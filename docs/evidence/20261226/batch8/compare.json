@@ -1,0 +1,2797 @@
+[
+  {
+    "route": "/Handy/PrintQRCode/Materials",
+    "name": "In tem NVL",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Materials",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Materials",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Materials",
+        "title": "In tem NVL",
+        "headings": [
+          "THÊM MỚI : In tem NVL"
+        ],
+        "buttons": [],
+        "columns": [
+          "Mã vật tư *",
+          "Tên vật tư",
+          "ĐVT *",
+          "Hệ số",
+          "Số lượng *",
+          "Số lượng quy cách *",
+          "Mã lô",
+          "Mã lô NCC",
+          "Mã NCC",
+          "Ngày SX",
+          "HSD",
+          "Người thực hiện",
+          "Máy",
+          "Website",
+          "Ghi chú",
+          "Tỷ lệ trộn",
+          "Trộn NC + TS",
+          "Trộn NC + TH",
+          "Tái sinh GATE",
+          "Tái sinh HÀNG",
+          "Máy xay chậm",
+          "Xả máy NC",
+          "Xả máy TS",
+          "Xả máy TR"
+        ],
+        "labels": [
+          "Loại NVL"
+        ],
+        "inputsCount": 23,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dvt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "so_luong_quy_cach",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_lo",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_lo_ncc",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_ncc",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/mm/yyyy",
+            "name": "ngay_sx",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/mm/yyyy",
+            "name": "ngay_hsd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nguoi_thuc_hien",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_may",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "website",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ghi_chu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0",
+            "name": "ty_le_tron",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "tr_nc_ts",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "tr_nc_th",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "ts_gate",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "ts_h",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "mx_cham",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 1,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 417
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Materials",
+        "title": "In tem NVL - 3SERP",
+        "headings": [
+          "THÊM MỚI : In tem NVL"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "In tem",
+          "Thu gọn",
+          "Chọn Mã VT",
+          "Tạo tem và xem trước",
+          "Thêm dòng"
+        ],
+        "columns": [
+          "Mã vật tư *",
+          "Tên vật tư",
+          "ĐVT *",
+          "Hệ số",
+          "Số lượng *",
+          "Số lượng quy cách *",
+          "Mã lô",
+          "Mã lô NCC",
+          "Mã NCC",
+          "Ngày SX",
+          "HSD",
+          "Người thực hiện",
+          "Máy",
+          "Website",
+          "Ghi chú",
+          "Tỷ lệ trộn",
+          "Trộn NC + TS",
+          "Trộn NC + TH",
+          "Tái sinh GATE",
+          "Tái sinh HÀNG",
+          "Máy xay chậm",
+          "Xả máy NC",
+          "Xả máy TS",
+          "Xả máy TR"
+        ],
+        "labels": [
+          "Số tem khác serial",
+          "SL mỗi tem",
+          "Mã lô",
+          "Mã kho",
+          "Loại NVL",
+          "Mã VT",
+          "Ngày in"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "Tự cấp theo ngày",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 451
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 24,
+      "colsItg2Count": 24,
+      "rows1002": 1,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 15
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/Products",
+    "name": "In tem TP/BTP",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Products",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Products",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Products",
+        "title": "In tem TP/BTP",
+        "headings": [
+          "THÊM MỚI : In tem TP/BTP"
+        ],
+        "buttons": [],
+        "columns": [
+          "Mã vật tư *",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT *",
+          "Hệ số",
+          "Bắt đầu từ",
+          "Số lượng *",
+          "Mã thùng",
+          "Số lượng quy cách *",
+          "Mã lô",
+          "Màu tem",
+          "Die No.",
+          "Số cavity từ",
+          "Số cavity đến",
+          "Rev/His",
+          "Ghi chú",
+          "Mã khuôn",
+          "Mã KH",
+          "Tên KH",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Box No",
+          "Package Specification",
+          "RoHS label",
+          "Event",
+          "Sample",
+          "MP",
+          "Mold Change",
+          "Material Change",
+          "Process Change",
+          "Design Change"
+        ],
+        "labels": [
+          "Mã VT",
+          "Ngày in",
+          "Sửa số bắt đầu"
+        ],
+        "inputsCount": 39,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dvt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_thung",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "so_luong_quy_cach",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_lo",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "mau_tem",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "die_no",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0",
+            "name": "cavity_no",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0",
+            "name": "cavity_to",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "rev_his",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ghi_chu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_khuon",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_khay",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "net_weight",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "gross_weight",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/mm/yyyy",
+            "name": "ngay_gh",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 1,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 598
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Products",
+        "title": "In tem TP/BTP - 3SERP",
+        "headings": [
+          "THÊM MỚI : In tem TP/BTP"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "In tem",
+          "Quản lý mẫu in",
+          "Thu gọn",
+          "Chọn Mã VT",
+          "Tạo tem và xem trước",
+          "Thêm dòng"
+        ],
+        "columns": [
+          "Mã vật tư *",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT *",
+          "Hệ số",
+          "Bắt đầu từ",
+          "Số lượng *",
+          "Mã thùng",
+          "Số lượng quy cách *",
+          "Mã lô",
+          "Màu tem",
+          "Die No.",
+          "Số cavity từ",
+          "Số cavity đến",
+          "Rev/His",
+          "Ghi chú",
+          "Mã khuôn",
+          "Mã KH",
+          "Tên KH",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Box No",
+          "Package Specification",
+          "RoHS label",
+          "Event",
+          "Sample",
+          "MP",
+          "Mold Change",
+          "Material Change",
+          "Process Change",
+          "Design Change"
+        ],
+        "labels": [
+          "Số tem khác serial",
+          "SL mỗi tem",
+          "Mã lô",
+          "Mã kho",
+          "Mã VT",
+          "Ngày in",
+          "Sửa số bắt đầu"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "Tự cấp theo ngày",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 688
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 46,
+      "colsItg2Count": 46,
+      "rows1002": 1,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 16
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/Productss",
+    "name": "In tem túi",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Productss",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Productss",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Productss",
+        "title": "In tem túi",
+        "headings": [
+          "THÊM MỚI : In tem túi"
+        ],
+        "buttons": [],
+        "columns": [
+          "Mã vật tư *",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT *",
+          "Hệ số",
+          "Bắt đầu từ",
+          "Số lượng *",
+          "Mã thùng",
+          "Số lượng quy cách / túi *",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Số cavity từ",
+          "Số cavity đến",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Màu tem",
+          "Ghi chú"
+        ],
+        "labels": [
+          "Mã VT",
+          "Ngày in",
+          "Sửa số bắt đầu"
+        ],
+        "inputsCount": 28,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dvt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_thung",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "so_luong_quy_cach",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_lo",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_khay",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "net_weight",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0.0000",
+            "name": "gross_weight",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/mm/yyyy",
+            "name": "ngay_gh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_po",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0",
+            "name": "cavity_no",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "0",
+            "name": "cavity_to",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "die_no",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "rev_his",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ul_code",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "sl_sheet",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 1,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 464
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Productss",
+        "title": "In tem túi - 3SERP",
+        "headings": [
+          "THÊM MỚI : In tem túi"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "In tem",
+          "Thu gọn",
+          "Chọn Mã VT",
+          "Tạo tem và xem trước",
+          "Thêm dòng"
+        ],
+        "columns": [
+          "Mã vật tư *",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT *",
+          "Hệ số",
+          "Bắt đầu từ",
+          "Số lượng *",
+          "Mã thùng",
+          "Số lượng quy cách / túi *",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Số cavity từ",
+          "Số cavity đến",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Màu tem",
+          "Ghi chú"
+        ],
+        "labels": [
+          "Số tem khác serial",
+          "SL mỗi tem",
+          "Mã lô",
+          "Mã kho",
+          "Mã VT",
+          "Ngày in",
+          "Sửa số bắt đầu"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "Tự cấp theo ngày",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 554
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 35,
+      "colsItg2Count": 35,
+      "rows1002": 1,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 15
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/SplitCarton",
+    "name": "Tách thùng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/SplitCarton",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/SplitCarton",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/SplitCarton",
+        "title": "Tách thùng",
+        "headings": [
+          "THÊM MỚI : Tách thùng"
+        ],
+        "buttons": [],
+        "columns": [
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng *",
+          "Mã thùng",
+          "Số lượng quy cách *",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Cav No",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Màu tem",
+          "Ghi chú"
+        ],
+        "labels": [
+          "Loại thùng",
+          "Số lượng thùng"
+        ],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "QR code",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 456
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/SplitCarton",
+        "title": "Tách thùng - 3SERP",
+        "headings": [
+          "THÊM MỚI : Tách thùng"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thông tin bổ sung",
+          "Thu gọn",
+          "Tách thùng",
+          "Thêm dòng"
+        ],
+        "columns": [
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng *",
+          "Mã thùng",
+          "Số lượng quy cách *",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Cav No",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Màu tem",
+          "Ghi chú"
+        ],
+        "labels": [
+          "Loại thùng",
+          "Số lượng thùng",
+          "Serial thùng"
+        ],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 481
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 33,
+      "colsItg2Count": 33,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 14
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/MergeCartons",
+    "name": "Gộp thùng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/MergeCartons",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/MergeCartons",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'header')\n    at Object.ot [as ChangeCombobox] (http://10.0.6.2:1002/bundles/ERPHandy?v=Ya9pOyi9zbGCM8AU5Ni6-kyL1O74Df8CrWzw4gfkE3k1:1:42958)\n  "
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/MergeCartons",
+        "title": "Gộp thùng",
+        "headings": [
+          "THÊM MỚI : Gộp thùng"
+        ],
+        "buttons": [],
+        "columns": [
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng",
+          "Mã thùng",
+          "Số lượng quy cách",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Cav No",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Màu tem",
+          "Ghi chú",
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng",
+          "Mã thùng",
+          "Số lượng quy cách",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Cav No",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX"
+        ],
+        "labels": [
+          "Loại thùng"
+        ],
+        "inputsCount": 2,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "QR code",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 733
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/MergeCartons",
+        "title": "Gộp thùng - 3SERP",
+        "headings": [
+          "THÊM MỚI : Gộp thùng"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thông tin bổ sung",
+          "Thu gọn",
+          "Gộp thùng",
+          "Thêm dòng"
+        ],
+        "columns": [
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng",
+          "Mã thùng",
+          "Số lượng quy cách",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Cav No",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX",
+          "HSD",
+          "SAI THÙNG",
+          "SAI SỐ LƯỢNG",
+          "SAI KHAY",
+          "Màu tem",
+          "Ghi chú",
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã VT 2",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng",
+          "Mã thùng",
+          "Số lượng quy cách",
+          "Mã KH",
+          "Tên KH",
+          "Mã lô",
+          "Mã khay",
+          "SL SP/Khay",
+          "SL khay/Thùng",
+          "Mã NVL",
+          "Trọng lượng thực",
+          "Trọng lượng tổng",
+          "Model",
+          "Ngày GH",
+          "Số PO",
+          "Cav No",
+          "Die No.",
+          "Rev/His",
+          "UL code",
+          "SL sheet",
+          "Cửa nhập",
+          "Ngày SX"
+        ],
+        "labels": [
+          "Loại thùng",
+          "Serial thùng"
+        ],
+        "inputsCount": 2,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 757
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 60,
+      "colsItg2Count": 60,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 14
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/Pallets",
+    "name": "Đóng pallet",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Pallets",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Pallets",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/Pallets",
+        "title": "Đóng pallet",
+        "headings": [
+          "THÊM MỚI : Đóng pallet"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã VT",
+          "Tên VT",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng",
+          "Mã lô",
+          "STT",
+          "ID Pallet",
+          "Ngày nhập",
+          "Mã vật tư",
+          "Tên vật tư",
+          "Số lượng",
+          "Mã lô",
+          "Trạng thái"
+        ],
+        "labels": [
+          "Số lượng thùng"
+        ],
+        "inputsCount": 2,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "QR code",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 242
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/Pallets",
+        "title": "Đóng pallet - 3SERP",
+        "headings": [
+          "THÊM MỚI : Đóng pallet"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Đóng pallet",
+          "Check serial thùng",
+          "Thu gọn",
+          "Thêm dòng"
+        ],
+        "columns": [
+          "#",
+          "Mã VT",
+          "Tên VT",
+          "ĐVT",
+          "Hệ số",
+          "Số lượng",
+          "Mã lô",
+          "STT",
+          "ID Pallet",
+          "Ngày nhập",
+          "Mã vật tư",
+          "Tên vật tư",
+          "Số lượng",
+          "Mã lô",
+          "Trạng thái"
+        ],
+        "labels": [
+          "Số lượng thùng",
+          "Serial thùng"
+        ],
+        "inputsCount": 2,
+        "inputs": [
+          {
+            "type": "number",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 295
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 15,
+      "colsItg2Count": 15,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 14
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/ActivityStamp",
+    "name": "Danh sách tem đang quét",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/ActivityStamp",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/ActivityStamp",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/ActivityStamp",
+        "title": "Danh sách tem đang quét",
+        "headings": [
+          "DANH SÁCH TEM ĐANG QUÉT (1 830)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "ID Tem",
+          "Mã chứng từ",
+          "Mã vật tư",
+          "ID Pallet",
+          "IP Handy",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "id_tem",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_ct_temp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "id_pallet",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ip_handy",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_9",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_ActivityStamp_10",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 108,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 4750
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/ActivityStamp",
+        "title": "Danh sách tem đang quét - 3SERP",
+        "headings": [
+          "DANH SÁCH TEM ĐANG QUÉT(1894)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "ID Tem",
+          "Mã chứng từ",
+          "Mã vật tư",
+          "ID Pallet",
+          "IP Handy",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "1894 dòng",
+          "Trang 1 / 38"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 3426
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 19,
+      "colsItg2Count": 10,
+      "rows1002": 108,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 15
+    }
+  },
+  {
+    "route": "/Handy/PrintQRCode/ActivityStampTO2",
+    "name": "Danh sách lệnh đang quét",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/ActivityStampTO2",
+    "urlItg2": "http://127.0.0.1:4173/#/Handy/PrintQRCode/ActivityStampTO2",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/Handy/PrintQRCode/ActivityStampTO2",
+        "title": "Danh sách lệnh đang quét",
+        "headings": [
+          "DANH SÁCH LỆNH ĐANG QUÉT (0)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "IP Handy",
+          "Số CT",
+          "STT REC",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ip_handy",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "stt_rec",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 8,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 199
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/Handy/PrintQRCode/ActivityStampTO2",
+        "title": "Danh sách lệnh đang quét - 3SERP",
+        "headings": [
+          "DANH SÁCH LỆNH ĐANG QUÉT(2)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "IP Handy",
+          "Số CT",
+          "STT REC",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 14,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 2,
+        "pagerHints": [
+          "2 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 484
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 11,
+      "rows1002": 8,
+      "rowsItg2": 2,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 15
+    }
+  },
+  {
+    "route": "/QC/DMTaiLieuPPAP",
+    "name": "Danh mục quản lý tài liệu PPAP",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/QC/DMTaiLieuPPAP",
+    "urlItg2": "http://127.0.0.1:4173/#/QC/DMTaiLieuPPAP",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/QC/DMTaiLieuPPAP",
+        "title": "Danh mục quản lý tài liệu PPAP",
+        "headings": [
+          "DANH MỤC QUẢN LÝ TÀI LIỆU PPAP (0)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã vật tư",
+          "Version",
+          "Số ECN",
+          "Ngày tạo",
+          "Người tạo",
+          "Ghi chú",
+          "Mã ĐVCS",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "bom_version",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ecn",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_tao",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ghi_chu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 8,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 188
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/QC/DMTaiLieuPPAP",
+        "title": "Danh mục quản lý tài liệu PPAP - 3SERP",
+        "headings": [
+          "DANH MỤC QUẢN LÝ TÀI LIỆU PPAP(0)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã vật tư",
+          "Version",
+          "Số ECN",
+          "Ngày tạo",
+          "Người tạo",
+          "Ghi chú",
+          "Mã ĐVCS",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 1,
+        "pagerHints": [
+          "0 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": true,
+        "bodyLen": 311
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 18,
+      "colsItg2Count": 9,
+      "rows1002": 8,
+      "rowsItg2": 1,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/MES/Lists/MfListMachine",
+    "name": "Danh mục máy",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Lists/MfListMachine",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Lists/MfListMachine",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/PSR",
+        "title": "Phiếu tuyển chọn hàng hóa",
+        "headings": [
+          "PHIẾU TUYỂN CHỌN HÀNG HÓA (19)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Mã ĐVCS",
+          "Ngày lập / lấy mẫu",
+          "Số chứng từ",
+          "Diễn giải",
+          "Nhân viên phụ trách",
+          "Bộ phận",
+          "Số lượng tuyển chọn",
+          "Lỗi phát sinh",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nv",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_bp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_loi",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 47,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1747
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Lists/MfListMachine",
+        "title": "Danh mục máy - 3SMES",
+        "headings": [
+          "DANH MỤC MÁY(279)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã ĐVCS",
+          "Mã máy",
+          "Tên máy",
+          "Thông số kỹ thuật",
+          "Công suất",
+          "Hiệu suất",
+          "Số người vận hành",
+          "Máy đúc",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "279 dòng",
+          "Trang 1 / 6"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 8207
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 10,
+      "rows1002": 47,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  }
+]

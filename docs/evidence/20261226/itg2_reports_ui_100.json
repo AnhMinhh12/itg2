@@ -1,0 +1,2545 @@
+{
+  "total": 100,
+  "ok": 100,
+  "results": [
+    {
+      "route": "/SO/Report/SOBCLSGia",
+      "name": "Lịch sử thay đổi giá",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "LỊCH SỬ THAY ĐỔI GIÁ"
+      ],
+      "labelCount": 15,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Loại bán *",
+        "Loại bảng giá *",
+        "Loại giá *",
+        "Mã KH",
+        "Nhóm KH 1",
+        "Nhóm KH 2",
+        "Nhóm KH 3",
+        "Nhóm KH 4",
+        "Nhóm KH 5",
+        "Mã vật tư"
+      ],
+      "inputs": 16,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBKHoaDonBH",
+      "name": "Bảng kê phiếu xuất kho bán hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU XUẤT KHO BÁN HÀNG"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Thời gian từ",
+        "Thời gian đến",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã kho",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBKBaoGia",
+      "name": "Bảng kê giấy báo giá",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ GIẤY BÁO GIÁ"
+      ],
+      "labelCount": 16,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Mã ĐVCS"
+      ],
+      "inputs": 17,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBKDonHang",
+      "name": "Bảng kê đơn hàng bán",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ ĐƠN HÀNG BÁN"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã NVBH",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 19,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBKLenhGiaoHang",
+      "name": "Bảng kê lệnh giao hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ LỆNH GIAO HÀNG"
+      ],
+      "labelCount": 12,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ ngày giao hàng",
+        "Đến ngày giao hàng",
+        "Số lệnh giao hàng",
+        "Mã khách hàng",
+        "Trạng thái",
+        "Tình trạng chỉ thị vật tư *",
+        "Nhóm theo phiếu *",
+        "Mã vật tư",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 16,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/SO/Report/SOBKYCDoiTra",
+      "name": "Bảng kê phiếu yêu cầu đổi trả hàng bán",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU YÊU CẦU ĐỔI TRẢ HÀNG BÁN"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Thời gian từ",
+        "Thời gian đến",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4"
+      ],
+      "inputs": 19,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBKCTHangTraLai",
+      "name": "Bảng kê chi tiết hàng bán trả lại",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ CHI TIẾT HÀNG BÁN TRẢ LẠI"
+      ],
+      "labelCount": 14,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã NVBH",
+        "Mã vật tư",
+        "Mã kho",
+        "Giao dịch",
+        "Trạng thái",
+        "Mã ĐVCS",
+        "Nhóm theo phiếu *"
+      ],
+      "inputs": 15,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/SO/Report/SOBKDuBaoTieuThu",
+      "name": "Bảng kê dự báo tiêu thụ",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ DỰ BÁO TIÊU THỤ"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã sản phẩm",
+        "Mã khách hàng",
+        "Loại FC",
+        "Nhóm theo khách hàng *",
+        "Trạng thái FC *",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/SO/Report/SOTH1",
+      "name": "Tổng hợp bán hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP BÁN HÀNG"
+      ],
+      "labelCount": 21,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 22,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBC2ChiTieu",
+      "name": "Báo cáo bán hàng theo 2 chỉ tiêu",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO BÁN HÀNG THEO 2 CHỈ TIÊU"
+      ],
+      "labelCount": 27,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Nhóm KH 1",
+        "Nhóm KH 2",
+        "Nhóm KH 3",
+        "Nhóm KH 4",
+        "Nhóm KH 5",
+        "Kho hàng",
+        "Mã vật tư"
+      ],
+      "inputs": 29,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBCDSTheoKH",
+      "name": "Doanh số bán hàng theo khách hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "DOANH SỐ BÁN HÀNG THEO KHÁCH HÀNG"
+      ],
+      "labelCount": 17,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Khách hàng",
+        "Nhóm KH 1",
+        "Nhóm KH 2",
+        "Nhóm KH 3",
+        "Nhóm KH 4",
+        "Nhóm KH 5",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 18,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBCDSTheoNhomVT",
+      "name": "Báo cáo doanh số bán hàng theo nhóm hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO DOANH SỐ BÁN HÀNG THEO NHÓM HÀNG"
+      ],
+      "labelCount": 12,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Mã ĐVCS",
+        "Nhóm theo *",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 13,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBCQuyTrinhBH",
+      "name": "Báo cáo quy trình bán hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO QUY TRÌNH BÁN HÀNG"
+      ],
+      "labelCount": 17,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã kho",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 18,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOTongHopHangTraLai",
+      "name": "Báo cáo tổng hợp hàng bán bị trả lại",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG HỢP HÀNG BÁN BỊ TRẢ LẠI"
+      ],
+      "labelCount": 20,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã kho",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBCBHCostDown",
+      "name": "Báo cáo bán hàng CostDown",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO BÁN HÀNG COSTDOWN"
+      ],
+      "labelCount": 13,
+      "labels": [
+        "Năm",
+        "Từ tháng",
+        "Đến tháng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm theo",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/SO/Report/SOBCTienDoGH",
+      "name": "Báo cáo tiến độ giao hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TIẾN ĐỘ GIAO HÀNG"
+      ],
+      "labelCount": 17,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã KH",
+        "Mã kho",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 18,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBCPTThoiGian",
+      "name": "Báo cáo phân tích theo thời gian",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO PHÂN TÍCH THEO THỜI GIAN"
+      ],
+      "labelCount": 21,
+      "labels": [
+        "Kiểu báo cáo *",
+        "Số kỳ báo cáo",
+        "Từ ngày *",
+        "Mã khách hàng",
+        "Từ số CT",
+        "Đến số CT",
+        "Kho hàng",
+        "Mã vật tư",
+        "Loại vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/SO/Report/SOBCTinhTrangDoiHang",
+      "name": "Báo cáo tình trạng đổi trả hàng bán",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TÌNH TRẠNG ĐỔI TRẢ HÀNG BÁN"
+      ],
+      "labelCount": 14,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6"
+      ],
+      "inputs": 16,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBKYCMua",
+      "name": "Bảng kê phiếu yêu cầu mua hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU YÊU CẦU MUA HÀNG"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhân viên",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6"
+      ],
+      "inputs": 19,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBKDonHang",
+      "name": "Bảng kê đơn hàng mua",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ ĐƠN HÀNG MUA"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhà cung cấp",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6"
+      ],
+      "inputs": 19,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBkYcnhap",
+      "name": "Bảng kê phiếu yêu cầu nhập hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU YÊU CẦU NHẬP HÀNG"
+      ],
+      "labelCount": 21,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhà cung cấp",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 22,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBknhap",
+      "name": "Bảng kê phiếu nhập hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU NHẬP HÀNG"
+      ],
+      "labelCount": 23,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhà cung cấp",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 24,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBKHoaDon",
+      "name": "Bảng kê hóa đơn mua hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ HÓA ĐƠN MUA HÀNG"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhà cung cấp",
+        "Kho hàng",
+        "Vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBKYCDoiTra",
+      "name": "Bảng kê phiếu yêu cầu đổi trả NCC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU YÊU CẦU ĐỔI TRẢ NCC"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhà cung cấp",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6"
+      ],
+      "inputs": 19,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBKXuatTra",
+      "name": "Bảng kê phiếu xuất trả lại NCC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU XUẤT TRẢ LẠI NCC"
+      ],
+      "labelCount": 21,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã NCC",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 22,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POThNhap",
+      "name": "Tổng hợp hàng nhập mua",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP HÀNG NHẬP MUA"
+      ],
+      "labelCount": 20,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã NCC",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POStatus",
+      "name": "Báo cáo tình trạng đơn hàng mua",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TÌNH TRẠNG ĐƠN HÀNG MUA"
+      ],
+      "labelCount": 23,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Thời gian từ",
+        "Thời gian đến",
+        "Từ ngày YC nhận hàng",
+        "Đến ngày YC nhận hàng",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã NCC",
+        "Mã kho",
+        "Mã vật tư",
+        "Nhóm VT 1"
+      ],
+      "inputs": 26,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POTHXuatTra",
+      "name": "Tổng hợp hàng xuất trả lại NCC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP HÀNG XUẤT TRẢ LẠI NCC"
+      ],
+      "labelCount": 20,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã NCC",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBCLSGia",
+      "name": "Báo cáo lịch sử thay đổi giá NCC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO LỊCH SỬ THAY ĐỔI GIÁ NCC"
+      ],
+      "labelCount": 16,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Nhà cung cấp",
+        "Nhóm NCC 1",
+        "Nhóm NCC 2",
+        "Nhóm NCC 3",
+        "Vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 18,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/PO/Report/POBCDSMuaHangNCC",
+      "name": "Doanh số mua hàng theo NCC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "DOANH SỐ MUA HÀNG THEO NCC"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Năm",
+        "Mã NCC",
+        "Nhóm NCC 1",
+        "Nhóm NCC 2",
+        "Nhóm NCC 3",
+        "Nhóm NCC 4",
+        "Nhóm NCC 5",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4"
+      ],
+      "inputs": 17,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBKNhap",
+      "name": "Bảng kê phiếu nhập kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU NHẬP KHO"
+      ],
+      "labelCount": 24,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 25,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBKXuat",
+      "name": "Bảng kê phiếu xuất kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU XUẤT KHO"
+      ],
+      "labelCount": 23,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã khách hàng",
+        "Kho hàng",
+        "Mã vật tư",
+        "Từ số CT",
+        "Đến số CT",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 24,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBKNhapXuatDC",
+      "name": "Bảng kê phiếu nhập, xuất điều chuyển",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU NHẬP, XUẤT ĐIỀU CHUYỂN"
+      ],
+      "labelCount": 22,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã giao dịch",
+        "Mã khách hàng",
+        "Mã kho xuất",
+        "Mã kho nhập",
+        "Mã vật tư",
+        "Nhóm VT 1"
+      ],
+      "inputs": 23,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBKNhapXuatTheoLo",
+      "name": "Bảng kê nhập xuất theo lô",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ NHẬP XUẤT THEO LÔ"
+      ],
+      "labelCount": 21,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3"
+      ],
+      "inputs": 22,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBKKiemKe",
+      "name": "Bảng kê phiếu kiểm kê",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU KIỂM KÊ"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã kỳ kiểm kê",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InTHNhap",
+      "name": "Tổng hợp hàng nhập kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP HÀNG NHẬP KHO"
+      ],
+      "labelCount": 20,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InTHXuat",
+      "name": "Tổng hợp hàng xuất kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP HÀNG XUẤT KHO"
+      ],
+      "labelCount": 20,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ số CT",
+        "Đến số CT",
+        "Mã khách hàng",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InSO1",
+      "name": "Thẻ kho/Sổ chi tiết vật tư",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "THẺ KHO/SỔ CHI TIẾT VẬT TƯ"
+      ],
+      "labelCount": 13,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Kho hàng *",
+        "Mã vật tư *",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "TK vật tư",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 14,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBCTonTheoThoiGian",
+      "name": "Báo cáo tồn kho theo thời gian",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN KHO THEO THỜI GIAN"
+      ],
+      "labelCount": 13,
+      "labels": [
+        "Đến ngày",
+        "Mã kho",
+        "Mã VT",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "TK VT",
+        "Mã ĐVCS",
+        "Nhóm theo",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 13,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBCTonKho",
+      "name": "Báo cáo tồn kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN KHO"
+      ],
+      "labelCount": 15,
+      "labels": [
+        "Đến ngày",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(NCC/KH)",
+        "Nhóm VT 7",
+        "TK vật tư",
+        "Mã ĐVCS"
+      ],
+      "inputs": 15,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoKho",
+      "name": "Báo cáo tồn theo kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN THEO KHO"
+      ],
+      "labelCount": 15,
+      "labels": [
+        "Đến ngày",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(KH/NCC)",
+        "TK vật tư",
+        "Mã ĐVCS",
+        "Nhóm theo"
+      ],
+      "inputs": 15,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBCTHNXT",
+      "name": "Tổng hợp nhập xuất tồn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP NHẬP XUẤT TỒN"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Đến giờ",
+        "Kho hàng",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(NCC/KH)",
+        "Nhóm VT 7"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoLo",
+      "name": "Tổng hợp nhập xuất tồn theo lô",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP NHẬP XUẤT TỒN THEO LÔ"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Đến giờ",
+        "Kho hàng",
+        "Mã vật tư",
+        "Mã khách hàng",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(NCC/KH)"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoVitri",
+      "name": "Tổng hợp nhập xuất tồn theo vị trí",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "TỔNG HỢP NHẬP XUẤT TỒN THEO VỊ TRÍ"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Kho hàng",
+        "Mã vị trí",
+        "Mã vật tư",
+        "Mã khách hàng",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(NCC/KH)"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBCTuoiThoTheoLo",
+      "name": "Báo cáo tuổi hàng theo lô",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TUỔI HÀNG THEO LÔ"
+      ],
+      "labelCount": 15,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã kho",
+        "Mã VT",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT6(KH/NCC0)"
+      ],
+      "inputs": 16,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBCGoiYLayHang",
+      "name": "Gợi ý lấy hàng theo lệnh giao(chưa chỉ thị)",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "GỢI Ý LẤY HÀNG THEO LỆNH GIAO(CHƯA CHỈ THỊ)"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Số lệnh *",
+        "Mã vật tư",
+        "Mã lô",
+        "Mã kho",
+        "Hiện đầy đủ dữ liệu *",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 11,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/IN/Report/INBCHangDaChiThi",
+      "name": "Gợi ý lấy hàng theo lệnh(đã chỉ thị)",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "GỢI Ý LẤY HÀNG THEO LỆNH(ĐÃ CHỈ THỊ)"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Số lệnh *",
+        "Mã vật tư",
+        "Mã lô",
+        "Mã kho *",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/IN/Report/INBCTonLoTheoViTriDemo",
+      "name": "Báo cáo tồn lô theo vị trí tất các kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN LÔ THEO VỊ TRÍ TẤT CÁC KHO"
+      ],
+      "labelCount": 17,
+      "labels": [
+        "Đến ngày",
+        "Đến giờ",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(NCC/KH)",
+        "Nhóm VT 7",
+        "Mã lô",
+        "Mã kho"
+      ],
+      "inputs": 18,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/BCCanhBaoHSD",
+      "name": "Báo cáo cảnh báo hạn sử dụng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO CẢNH BÁO HẠN SỬ DỤNG"
+      ],
+      "labelCount": 14,
+      "labels": [
+        "Mã vật tư",
+        "Nhóm vật tư 1",
+        "Nhóm vật tư 2",
+        "Nhóm vật tư 3",
+        "Nhóm vật tư 4",
+        "Nhóm vật tư 5",
+        "Nhóm vật tư 6",
+        "Nhóm vật tư 7",
+        "Mã lô",
+        "Mã kho",
+        "Mã vị trí",
+        "Mã khách hàng"
+      ],
+      "inputs": 14,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBCTonKhoTheoSoKhuon",
+      "name": "Báo cáo tồn kho theo số khuôn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN KHO THEO SỐ KHUÔN"
+      ],
+      "labelCount": 18,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã vật tư",
+        "Die No",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Nhóm VT 6(NCC/KH)",
+        "Nhóm VT 7",
+        "Mã lô"
+      ],
+      "inputs": 20,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBCChenhLechKhoTem",
+      "name": "Báo cáo so sánh tồn kho với trạng thái tem",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO SO SÁNH TỒN KHO VỚI TRẠNG THÁI TEM"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Đến ngày",
+        "Nhóm vật tư 6",
+        "Mã lô",
+        "Mã kho *",
+        "Mã vị trí",
+        "Mã vật tư",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 9,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/IN/Report/InBCTonTheoMaChuan",
+      "name": "Báo cáo nhập xuất tồn theo mã chuẩn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO NHẬP XUẤT TỒN THEO MÃ CHUẨN"
+      ],
+      "labelCount": 7,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Kho hàng",
+        "Mã vật tư",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 8,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/IN/Report/INBCViTriKhoTrong",
+      "name": "Báo cáo vị trí kho chưa có hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO VỊ TRÍ KHO CHƯA CÓ HÀNG"
+      ],
+      "labelCount": 3,
+      "labels": [
+        "Mã kho",
+        "Mã vị trí",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 3,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/IN/Report/INBCTrangThaiKho",
+      "name": "Trạng thái kho",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [],
+      "labelCount": 1,
+      "labels": [
+        "Trạng thái kho"
+      ],
+      "inputs": 3,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/IN/Report/INBCTKTheoTTTem",
+      "name": "Báo cáo tồn kho theo trạng thái tem",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN KHO THEO TRẠNG THÁI TEM"
+      ],
+      "labelCount": 12,
+      "labels": [
+        "Mã kho",
+        "Mã vật tư",
+        "Nhóm VT1",
+        "Nhóm VT2",
+        "Nhóm VT3",
+        "Nhóm VT4",
+        "Nhóm VT5",
+        "Nhóm VT6",
+        "Trạng thái QC",
+        "Mã lô",
+        "Mã vị trí",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MF/Reports/MfBKHistoryBomChange",
+      "name": "Báo cáo lịch sử thay đổi bom list",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO LỊCH SỬ THAY ĐỔI BOM LIST"
+      ],
+      "labelCount": 5,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã sản phẩm",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 7,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCThuKhuon",
+      "name": "Báo cáo thử khuôn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO THỬ KHUÔN"
+      ],
+      "labelCount": 5,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã dây chuyền",
+        "Mã khuôn",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 7,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCTTSPTHSK",
+      "name": "Báo cáo thông tin sản phẩm theo hồ sơ khuôn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO THÔNG TIN SẢN PHẨM THEO HỒ SƠ KHUÔN"
+      ],
+      "labelCount": 4,
+      "labels": [
+        "Mã khuôn",
+        "Mã sản phẩm",
+        "Trạng thái *",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 4,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKThayKhuon",
+      "name": "Bảng kê lên khuôn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ LÊN KHUÔN"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Ngày BĐ lên khuôn từ",
+        "Ngày BĐ lên khuôn đến",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã sản phẩm",
+        "Số W/O",
+        "Mã dây chuyền",
+        "Trạng thái đánh giá *",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKSetup",
+      "name": "Bảng kê setup, vận hành máy",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ SETUP, VẬN HÀNH MÁY"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKPhatSinh",
+      "name": "Bảng kê phát sinh trong sản xuất",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHÁT SINH TRONG SẢN XUẤT"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Giờ bắt đâu",
+        "Giờ kết thúc",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Số W/O",
+        "Mã nguyên nhân",
+        "Mã công đoạn",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 13,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKDKep",
+      "name": "Bảng kê điều kiện ép",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ ĐIỀU KIỆN ÉP"
+      ],
+      "labelCount": 5,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 7,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/MF/Reports/BKCLTK",
+      "name": "Bảng kê các lần thay khuôn",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ CÁC LẦN THAY KHUÔN"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã khuôn",
+        "Kết quả thay khuôn",
+        "Mã sản phẩm",
+        "Nhóm theo",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCThuHoiNVL",
+      "name": "Báo cáo thu hồi NVL",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO THU HỒI NVL"
+      ],
+      "labelCount": 12,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã dây chuyền",
+        "Phiên làm việc",
+        "Mã Work Order",
+        "Mã sản phẩm",
+        "Mã vật tư",
+        "Mã ĐVCS",
+        "Nhóm theo phiên *",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 13,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCKQVHPLV",
+      "name": "Báo cáo kết quả vận hành theo phiên làm việc",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO KẾT QUẢ VẬN HÀNH THEO PHIÊN LÀM VIỆC"
+      ],
+      "labelCount": 12,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Giờ bắt đầu",
+        "Giờ kết thúc",
+        "Mã công đoạn",
+        "Mã Work Order",
+        "Mã sản phẩm",
+        "Số LSX",
+        "Mã dây chuyền",
+        "Mã ĐVCS",
+        "Nhóm VT 6",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 14,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Report/MESBCNSVH",
+      "name": "Báo cáo nhân sự vận hành theo phiên làm việc",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO NHÂN SỰ VẬN HÀNH THEO PHIÊN LÀM VIỆC"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Mã Work order",
+        "Mã nhân viên",
+        "Mã dây chuyền",
+        "Mã sản phẩm",
+        "Nhóm theo phiên *",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 11,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCDangKyNGByIdOI",
+      "name": "Báo cáo Tổng hợp hàng NG theo phiên làm việc",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG HỢP HÀNG NG THEO PHIÊN LÀM VIỆC"
+      ],
+      "labelCount": 12,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Nhóm vật tư 1",
+        "Nhóm vật tư 2",
+        "Nhóm vật tư 3",
+        "Nhóm vật tư 4",
+        "Nhóm vật tư 5",
+        "Nhóm vật tư 6",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 13,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Report/MfBCTGDC",
+      "name": "Báo cáo thời gian dừng chuyền theo từng phiên làm việc",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO THỜI GIAN DỪNG CHUYỀN THEO TỪNG PHIÊN LÀM VIỆC"
+      ],
+      "labelCount": 19,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Giờ bắt đầu",
+        "Giờ kết thúc",
+        "Mã công đoạn",
+        "Mã Work Order",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4"
+      ],
+      "inputs": 21,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Report/MfBCNVL",
+      "name": "Báo cáo NVL sử dụng theo từng phiên làm việc",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO NVL SỬ DỤNG THEO TỪNG PHIÊN LÀM VIỆC"
+      ],
+      "labelCount": 13,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Giờ bắt đầu",
+        "Giờ kết thúc",
+        "Mã công đoạn",
+        "Mã Work Order",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Mã lô",
+        "Nhóm theo *",
+        "Mã nguyên nhân",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 15,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Report/MfBCNVLByMaLoKH",
+      "name": "Báo cáo NVL sử dụng theo từng phiên làm việc (theo mã lô KH)",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO NVL SỬ DỤNG THEO TỪNG PHIÊN LÀM VIỆC (THEO MÃ LÔ KH)"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Giờ bắt đầu",
+        "Giờ kết thúc",
+        "Mã công đoạn",
+        "Mã Work Order",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Mã lô",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCVersionOI",
+      "name": "Báo cáo version OI theo mã dây chuyền",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO VERSION OI THEO MÃ DÂY CHUYỀN"
+      ],
+      "labelCount": 1,
+      "labels": [
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 1,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBCOEE",
+      "name": "Báo cáo OEE",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO OEE"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã dây chuyền",
+        "Nhóm theo",
+        "Mã nhóm dây chuyền cấp 1",
+        "Mã nhóm dây chuyền cấp 2",
+        "Mã nhóm dây chuyền cấp 3",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Reports/BCTHLDC",
+      "name": "Báo cáo tổng hợp lỗi dừng chuyền",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG HỢP LỖI DỪNG CHUYỀN"
+      ],
+      "labelCount": 13,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã dây chuyền",
+        "Mã nguyên nhân dừng máy",
+        "Nhóm dây chuyền 1",
+        "Nhóm dây chuyền 2",
+        "Nhóm dây chuyền 3",
+        "Nhóm nguyên nhân dừng chuyền 1",
+        "Nhóm nguyên nhân dừng chuyền 2",
+        "Nhóm nguyên nhân dừng chuyền 3",
+        "Nhóm theo",
+        "Sắp xếp theo"
+      ],
+      "inputs": 15,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Reports/BCTKHSX",
+      "name": "Báo cáo tổng kết hàng sản xuất",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG KẾT HÀNG SẢN XUẤT"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Đến ngày",
+        "Đến giờ",
+        "Nhóm khách hàng 2",
+        "Nhóm VT1",
+        "Nhóm VT2",
+        "Nhóm VT3",
+        "Nhóm VT4",
+        "Nhóm VT5",
+        "Nhóm VT6",
+        "Mã nhóm dây chuyền 3",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Report/MESBKCBSX",
+      "name": "Bảng thống kê chuẩn bị sản xuất",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG THỐNG KÊ CHUẨN BỊ SẢN XUẤT"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Từ giờ",
+        "Đến giờ",
+        "Phiên chuẩn bị sản xuất",
+        "Số W/O",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKCapNVL",
+      "name": "Bảng thống kê cấp nguyên vật liệu",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG THỐNG KÊ CẤP NGUYÊN VẬT LIỆU"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Từ giờ",
+        "Đến giờ",
+        "Số W/O",
+        "Mã sản phẩm",
+        "Mã vật tư",
+        "Mã NV cấp liệu",
+        "Mã dây chuyền",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKPhanBoTGDung",
+      "name": "Bảng kê phân bổ thời gian dừng chuyền giữa các phiên làm việc",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHÂN BỔ THỜI GIAN DỪNG CHUYỀN GIỮA CÁC PHIÊN LÀM VIỆC"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày *",
+        "Từ giờ",
+        "Tới ngày *",
+        "Tới giờ",
+        "Mã dây chuyền",
+        "Phiên làm việc 1",
+        "Trạng thái *",
+        "Mã công đoạn",
+        "Nhóm theo phiếu",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKNGLinhKien",
+      "name": "Bảng kê NG linh kiện",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ NG LINH KIỆN"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Giờ bắt dầu",
+        "Giờ kết thúc",
+        "Mã dây chuyền",
+        "Mã WO",
+        "Mã sản phẩm",
+        "Phiên làm việc",
+        "Phân loại *",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 13,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKDangKyNG",
+      "name": "Bảng thống kê đăng ký NG trong sản xuất",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG THỐNG KÊ ĐĂNG KÝ NG TRONG SẢN XUẤT"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Giờ bắt đầu",
+        "Giờ kết thúc",
+        "Số W/O",
+        "Mã sản phẩm",
+        "Mã dây chuyền",
+        "Phiên làm việc",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/BKDSNVDM",
+      "name": "Bảng kê danh sách nhân viên đứng máy",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ DANH SÁCH NHÂN VIÊN ĐỨNG MÁY"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Số WO",
+        "Mã VT",
+        "Mã NV",
+        "Mã dây chuyền",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 9,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKDTDG",
+      "name": "Bảng kê đóng thùng, đóng gói theo serial sản phẩm",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ ĐÓNG THÙNG, ĐÓNG GÓI THEO SERIAL SẢN PHẨM"
+      ],
+      "labelCount": 7,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã sản phẩm",
+        "Serial tem thùng",
+        "Serial tem SP",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 8,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/BKDGDT",
+      "name": "Bảng kê đóng gói, đóng thùng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ ĐÓNG GÓI, ĐÓNG THÙNG"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã VT",
+        "Mã dây chuyền",
+        "Số WO",
+        "Serial thùng TP",
+        "Mã ĐVCS",
+        "Nhóm theo phiên *",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKGopTachThung",
+      "name": "Bảng kê gộp, tách thùng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ GỘP, TÁCH THÙNG"
+      ],
+      "labelCount": 5,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Mã sản phẩm",
+        "ID Tem",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 7,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKWO",
+      "name": "Bảng kê Work Order",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ WORK ORDER"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã dây chuyền",
+        "Mã WO",
+        "Mã sản phẩm",
+        "Lệnh sản xuất",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 9,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKDongThung",
+      "name": "Bảng kê đóng thùng theo nhân viên đứng máy",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ ĐÓNG THÙNG THEO NHÂN VIÊN ĐỨNG MÁY"
+      ],
+      "labelCount": 14,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Mã dây chuyền",
+        "Mã sản phẩm",
+        "Mã W/O",
+        "Mã nhân viên",
+        "Serial",
+        "Mã lô",
+        "Số thùng",
+        "Mã ĐVCS"
+      ],
+      "inputs": 15,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/Report/MESBKBoSungShot",
+      "name": "Bảng kê bổ sung shot",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ BỔ SUNG SHOT"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã dây chuyền",
+        "Work order",
+        "Phiên làm việc",
+        "Mã sản phẩm",
+        "Mã nhân viên",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKCTBoShot",
+      "name": "Bảng kê chi tiết bỏ shot",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ CHI TIẾT BỎ SHOT"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Mã dây chuyền",
+        "Work Order",
+        "Phiên làm việc",
+        "Mã sản phẩm",
+        "Mã nhân viên",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/Report/MESBKTDCavity",
+      "name": "Bảng kê thay đổi cavity",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ THAY ĐỔI CAVITY"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày *",
+        "Đến ngày *",
+        "Mã dây chuyền",
+        "Work Order",
+        "Phiên làm việc",
+        "Mã khuôn",
+        "Mã sản phẩm",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCLPSTPYC",
+      "name": "Báo cáo lỗi phát sinh từ phiếu yêu cầu",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO LỖI PHÁT SINH TỪ PHIẾU YÊU CẦU"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Loại giao dịch",
+        "Mã vật tư",
+        "Mã lỗi",
+        "Mã nhân viên",
+        "ĐVCS",
+        "Nhóm theo phiếu *",
+        "Mãu báo cáo *"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTLLoiNVL",
+      "name": "Báo cáo tỷ lệ lỗi nguyên vật liệu",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỶ LỆ LỖI NGUYÊN VẬT LIỆU"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã VT",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCTKCDXL",
+      "name": "Báo cáo tồn kho chưa được xử lý",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỒN KHO CHƯA ĐƯỢC XỬ LÝ"
+      ],
+      "labelCount": 9,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Loại giao dịch",
+        "Mã lỗi",
+        "Mã nhân viên",
+        "Mã sản phẩm",
+        "ĐVCS",
+        "Nhóm theo phiếu",
+        "Mãu báo cáo *"
+      ],
+      "inputs": 10,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCTCHH",
+      "name": "Báo cáo tuyển chọn hàng hóa",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TUYỂN CHỌN HÀNG HÓA"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Loại giao dịch",
+        "Mã lỗi phát sinh",
+        "Mã NV thống kê",
+        "Mã sản phẩm",
+        "Mã ĐVCS",
+        "Nhóm theo phiếu",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTLLoiTP",
+      "name": "Báo cáo tỷ lệ lỗi sản phẩm sản xuất",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỶ LỆ LỖI SẢN PHẨM SẢN XUẤT"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Đơn vị cơ sở",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/QC/Reports/QCBCTHSLMLSPTT",
+      "name": "Báo cáo tổng hợp số lượng mã lỗi sản phẩm theo tháng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG HỢP SỐ LƯỢNG MÃ LỖI SẢN PHẨM THEO THÁNG"
+      ],
+      "labelCount": 8,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Loại giao dịch",
+        "Mã lỗi phát sinh",
+        "Mã nv thống kê",
+        "Mã vật tư",
+        "Mã đvcs",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 9,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTHLoiTP",
+      "name": "Báo cáo tổng hợp lỗi sản phẩm sản xuất",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG HỢP LỖI SẢN PHẨM SẢN XUẤT"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã vật tư",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *",
+        "Tiêu đề mẫu in"
+      ],
+      "inputs": 12,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/QC/Report/QcBcTHLoiNVL",
+      "name": "Báo cáo tổng hợp lỗi nguyên vật liệu",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BÁO CÁO TỔNG HỢP LỖI NGUYÊN VẬT LIỆU"
+      ],
+      "labelCount": 10,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Mã VT",
+        "Nhóm VT 1",
+        "Nhóm VT 2",
+        "Nhóm VT 3",
+        "Nhóm VT 4",
+        "Nhóm VT 5",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/QC/Report/QcBkIQCIPQC",
+      "name": "Bảng kê phiếu IQC, IPQC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ PHIẾU IQC, IPQC"
+      ],
+      "labelCount": 16,
+      "labels": [
+        "Loại phiếu *",
+        "Từ ngày CT",
+        "Đến ngày CT",
+        "Mã vật tư",
+        "Nhóm VT1",
+        "Nhóm VT2",
+        "Nhóm VT3",
+        "Nhóm VT4",
+        "Nhóm VT5",
+        "Nhóm VT6",
+        "Mã bài kiểm tra",
+        "Mã công đoạn kiểm tra"
+      ],
+      "inputs": 18,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/QC/Report/QcBkctloi",
+      "name": "Bảng kê chi tiết lỗi của phiếu IQC, IPQC",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ CHI TIẾT LỖI CỦA PHIẾU IQC, IPQC"
+      ],
+      "labelCount": 15,
+      "labels": [
+        "Loại phiếu *",
+        "Từ ngày CT",
+        "Đến ngày CT",
+        "Mã vật tư",
+        "Nhóm VT1",
+        "Nhóm VT2",
+        "Nhóm VT3",
+        "Nhóm VT4",
+        "Nhóm VT5",
+        "Nhóm VT6",
+        "Mã bài kiểm tra",
+        "Mã công đoạn kiểm tra"
+      ],
+      "inputs": 17,
+      "hasViewBtn": false
+    },
+    {
+      "route": "/MES/QC/Report/QCBKTemTheoPhieuTCHH",
+      "name": "Bảng kê tem theo tình trạng phiếu tuyển chọn hàng hóa",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ TEM THEO TÌNH TRẠNG PHIẾU TUYỂN CHỌN HÀNG HÓA"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Từ ngày",
+        "Đến ngày",
+        "Từ giờ",
+        "Đến giờ",
+        "Số CT",
+        "Mã sản phẩm",
+        "Serial thùng",
+        "Mã lô",
+        "Lỗi phát sinh",
+        "Mã ĐVCS",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 12,
+      "hasViewBtn": true
+    },
+    {
+      "route": "/MES/QC/Report/BKCTQCDmvt",
+      "name": "Bảng kê chi tiết bài kiểm tra theo mã hàng",
+      "ok": true,
+      "httpErrors": [],
+      "consoleErrors": [],
+      "h1": [
+        "BẢNG KÊ CHI TIẾT BÀI KIỂM TRA THEO MÃ HÀNG"
+      ],
+      "labelCount": 11,
+      "labels": [
+        "Mã vật tư",
+        "Mã bài kiểm tra",
+        "Mã công đoạn kiểm tra",
+        "Nhóm VT1",
+        "Nhóm VT2",
+        "Nhóm VT3",
+        "Nhóm VT4",
+        "Nhóm VT5",
+        "Nhóm VT6",
+        "Phân loại *",
+        "Mẫu báo cáo *"
+      ],
+      "inputs": 11,
+      "hasViewBtn": false
+    }
+  ]
+}

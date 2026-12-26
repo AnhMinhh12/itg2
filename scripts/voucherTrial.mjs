@@ -338,8 +338,8 @@ try{
  await api('documents/'+uploaded.document.id,undefined,200,'DELETE')
  console.log('Phase 2 E2E (BOM/MRP -> PD1 -> Schedule -> Confirm/NG -> Documents) passed')
  // Phase 3 RBAC live test: all 5 roles (ADMIN, MANAGER, QC, OPERATOR, VIEWER) enforce role boundaries
- const loginAs = async (u, pw = password) => {
-   const r = await fetch('http://127.0.0.1:14825/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,ma_dvcs:'001'})})
+ const loginAs = async (u, pw = password, ma_dvcs = '001') => {
+   const r = await fetch('http://127.0.0.1:14825/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:pw,ma_dvcs})})
    const d = await r.json()
    assert.equal(r.status,200,u+' login failed')
    return d.token
@@ -347,6 +347,7 @@ try{
  const callAs = async (tok, path, body, expectedStatus, method) => {
    const r = await fetch('http://127.0.0.1:14825/api/'+path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:body?JSON.stringify(body):undefined})
    assert.equal(r.status,expectedStatus,path+' expected '+expectedStatus+' got '+r.status)
+   return r.json().catch(() => ({}))
  }
  // Create temporary MANAGER and VIEWER accounts in lab DB (copying password_hash from QC.USER)
  const mgrUser = 'MGR.' + run.slice(-4)
@@ -390,6 +391,79 @@ try{
  await callAs(viewTok,'voucher/approve',{route:so.route,ids:[so.id],approve:true},403,'POST')
  await callAs(viewTok,'audit-log',undefined,403,'GET')
  console.log('Phase 3 RBAC live enforcement (ADMIN, MANAGER, QC, OPERATOR, VIEWER) passed')
+ const newLogin = 'LAB.' + run
+ const tempPass = crypto.randomUUID()
+ const resetPass = crypto.randomUUID()
+ const newAccount = {username:newLogin,displayName:'Lab',password:tempPass,ma_dvcs:'001',role:'VIEWER'}
+ await callAs(mgrTok,'auth/users',newAccount,403)
+ await callAs(viewTok,'AUTH/USERS',undefined,403,'GET')
+ await callAs(viewTok,'auth/users/1',{active:false},403,'PUT')
+ const {user:added} = await api('auth/users',newAccount,200)
+ assert.equal(added.active,true)
+ assert.equal(added.password_hash,undefined)
+ await api('auth/users',{...newAccount,username:newLogin.toLowerCase()},409)
+ const path = 'auth/users/'+added.id
+ await api(path,{role:'INVALID'},400,'PUT')
+ await api(path,{ma_dvcs:'999'},400,'PUT')
+ const firstToken = await loginAs(newLogin,tempPass)
+ await api(path,{role:'QC'},200,'PUT')
+ await callAs(firstToken,'documents',undefined,401,'GET')
+ const secondToken = await loginAs(newLogin,tempPass)
+ await api('auth/users',{id:added.id,password:resetPass},200,'PUT')
+ await callAs(secondToken,'documents',undefined,401,'GET')
+ await callAs('','auth/login',{username:newLogin,password:tempPass},401)
+ const thirdToken = await loginAs(newLogin,resetPass)
+ await api(path,{active:false},200,'PUT')
+ await callAs(thirdToken,'documents',undefined,401,'GET')
+ await callAs('','auth/login',{username:newLogin,password:resetPass},401)
+ await api(path,{active:true,ma_dvcs:'002'},200,'PUT')
+ await callAs('','auth/login',{username:newLogin,password:resetPass,ma_dvcs:'001'},401)
+ const unit002Tok = await loginAs(newLogin, resetPass, '002')
+ // Multi-branch isolation: unit 002 user must see 0 unit-001 SO1 vouchers and get 403 reading unit-001 SO1 detail
+ const page002 = await callAs(unit002Tok, 'page?route=/SO/SO1&app=ERP&page=1&limit=20', undefined, 200, 'GET')
+ assert.equal(page002.localTotal, 0, 'Unit 002 user must not see Unit 001 SO1 vouchers')
+ await callAs(unit002Tok, 'voucher?route=/SO/SO1&id=' + encodeURIComponent(so.id), undefined, 403, 'GET')
+ const page001 = await api('page?route=/SO/SO1&app=ERP&page=1&limit=20', undefined, 200, 'GET')
+ assert.ok(page001.localTotal >= 1, 'Unit 001 user must still see Unit 001 SO1 vouchers')
+ console.log('Multi-branch data isolation (001 vs 002 on list & voucher detail) passed')
+ const directory = await api('auth/users')
+ assert.equal(directory.users.find(u=>u.id===added.id).ma_dvcs,'002')
+ assert.ok(!JSON.stringify(directory).includes('password_hash'))
+ const adminId = directory.users.find(u=>u.username==='IT.ERP').id
+ await api('auth/users/'+adminId,{active:false},409,'PUT')
+ const audit = await query("SELECT summary FROM itg2_app.audit_log WHERE ref_id=$1",[newLogin])
+ assert.equal(audit.filter(r=>r.summary.includes('passwordChanged')).length,5)
+ assert.ok(!JSON.stringify(audit).includes(resetPass))
+ console.log('Admin accounts, unit, password reset, revocation and audit passed')
+
+ // === Concurrency test: parallel voucher save (no duplicate so_ct/stt_rec) & parallel stock race ===
+ const [cPxa1, cPxa2] = await Promise.all([
+   voucher('PXA', 60, { stt_rec: run + 'CPX1', so_ct: 'CPX1' + run.slice(-6) }),
+   voucher('PXA', 60, { stt_rec: run + 'CPX2', so_ct: 'CPX2' + run.slice(-6) }),
+ ])
+ assert.notEqual(cPxa1.stt_rec, cPxa2.stt_rec, 'Parallel save must produce distinct stt_rec')
+ assert.notEqual(cPxa1.row.so_ct, cPxa2.row.so_ct, 'Parallel save must produce distinct so_ct')
+ const rawApprove = async (id) => {
+   const r = await fetch('http://127.0.0.1:14825/api/voucher/approve', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+     body: JSON.stringify({ route: '/IN/PXA', ids: [id], approve: true }),
+   })
+   return { status: r.status, body: await r.json().catch(() => ({})) }
+ }
+ const [r1, r2] = await Promise.all([rawApprove(cPxa1.id), rawApprove(cPxa2.id)])
+ const okIds = [r1.status === 200 ? cPxa1.id : null, r2.status === 200 ? cPxa2.id : null].filter(Boolean)
+ const blocked = [r1, r2].filter((x) => x.status >= 400)
+ assert.equal(okIds.length, 1, `Expected exactly 1 approval to succeed under stock race (got ${r1.status}, ${r2.status})`)
+ assert.equal(blocked.length, 1, 'Expected competing approval exceeding stock to be blocked')
+ const [{ ton13: raceTon }] = await query("SELECT ton13::numeric AS ton13 FROM cdvt13 WHERE ma_vt=$1 AND ma_kho=$2", [material, warehouse])
+ assert.equal(Number(raceTon), 44, 'Stock after 104 - 60 must be 44 (never negative)')
+ // Unapprove the winning voucher so TEST-RM stock returns cleanly to 104 PCS for UI verification
+ await api('voucher/approve', { route: '/IN/PXA', ids: [okIds[0]], approve: false }, 200)
+ const [{ ton13: restoredTon }] = await query("SELECT ton13::numeric AS ton13 FROM cdvt13 WHERE ma_vt=$1 AND ma_kho=$2", [material, warehouse])
+ assert.equal(Number(restoredTon), 104, 'Stock must return to 104 PCS after unapproving concurrent test voucher')
+ console.log('Concurrency (parallel voucher numbers + stock race + rollback) passed')
+
  if(process.env.ITG_LAB_BUILD && process.env.ITG_SCREEN_AUDIT==='1') execFileSync('python3',['scripts/labScreenAudit.py'],{input:JSON.stringify({token,run,trialCalls}),stdio:['pipe','inherit','inherit']})
  if(process.env.ITG_LAB_BUILD) execFileSync('python3',['scripts/voucherStockUI.py'],{input:JSON.stringify({warehouse,token}),stdio:['pipe','inherit','inherit']})
  console.log('PASS',run,warehouse,tag.serial)

@@ -1,7 +1,7 @@
 // Local PostgreSQL engine for running the real 1,197+ exported 3SERP / 3SMES PL/pgSQL functions.
 // Connects to local Docker PostgreSQL (127.0.0.1:5439/3serp_local) or a server via LOCAL_PG_* env vars.
 import pg from 'pg'
-import { runSerialCartonReport, runAbnormalShotReport } from './pgDblinkReplacements.js'
+import { runSerialCartonReport, runAbnormalShotReport, runInSo1Report, runSoBkCtHangTraLaiReport } from './pgDblinkReplacements.js'
 
 const { Pool } = pg
 let localPgPool = null
@@ -227,6 +227,16 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     const res = await runAbnormalShotReport(getLocalPgPool(), { values, limit, offset })
     return { ...res, page, limit }
   }
+  if (matchedFn === 'inso1') {
+    const res = await runInSo1Report(getLocalPgPool(), { values, limit, offset })
+    const columns = activeTpl?.columns?.length ? activeTpl.columns : repMeta.columns || []
+    return { ...res, columns, page, limit }
+  }
+  if (matchedFn === 'sobkcthangtralai') {
+    const res = await runSoBkCtHangTraLaiReport(getLocalPgPool(), { values, limit, offset })
+    const columns = activeTpl?.columns?.length ? activeTpl.columns : repMeta.columns || []
+    return { ...res, columns, page, limit }
+  }
 
   const normalized = {}
   for (const [k, v] of Object.entries(values || {})) {
@@ -275,11 +285,13 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     cnguon: '0',
     ccap: '0',
     cty_le: '0',
-    cstatus: matchedFn === 'inbcthnxt' ? '*' : '',
+    cstatus: ['inbcthnxt', 'inbctontheokho'].includes(matchedFn) ? '*' : '',
     ...(state.toLowerCase() === 'inbknhap' ? { nxt: '1' } : {}),
     ...(state.toLowerCase() === 'inbkxuat' ? { nxt: '2' } : {}),
     cma_kho: '',
     cma_vt: '',
+    cma_sp_con: '',
+    cma_btp_vt: '',
     cma_kh: '',
     cma_bkt: '',
     cma_cong_doan: '',
@@ -307,7 +319,7 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
       ma_ct: '',
       ma_dvcs: String(searchDynamic.cma_dvcs || '001'),
       module: String(route).startsWith('/MES') ? 'MES' : 'ERP',
-      function_name: matchedFn,
+      function_name: matchedFn === 'mfbccautrucsp' ? (exportAll ? matchedFn : '') : matchedFn,
       searchDynamic,
     },
   })

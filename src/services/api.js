@@ -135,3 +135,14 @@ export const generateMesPd1 = body =>
   reqJson('/api/mes/generate-pd1', { method: 'POST', body: JSON.stringify(body) })
 export const scheduleMesMachine = body =>
   reqJson('/api/mes/schedule', { method: 'POST', body: JSON.stringify(body) })
+
+export const fetchUserDirectory = () => reqJson('/api/auth/users')
+export const saveAccount = (id, fields) => reqJson(id ? '/api/auth/users/' + id : '/api/auth/users', {
+  method: id ? 'PUT' : 'POST', body: JSON.stringify(fields),
+})
+export const fetchChiThiLoXuatData = body =>
+  reqJson('/api/so/chithiloxuat/data', { method: 'POST', body: JSON.stringify(body || {}) })
+export const fetchChiThiLoXuatTonLo = body =>
+  reqJson('/api/so/chithiloxuat/tonlo', { method: 'POST', body: JSON.stringify(body || {}) })
+export const saveChiThiLoXuat = body =>
+  reqJson('/api/so/chithiloxuat/save', { method: 'POST', body: JSON.stringify(body || {}) })

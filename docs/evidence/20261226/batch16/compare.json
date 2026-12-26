@@ -1,0 +1,5237 @@
+[
+  {
+    "route": "/IN/Report/InBCTonTheoKho",
+    "name": "Báo cáo tồn theo kho",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoKho",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoKho",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoKho",
+        "title": "Báo cáo tồn theo kho",
+        "headings": [
+          "BÁO CÁO TỒN THEO KHO"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Đến ngày",
+          "Kho hàng",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(KH/NCC)",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Nhóm theo",
+          "Trạng thái kho",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 15,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 428
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoKho",
+        "title": "Báo cáo tồn theo kho - 3SERP",
+        "headings": [
+          "BÁO CÁO TỒN THEO KHO"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Kho hàng",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT 6(KH/NCC)",
+          "Chọn TK vật tư",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Đến ngày",
+          "Kho hàng",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(KH/NCC)",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Nhóm theo",
+          "Trạng thái kho *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 15,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 465
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 29
+    }
+  },
+  {
+    "route": "/IN/Report/InBCTHNXT",
+    "name": "Tổng hợp nhập xuất tồn",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTHNXT",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/InBCTHNXT",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTHNXT",
+        "title": "Tổng hợp nhập xuất tồn",
+        "headings": [
+          "TỔNG HỢP NHẬP XUẤT TỒN"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Đến giờ",
+          "Kho hàng",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Nhóm theo",
+          "Kiểu mẫu in báo cáo",
+          "Trạng thái kho",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 19,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 597
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/InBCTHNXT",
+        "title": "Tổng hợp nhập xuất tồn - 3SERP",
+        "headings": [
+          "TỔNG HỢP NHẬP XUẤT TỒN"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Kho hàng",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT 6(NCC/KH)",
+          "Chọn Nhóm VT 7",
+          "Chọn TK vật tư",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Đến giờ",
+          "Kho hàng",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Nhóm theo",
+          "Kiểu mẫu in báo cáo *",
+          "Trạng thái kho *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 20,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 619
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 31
+    }
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoLo",
+    "name": "Tổng hợp nhập xuất tồn theo lô",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoLo",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoLo",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoLo",
+        "title": "Tổng hợp nhập xuất tồn theo lô",
+        "headings": [
+          "TỔNG HỢP NHẬP XUẤT TỒN THEO LÔ"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Đến giờ",
+          "Kho hàng",
+          "Mã vật tư",
+          "Mã khách hàng",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "Trạng thái lô",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Nhóm theo",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 19,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 441
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoLo",
+        "title": "Tổng hợp nhập xuất tồn theo lô - 3SERP",
+        "headings": [
+          "TỔNG HỢP NHẬP XUẤT TỒN THEO LÔ"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Kho hàng",
+          "Chọn Mã vật tư",
+          "Chọn Mã khách hàng",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT 6(NCC/KH)",
+          "Chọn Nhóm VT 7",
+          "Chọn TK vật tư",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Đến giờ",
+          "Kho hàng",
+          "Mã vật tư",
+          "Mã khách hàng",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "Trạng thái lô *",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Nhóm theo *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 20,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 442
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 32
+    }
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoVitri",
+    "name": "Tổng hợp nhập xuất tồn theo vị trí",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoVitri",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoVitri",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoVitri",
+        "title": "Tổng hợp nhập xuất tồn theo vị trí",
+        "headings": [
+          "TỔNG HỢP NHẬP XUẤT TỒN THEO VỊ TRÍ"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Kho hàng",
+          "Mã vị trí",
+          "Mã vật tư",
+          "Mã khách hàng",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Trạng thái",
+          "Nhóm theo",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 19,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 438
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoVitri",
+        "title": "Tổng hợp nhập xuất tồn theo vị trí - 3SERP",
+        "headings": [
+          "TỔNG HỢP NHẬP XUẤT TỒN THEO VỊ TRÍ"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Kho hàng",
+          "Chọn Mã vị trí",
+          "Chọn Mã vật tư",
+          "Chọn Mã khách hàng",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT 6(NCC/KH)",
+          "Chọn Nhóm VT 7",
+          "Chọn TK vật tư",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Kho hàng",
+          "Mã vị trí",
+          "Mã vật tư",
+          "Mã khách hàng",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "TK vật tư",
+          "Mã ĐVCS",
+          "Trạng thái *",
+          "Nhóm theo *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 20,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 507
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 32
+    }
+  },
+  {
+    "route": "/IN/Report/INBCTuoiThoTheoLo",
+    "name": "Báo cáo tuổi hàng theo lô",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTuoiThoTheoLo",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCTuoiThoTheoLo",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTuoiThoTheoLo",
+        "title": "Báo cáo tuổi hàng theo lô",
+        "headings": [
+          "BÁO CÁO TUỔI HÀNG THEO LÔ"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã kho",
+          "Mã VT",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT6(KH/NCC0)",
+          "Mã ĐVCS",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 15,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 302
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCTuoiThoTheoLo",
+        "title": "Báo cáo tuổi hàng theo lô - 3SERP",
+        "headings": [
+          "BÁO CÁO TUỔI HÀNG THEO LÔ"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã kho",
+          "Chọn Mã VT",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT6(KH/NCC0)",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã kho",
+          "Mã VT",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT6(KH/NCC0)",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 16,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 325
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 29
+    }
+  },
+  {
+    "route": "/IN/Report/INBCGoiYLayHang",
+    "name": "Gợi ý lấy hàng theo lệnh giao(chưa chỉ thị)",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCGoiYLayHang",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCGoiYLayHang",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCGoiYLayHang",
+        "title": "Gợi ý lấy hàng theo lệnh giao(chưa chỉ thị)",
+        "headings": [
+          "GỢI Ý LẤY HÀNG THEO LỆNH GIAO(CHƯA CHỈ THỊ)"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Số lệnh",
+          "Mã vật tư",
+          "Mã lô",
+          "Mã kho",
+          "Hiện đầy đủ dữ liệu",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 275
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCGoiYLayHang",
+        "title": "Gợi ý lấy hàng theo lệnh giao(chưa chỉ thị) - 3SERP",
+        "headings": [
+          "GỢI Ý LẤY HÀNG THEO LỆNH GIAO(CHƯA CHỈ THỊ)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Số lệnh",
+          "Chọn Mã vật tư",
+          "Chọn Mã lô",
+          "Chọn Mã kho",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Số lệnh *",
+          "Mã vật tư",
+          "Mã lô",
+          "Mã kho",
+          "Hiện đầy đủ dữ liệu *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 285
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 23
+    }
+  },
+  {
+    "route": "/IN/Report/INBCHangDaChiThi",
+    "name": "Gợi ý lấy hàng theo lệnh(đã chỉ thị)",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCHangDaChiThi",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCHangDaChiThi",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCHangDaChiThi",
+        "title": "Gợi ý lấy hàng theo lệnh(đã chỉ thị)",
+        "headings": [
+          "GỢI Ý LẤY HÀNG THEO LỆNH(ĐÃ CHỈ THỊ)"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Số lệnh",
+          "Mã vật tư",
+          "Mã lô",
+          "Mã kho",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 234
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCHangDaChiThi",
+        "title": "Gợi ý lấy hàng theo lệnh(đã chỉ thị) - 3SERP",
+        "headings": [
+          "GỢI Ý LẤY HÀNG THEO LỆNH(ĐÃ CHỈ THỊ)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Số lệnh",
+          "Chọn Mã vật tư",
+          "Chọn Mã lô",
+          "Chọn Mã kho",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Số lệnh *",
+          "Mã vật tư",
+          "Mã lô",
+          "Mã kho *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 249
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 23
+    }
+  },
+  {
+    "route": "/IN/Report/INBCTonLoTheoViTriDemo",
+    "name": "Báo cáo tồn lô theo vị trí tất các kho",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTonLoTheoViTriDemo",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCTonLoTheoViTriDemo",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTonLoTheoViTriDemo",
+        "title": "Báo cáo tồn lô theo vị trí tất các kho",
+        "headings": [
+          "BÁO CÁO TỒN LÔ THEO VỊ TRÍ TẤT CÁC KHO"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Đến ngày",
+          "Đến giờ",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Thuộc tính vị trí",
+          "INBCTonLoTheoViTriDemo_cstatus",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 17,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 501
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCTonLoTheoViTriDemo",
+        "title": "Báo cáo tồn lô theo vị trí tất các kho - 3SERP",
+        "headings": [
+          "BÁO CÁO TỒN LÔ THEO VỊ TRÍ TẤT CÁC KHO"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT 6(NCC/KH)",
+          "Chọn Nhóm VT 7",
+          "Chọn Mã lô",
+          "Chọn Mã kho",
+          "Chọn Mã vị trí",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Đến ngày",
+          "Đến giờ",
+          "Mã vật tư",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Thuộc tính vị trí *",
+          "Trạng thái *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 18,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 473
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 31
+    }
+  },
+  {
+    "route": "/IN/Report/BCCanhBaoHSD",
+    "name": "Báo cáo cảnh báo hạn sử dụng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/BCCanhBaoHSD",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/BCCanhBaoHSD",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/BCCanhBaoHSD",
+        "title": "Báo cáo cảnh báo hạn sử dụng",
+        "headings": [
+          "BÁO CÁO CẢNH BÁO HẠN SỬ DỤNG"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã vật tư",
+          "Nhóm vật tư 1",
+          "Nhóm vật tư 2",
+          "Nhóm vật tư 3",
+          "Nhóm vật tư 4",
+          "Nhóm vật tư 5",
+          "Nhóm vật tư 6",
+          "Nhóm vật tư 7",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Mã khách hàng",
+          "Hạn sử dụng",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 14,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 354
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/BCCanhBaoHSD",
+        "title": "Báo cáo cảnh báo hạn sử dụng - 3SERP",
+        "headings": [
+          "BÁO CÁO CẢNH BÁO HẠN SỬ DỤNG"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm vật tư 1",
+          "Chọn Nhóm vật tư 2",
+          "Chọn Nhóm vật tư 3",
+          "Chọn Nhóm vật tư 4",
+          "Chọn Nhóm vật tư 5",
+          "Chọn Nhóm vật tư 6",
+          "Chọn Nhóm vật tư 7",
+          "Chọn Mã lô",
+          "Chọn Mã kho",
+          "Chọn Mã vị trí",
+          "Chọn Mã khách hàng",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã vật tư",
+          "Nhóm vật tư 1",
+          "Nhóm vật tư 2",
+          "Nhóm vật tư 3",
+          "Nhóm vật tư 4",
+          "Nhóm vật tư 5",
+          "Nhóm vật tư 6",
+          "Nhóm vật tư 7",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Mã khách hàng",
+          "Hạn sử dụng",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 14,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 357
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 29
+    }
+  },
+  {
+    "route": "/IN/Report/INBCTonKhoTheoSoKhuon",
+    "name": "Báo cáo tồn kho theo số khuôn",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTonKhoTheoSoKhuon",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCTonKhoTheoSoKhuon",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTonKhoTheoSoKhuon",
+        "title": "Báo cáo tồn kho theo số khuôn",
+        "headings": [
+          "BÁO CÁO TỒN KHO THEO SỐ KHUÔN"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã vật tư",
+          "Die No",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Thuộc tính vị trí",
+          "Trạng thái lô",
+          "Mã khuôn",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 18,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 441
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCTonKhoTheoSoKhuon",
+        "title": "Báo cáo tồn kho theo số khuôn - 3SERP",
+        "headings": [
+          "BÁO CÁO TỒN KHO THEO SỐ KHUÔN"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT 1",
+          "Chọn Nhóm VT 2",
+          "Chọn Nhóm VT 3",
+          "Chọn Nhóm VT 4",
+          "Chọn Nhóm VT 5",
+          "Chọn Nhóm VT 6(NCC/KH)",
+          "Chọn Nhóm VT 7",
+          "Chọn Mã lô",
+          "Chọn Mã kho",
+          "Chọn Mã vị trí",
+          "Chọn Mã khuôn",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã vật tư",
+          "Die No",
+          "Nhóm VT 1",
+          "Nhóm VT 2",
+          "Nhóm VT 3",
+          "Nhóm VT 4",
+          "Nhóm VT 5",
+          "Nhóm VT 6(NCC/KH)",
+          "Nhóm VT 7",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Thuộc tính vị trí *",
+          "Trạng thái lô *",
+          "Mã khuôn",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 20,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 441
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 31
+    }
+  },
+  {
+    "route": "/IN/Report/INBCChenhLechKhoTem",
+    "name": "Báo cáo so sánh tồn kho với trạng thái tem",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCChenhLechKhoTem",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCChenhLechKhoTem",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCChenhLechKhoTem",
+        "title": "Báo cáo so sánh tồn kho với trạng thái tem",
+        "headings": [
+          "BÁO CÁO SO SÁNH TỒN KHO VỚI TRẠNG THÁI TEM"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Đến ngày",
+          "Nhóm vật tư 6",
+          "Mã lô",
+          "Mã kho",
+          "Mã vị trí",
+          "Mã vật tư",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 274
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCChenhLechKhoTem",
+        "title": "Báo cáo so sánh tồn kho với trạng thái tem - 3SERP",
+        "headings": [
+          "BÁO CÁO SO SÁNH TỒN KHO VỚI TRẠNG THÁI TEM"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Nhóm vật tư 6",
+          "Chọn Mã lô",
+          "Chọn Mã kho",
+          "Chọn Mã vị trí",
+          "Chọn Mã vật tư",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Đến ngày",
+          "Nhóm vật tư 6",
+          "Mã lô",
+          "Mã kho *",
+          "Mã vị trí",
+          "Mã vật tư",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 9,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 289
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 24
+    }
+  },
+  {
+    "route": "/IN/Report/InBCTonTheoMaChuan",
+    "name": "Báo cáo nhập xuất tồn theo mã chuẩn",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoMaChuan",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoMaChuan",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/InBCTonTheoMaChuan",
+        "title": "InBCTonTheoMaChuan",
+        "headings": [
+          "BÁO CÁO NHẬP XUẤT TỒN THEO MÃ CHUẨN"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Kho hàng",
+          "Mã vật tư",
+          "Mã ĐVCS",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 236
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/InBCTonTheoMaChuan",
+        "title": "Báo cáo nhập xuất tồn theo mã chuẩn - 3SERP",
+        "headings": [
+          "BÁO CÁO NHẬP XUẤT TỒN THEO MÃ CHUẨN"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Kho hàng",
+          "Chọn Mã vật tư",
+          "Chọn đơn vị",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Kho hàng",
+          "Mã vật tư",
+          "Mã ĐVCS",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 259
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 22
+    }
+  },
+  {
+    "route": "/IN/Report/INBCViTriKhoTrong",
+    "name": "Báo cáo vị trí kho chưa có hàng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCViTriKhoTrong",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCViTriKhoTrong",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCViTriKhoTrong",
+        "title": "Báo cáo vị trí kho chưa có hàng",
+        "headings": [
+          "BÁO CÁO VỊ TRÍ KHO CHƯA CÓ HÀNG"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã kho",
+          "Mã vị trí",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 181
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCViTriKhoTrong",
+        "title": "Báo cáo vị trí kho chưa có hàng - 3SERP",
+        "headings": [
+          "BÁO CÁO VỊ TRÍ KHO CHƯA CÓ HÀNG"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Chọn Mã kho",
+          "Chọn Mã vị trí",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã kho",
+          "Mã vị trí",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 196
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/IN/Report/INBCTrangThaiKho",
+    "name": "Trạng thái kho",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTrangThaiKho",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCTrangThaiKho",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTrangThaiKho",
+        "title": "Trạng thái kho",
+        "headings": [],
+        "buttons": [],
+        "columns": [],
+        "labels": [
+          "Trạng thái kho"
+        ],
+        "inputsCount": 1,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 365
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCTrangThaiKho",
+        "title": "Trạng thái kho - 3SERP",
+        "headings": [],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "DUC_CHECK_2 0%",
+          "DUC_CHECK_1 0%",
+          "DUC-SQC01 0%",
+          "DUC-0271 Có hàng",
+          "DUC-0270 0%",
+          "DUC-0269 Có hàng",
+          "DUC-0268 Có hàng",
+          "DUC-0267 0%",
+          "DUC-0266 Có hàng",
+          "DUC-0265 Có hàng",
+          "DUC-0264 Có hàng",
+          "DUC-0263 Có hàng",
+          "DUC-0262 0%",
+          "DUC-0261 Có hàng",
+          "DUC-0260 0%",
+          "DUC-0259 Có hàng",
+          "DUC-0258 Có hàng",
+          "DUC-0257 Có hàng",
+          "DUC-0256 Có hàng",
+          "DUC-0255 Có hàng",
+          "DUC-0254 0%",
+          "DUC-0252 Có hàng",
+          "DUC-0251 Có hàng",
+          "DUC-0250 Có hàng",
+          "DUC-0249 0%",
+          "DUC-0248 Có hàng",
+          "DUC-0247 Có hàng",
+          "DUC-0246 Có hàng",
+          "DUC-0245 Có hàng",
+          "DUC-0244 Có hàng",
+          "DUC-0243 Có hàng"
+        ],
+        "columns": [],
+        "labels": [],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "Tìm vị trí, mã VT, mã lô...",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 4045
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 40
+    }
+  },
+  {
+    "route": "/IN/Report/INBCTKTheoTTTem",
+    "name": "Báo cáo tồn kho theo trạng thái tem",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTKTheoTTTem",
+    "urlItg2": "http://127.0.0.1:4173/#/IN/Report/INBCTKTheoTTTem",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/IN/Report/INBCTKTheoTTTem",
+        "title": "Báo cáo tồn kho theo trạng thái tem",
+        "headings": [
+          "BÁO CÁO TỒN KHO THEO TRẠNG THÁI TEM"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã kho",
+          "Mã vật tư",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Trạng thái QC",
+          "Mã lô",
+          "Mã vị trí",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 324
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/IN/Report/INBCTKTheoTTTem",
+        "title": "Báo cáo tồn kho theo trạng thái tem - 3SERP",
+        "headings": [
+          "BÁO CÁO TỒN KHO THEO TRẠNG THÁI TEM"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Chọn Mã kho",
+          "Chọn Mã vật tư",
+          "Chọn Nhóm VT1",
+          "Chọn Nhóm VT2",
+          "Chọn Nhóm VT3",
+          "Chọn Nhóm VT4",
+          "Chọn Nhóm VT5",
+          "Chọn Nhóm VT6",
+          "Chọn Mã lô",
+          "Chọn Mã vị trí",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã kho",
+          "Mã vật tư",
+          "Nhóm VT1",
+          "Nhóm VT2",
+          "Nhóm VT3",
+          "Nhóm VT4",
+          "Nhóm VT5",
+          "Nhóm VT6",
+          "Trạng thái QC",
+          "Mã lô",
+          "Mã vị trí",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 441
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 27
+    }
+  },
+  {
+    "route": "/MF/Reports/MfBKHistoryBomChange",
+    "name": "Báo cáo lịch sử thay đổi bom list",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/MF/Reports/MfBKHistoryBomChange",
+    "urlItg2": "http://127.0.0.1:4173/#/MF/Reports/MfBKHistoryBomChange",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/MF/Reports/MfBKHistoryBomChange",
+        "title": "Báo cáo lịch sử thay đổi bom list",
+        "headings": [
+          "BÁO CÁO LỊCH SỬ THAY ĐỔI BOM LIST"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã sản phẩm",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 5,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 211
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MF/Reports/MfBKHistoryBomChange",
+        "title": "Báo cáo lịch sử thay đổi bom list - 3SERP",
+        "headings": [
+          "BÁO CÁO LỊCH SỬ THAY ĐỔI BOM LIST"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã sản phẩm",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã sản phẩm",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 252
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 20
+    }
+  },
+  {
+    "route": "/MES/Report/MESBCThuKhuon",
+    "name": "Báo cáo thử khuôn",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBCThuKhuon",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBCThuKhuon",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6.",
+        "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://10.0.6.2:1002/bundles/ERPQC?v=DkpijwuR0SdJN5IgnN6px8PMzy_h-8F3YNg6WNx72aY1:1:307648\n    at Scope.$digest (http://10.0.6."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/PSR",
+        "title": "Phiếu tuyển chọn hàng hóa",
+        "headings": [
+          "PHIẾU TUYỂN CHỌN HÀNG HÓA (19)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Mã ĐVCS",
+          "Ngày lập / lấy mẫu",
+          "Số chứng từ",
+          "Diễn giải",
+          "Nhân viên phụ trách",
+          "Bộ phận",
+          "Số lượng tuyển chọn",
+          "Lỗi phát sinh",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nv",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_bp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_loi",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_PSRGrid_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 47,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1747
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBCThuKhuon",
+        "title": "Báo cáo thử khuôn - 3SMES",
+        "headings": [
+          "BÁO CÁO THỬ KHUÔN"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn Mã dây chuyền",
+          "Chọn Mã khuôn",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Mã dây chuyền",
+          "Mã khuôn",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 7,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 208
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 0,
+      "rows1002": 47,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 22
+    }
+  },
+  {
+    "route": "/MES/Report/MESBCTTSPTHSK",
+    "name": "Báo cáo thông tin sản phẩm theo hồ sơ khuôn",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBCTTSPTHSK",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBCTTSPTHSK",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBCTTSPTHSK",
+        "title": "Báo cáo thông tin sản phẩm theo hồ sơ khuôn",
+        "headings": [
+          "BÁO CÁO THÔNG TIN SẢN PHẨM THEO HỒ SƠ KHUÔN"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã khuôn",
+          "Mã sản phẩm",
+          "Trạng thái",
+          "Mẫu báo cáo"
+        ],
+        "inputsCount": 4,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 265
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBCTTSPTHSK",
+        "title": "Báo cáo thông tin sản phẩm theo hồ sơ khuôn - 3SMES",
+        "headings": [
+          "BÁO CÁO THÔNG TIN SẢN PHẨM THEO HỒ SƠ KHUÔN"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Chọn Mã khuôn",
+          "Chọn Mã sản phẩm",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Mã khuôn",
+          "Mã sản phẩm",
+          "Trạng thái *",
+          "Mẫu báo cáo *"
+        ],
+        "inputsCount": 4,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 290
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 20
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKThayKhuon",
+    "name": "Bảng kê lên khuôn",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKThayKhuon",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKThayKhuon",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKThayKhuon",
+        "title": "Bảng kê lên khuôn",
+        "headings": [
+          "BẢNG KÊ LÊN KHUÔN"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Ngày BĐ lên khuôn từ",
+          "Ngày BĐ lên khuôn đến",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã sản phẩm",
+          "Số W/O",
+          "Mã dây chuyền",
+          "Trạng thái đánh giá",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 299
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKThayKhuon",
+        "title": "Bảng kê lên khuôn - 3SMES",
+        "headings": [
+          "BẢNG KÊ LÊN KHUÔN"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã sản phẩm",
+          "Chọn Số W/O",
+          "Chọn Mã dây chuyền",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Ngày BĐ lên khuôn từ",
+          "Ngày BĐ lên khuôn đến",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã sản phẩm",
+          "Số W/O",
+          "Mã dây chuyền",
+          "Trạng thái đánh giá *",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 332
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 24
+    }
+  },
+  {
+    "route": "/MES/Report/MESBKSetup",
+    "name": "Bảng kê setup, vận hành máy",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKSetup",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/Report/MESBKSetup",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/Report/MESBKSetup",
+        "title": "Bảng kê setup, vận hành máy",
+        "headings": [
+          "BẢNG KÊ SETUP, VẬN HÀNH MÁY"
+        ],
+        "buttons": [
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã sản phẩm",
+          "Mã dây chuyền",
+          "Mẫu báo cáo",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 8,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dateModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "models[item.column_name]",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 238
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/Report/MESBKSetup",
+        "title": "Bảng kê setup, vận hành máy - 3SMES",
+        "headings": [
+          "BẢNG KÊ SETUP, VẬN HÀNH MÁY"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Xuất CSV toàn bộ kết quả",
+          "In báo cáo",
+          "Tùy chỉnh mẫu",
+          "Hiện/ẩn điều kiện lọc",
+          "Điều kiện lọc",
+          "Đặt lại điều kiện lọc",
+          "Xóa ngày",
+          "Chọn ngày",
+          "Chọn giờ (24h)",
+          "Chọn Mã sản phẩm",
+          "Chọn Mã dây chuyền",
+          "Xem báo cáo"
+        ],
+        "columns": [],
+        "labels": [
+          "Từ ngày",
+          "Đến ngày",
+          "Từ giờ",
+          "Đến giờ",
+          "Mã sản phẩm",
+          "Mã dây chuyền",
+          "Mẫu báo cáo *",
+          "Tiêu đề mẫu in"
+        ],
+        "inputsCount": 10,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "dd/MM/yyyy",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "date",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "00:00",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 261
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 0,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 23
+    }
+  }
+]

@@ -1,0 +1,259 @@
+[
+  {
+    "app": "MES",
+    "title": "Báo cáo nhân sự vận hành theo PLV",
+    "route": "/MES/Report/MESBCNSVH",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 10076,
+    "httpItg2": 200,
+    "totalItg2": 10076,
+    "pgFn": "mesbcnsvh",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cgroup_yn": "0"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo tổng hợp hàng NG theo PLV",
+    "route": "/MES/Report/MESBCDangKyNGByIdOI",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 6061,
+    "httpItg2": 200,
+    "totalItg2": 6061,
+    "pgFn": "mesbcdangkyngbyidoi",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo thời gian dừng chuyền theo PLV",
+    "route": "/MES/Report/MfBCTGDC",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 12097,
+    "httpItg2": 200,
+    "totalItg2": 12097,
+    "pgFn": "mfbctgdc",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cgroup_yn": "1"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo NVL sử dụng theo mã lô KH",
+    "route": "/MES/Report/MfBCNVLByMaLoKH",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 73306,
+    "httpItg2": 200,
+    "totalItg2": 73306,
+    "pgFn": "mfbcnvlbymalokh",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo version OI theo mã dây chuyền",
+    "route": "/MES/Report/MESBCVersionOI",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 225,
+    "httpItg2": 200,
+    "totalItg2": 224,
+    "pgFn": "mesbcversionoi",
+    "filters1002": {},
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo tổng hợp lỗi dừng chuyền",
+    "route": "/MES/Reports/BCTHLDC",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 2636,
+    "httpItg2": 200,
+    "totalItg2": 2636,
+    "pgFn": "mesbcthldc",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Báo cáo tổng kết hàng sản xuất",
+    "route": "/MES/Reports/BCTKHSX",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 8,
+    "httpItg2": 200,
+    "totalItg2": 64,
+    "pgFn": "mesbctkhsx",
+    "filters1002": {
+      "dto": "2026-12-20",
+      "time_to": "00:00:00"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng thống kê chuẩn bị sản xuất",
+    "route": "/MES/Report/MESBKCBSX",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 3811,
+    "httpItg2": 200,
+    "totalItg2": 3812,
+    "pgFn": "mesbkcbsx",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng thống kê cấp nguyên vật liệu",
+    "route": "/MES/Report/MESBKCapNVL",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 42639,
+    "httpItg2": 200,
+    "totalItg2": 42639,
+    "pgFn": "mesbkcapnvl",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng thống kê đăng ký NG trong SX",
+    "route": "/MES/Report/MESBKDangKyNG",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 5382,
+    "httpItg2": 200,
+    "totalItg2": 5382,
+    "pgFn": "mesbkdangkyng",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "00:00:00",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê danh sách nhân viên đứng máy",
+    "route": "/MES/Report/BKDSNVDM",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 8203,
+    "httpItg2": 200,
+    "totalItg2": 8203,
+    "pgFn": "bkdsnvdm",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê đóng thùng theo serial SP",
+    "route": "/MES/Report/MESBKDTDG",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 1101229,
+    "httpItg2": 200,
+    "totalItg2": 1101229,
+    "pgFn": "mesbkdtdg",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê đóng gói, đóng thùng",
+    "route": "/MES/Report/BKDGDT",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 351269,
+    "httpItg2": 200,
+    "totalItg2": 351269,
+    "pgFn": "bkdgdt",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "time_from": "00:00:00",
+      "time_to": "23:59:00",
+      "cgroup_yn": "1",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê gộp, tách thùng",
+    "route": "/MES/Report/MESBKGopTachThung",
+    "verdict": "MATCH_ROWS",
+    "http1002": 200,
+    "total1002": 8799,
+    "httpItg2": 200,
+    "totalItg2": 8799,
+    "pgFn": "mesbkgoptachthung",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20"
+    },
+    "error1002": ""
+  },
+  {
+    "app": "MES",
+    "title": "Bảng kê Work Order",
+    "route": "/MES/Report/MESBKWO",
+    "verdict": "DIFF",
+    "http1002": 200,
+    "total1002": 5638,
+    "httpItg2": 200,
+    "totalItg2": 5637,
+    "pgFn": "mesbkwo",
+    "filters1002": {
+      "dfrom": "2026-12-01",
+      "dto": "2026-12-20",
+      "cma_dvcs": "001"
+    },
+    "error1002": ""
+  }
+]

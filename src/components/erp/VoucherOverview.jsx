@@ -23,17 +23,17 @@ import {
 } from './gridFormat'
 
 const refSources = {
-  SO1: { table: 'ph61', sourceRoute: '/SO/SQ1', label: 'Phiếu báo giá (SQ1)', targetKey: 'so_ct_so1_goc' },
-  TO2: { table: 'ph64', sourceRoute: '/SO/SO1', label: 'Đơn hàng bán (SO1)', targetKey: 'so_dh' },
-  HDA: { table: 'ph96', sourceRoute: '/SO/TO2', label: 'Lệnh giao hàng (TO2)', targetKey: 'so_dh' },
-  DX2: { table: 'ph96', sourceRoute: '/SO/TO2', label: 'Lệnh giao hàng (TO2)', targetKey: 'so_dh' },
-  HDF: { table: 'ph81', sourceRoute: '/SO/HDA', label: 'Phiếu xuất kho bán hàng (HDA)', targetKey: 'so_ct_hda' },
-  PO1: { table: 'ph91', sourceRoute: '/PO/PR0', label: 'Phiếu yêu cầu mua hàng (PR0)', targetKey: 'so_ct_po1_goc' },
-  YCN: { table: 'ph94', sourceRoute: '/PO/PO1', label: 'Đơn hàng mua (PO1)', targetKey: 'so_dh' },
-  PR1: { table: 'ph94', sourceRoute: '/PO/PO1', label: 'Đơn hàng mua (PO1)', targetKey: 'so_hd' },
-  PXC: { table: 'ph77', sourceRoute: '/PO/PR1', label: 'Phiếu nhập mua (PR1)', targetKey: 'dien_giai' },
-  PND: { table: 'phdnv', sourceRoute: '/IN/DNV', label: 'Phiếu yêu cầu nhập kho (DNV)', targetKey: 'dien_giai' },
-  PXA: { table: 'phdxnvl', sourceRoute: '/IN/DXV', label: 'Phiếu yêu cầu xuất kho (DXV)', targetKey: 'dien_giai' },
+  SO1: { table: 'ph61', sourceRoute: '/SO/SQ1', label: 'Phiếu báo giá (SQ1)', targetKey: 'so_ct_so1_goc', refCol: 'stt_rec_sq1', lnCol: 'ln_sq1' },
+  TO2: { table: 'ph64', sourceRoute: '/SO/SO1', label: 'Đơn hàng bán (SO1)', targetKey: 'so_dh', refCol: 'stt_rec_so1', lnCol: 'ln_so1' },
+  HDA: { table: 'ph96', sourceRoute: '/SO/TO2', label: 'Lệnh giao hàng (TO2)', targetKey: 'so_dh', refCol: 'stt_rec_to2', lnCol: 'ln_to2' },
+  DX2: { table: 'ph96', sourceRoute: '/SO/TO2', label: 'Lệnh giao hàng (TO2)', targetKey: 'so_dh', refCol: 'stt_rec_to2', lnCol: 'ln_to2' },
+  HDF: { table: 'ph81', sourceRoute: '/SO/HDA', label: 'Phiếu xuất kho bán hàng (HDA)', targetKey: 'so_ct_hda', refCol: 'stt_rec_hda', lnCol: 'ln_hda' },
+  PO1: { table: 'ph91', sourceRoute: '/PO/PR0', label: 'Phiếu yêu cầu mua hàng (PR0)', targetKey: 'so_ct_po1_goc', refCol: 'stt_rec_pr0', lnCol: 'ln_pr0' },
+  YCN: { table: 'ph94', sourceRoute: '/PO/PO1', label: 'Đơn hàng mua (PO1)', targetKey: 'so_dh', refCol: 'stt_rec_po1', lnCol: 'ln_po1' },
+  PR1: { table: 'ph94', sourceRoute: '/PO/PO1', label: 'Đơn hàng mua (PO1)', targetKey: 'so_hd', refCol: 'stt_rec_po1', lnCol: 'ln_po1' },
+  PXC: { table: 'ph77', sourceRoute: '/PO/PR1', label: 'Phiếu nhập mua (PR1)', targetKey: 'dien_giai', refCol: 'stt_rec_pr1', lnCol: 'ln_pr1' },
+  PND: { table: 'phdnv', sourceRoute: '/IN/DNV', label: 'Phiếu yêu cầu nhập kho (DNV)', targetKey: 'dien_giai', refCol: 'stt_rec_dnv', lnCol: 'ln_dnv' },
+  PXA: { table: 'phdxnvl', sourceRoute: '/IN/DXV', label: 'Phiếu yêu cầu xuất kho (DXV)', targetKey: 'dien_giai', refCol: 'stt_rec_dxv', lnCol: 'ln_dxv' },
 }
 
 const invoiceFields = [
@@ -520,12 +520,15 @@ export default function VoucherOverview({view,id,initialMode,navigate}) {
       if (refPicker.sourceRoute && r.id) {
         const srcDoc = await readVoucher(refPicker.sourceRoute, r.id)
         if (srcDoc?.rawLines?.length) {
-          pulledLines = srcDoc.rawLines.map((raw) =>
-            mapRawDetailToTargetRow(raw, visible, vtCatalog, stockCatalog, patch.ma_kho || fields.ma_kho)
-          )
+          pulledLines = srcDoc.rawLines.map((raw) => {
+            const mapped = mapRawDetailToTargetRow(raw, visible, vtCatalog, stockCatalog, patch.ma_kho || fields.ma_kho)
+            if (refPicker.refCol && (raw.stt_rec || r.stt_rec)) mapped[refPicker.refCol] = String(raw.stt_rec || r.stt_rec).trim()
+            if (refPicker.lnCol && raw.ln !== undefined && raw.ln !== null) mapped[refPicker.lnCol] = raw.ln
+            return mapped
+          })
         }
       }
-      if (!pulledLines.length && !window.confirm('Không tìm thấy dòng vật tư trong dữ liệu mẫu. Chỉ lấy thông tin đầu phiếu?')) return
+      if (!pulledLines.length && !window.confirm('Không tìm thấy dòng vật tư trong chứng từ nguồn. Chỉ lấy thông tin đầu phiếu?')) return
       const nextLines = pulledLines.length
         ? { ...lines, [activeLineKey]: [...rows, ...pulledLines] }
         : lines

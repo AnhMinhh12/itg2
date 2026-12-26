@@ -1,0 +1,3720 @@
+[
+  {
+    "route": "/SO/List/DMNhomKH",
+    "name": "Danh mục nhóm khách hàng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMNhomKH",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMNhomKH",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/SO1",
+        "title": "Đơn hàng (Hợp đồng)",
+        "headings": [
+          "ĐƠN HÀNG (HỢP ĐỒNG) (646 368)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Số PO KH",
+          "Mã khách hàng",
+          "Tên khách hàng",
+          "Địa chỉ",
+          "Người liên lạc",
+          "Điện thoại",
+          "Nhân viên",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Chiết khấu",
+          "Thanh toán",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_po",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nvbh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_thue",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 120,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Chiết khấu Thanh t"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 14062
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMNhomKH",
+        "title": "Danh mục nhóm khách hàng - 3SERP",
+        "headings": [
+          "DANH MỤC NHÓM KHÁCH HÀNG(41)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Cấp nhóm",
+          "Mã nhóm",
+          "Tên nhóm",
+          "Tên nhóm 2",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 41,
+        "pagerHints": [
+          "41 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 3032
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 42,
+      "colsItg2Count": 12,
+      "rows1002": 120,
+      "rowsItg2": 41,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/SO/List/DMKhachHang",
+    "name": "Danh mục khách hàng",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMKhachHang",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMKhachHang",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMKhachHang",
+        "title": "Danh mục khách hàng",
+        "headings": [
+          "DANH MỤC KHÁCH HÀNG (119)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã khách hàng",
+          "Tên khách hàng",
+          "Tên khách hàng 2",
+          "Tên viết tắt",
+          "Mã HTMP",
+          "Người liên hệ",
+          "Điện thoại",
+          "Email",
+          "Địa chỉ",
+          "Tỉnh",
+          "Huyện",
+          "Nhân viên phụ trách",
+          "Nhóm KH 1",
+          "Nhóm KH 2",
+          "Nhóm KH 3",
+          "Nhóm KH 4",
+          "Nhóm KH 5",
+          "Danh sách ĐVCS áp dụng",
+          "Danh sách tài khoản công nợ",
+          "Mã ngoại tệ",
+          "Tài khoản mặc định",
+          "Hạn mức công nợ cho phép",
+          "Tên công ty",
+          "Địa chỉ",
+          "Người đại diện",
+          "Mã số thuế",
+          "Khách hàng",
+          "Nhà cung cấp",
+          "Mã thanh toán",
+          "Loại thanh toán",
+          "Mã điều kiện thương mại",
+          "Nhân viên quản lý",
+          "Hình thức vận chuyển",
+          "Cách lấy giá",
+          "Tài khoản ngân hàng",
+          "Tên tài khoản",
+          "Mã ngân hàng",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_viet_tat",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_htmp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "e_mail",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_tinh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_huyen",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nvpt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh1",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh3",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh4",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh5",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ds_ma_dvcs",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 138,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 11934
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMKhachHang",
+        "title": "Danh mục khách hàng - 3SERP",
+        "headings": [
+          "DANH MỤC KHÁCH HÀNG(3759)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã khách hàng",
+          "Tên khách hàng",
+          "Tên khách hàng 2",
+          "Tên viết tắt",
+          "Mã HTMP",
+          "Người liên hệ",
+          "Điện thoại",
+          "Email",
+          "Địa chỉ",
+          "Tỉnh",
+          "Huyện",
+          "Nhân viên phụ trách",
+          "Nhóm KH 1",
+          "Nhóm KH 2",
+          "Nhóm KH 3",
+          "Nhóm KH 4",
+          "Nhóm KH 5",
+          "Danh sách ĐVCS áp dụng",
+          "Danh sách tài khoản công nợ",
+          "Mã ngoại tệ",
+          "Tài khoản mặc định",
+          "Hạn mức công nợ cho phép",
+          "Tên công ty",
+          "Địa chỉ",
+          "Người đại diện",
+          "Mã số thuế",
+          "Khách hàng",
+          "Nhà cung cấp",
+          "Mã thanh toán",
+          "Loại thanh toán",
+          "Mã điều kiện thương mại",
+          "Nhân viên quản lý",
+          "Hình thức vận chuyển",
+          "Cách lấy giá",
+          "Tài khoản ngân hàng",
+          "Tên tài khoản",
+          "Mã ngân hàng",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "3759 dòng",
+          "Trang 1 / 76"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 2873
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 60,
+      "colsItg2Count": 39,
+      "rows1002": 138,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/SO/List/DMNhanVien",
+    "name": "Danh mục nhân viên",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMNhanVien",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMNhanVien",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMNhanVien",
+        "title": "Danh mục nhân viên",
+        "headings": [
+          "DANH MỤC NHÂN VIÊN (2 515)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã nhân viên",
+          "Tên nhân viên",
+          "Điện thoại",
+          "Địa chỉ",
+          "Mã số thuế",
+          "Khách hàng",
+          "Nhân viên",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "Tất cả true false",
+          "Tất cả true false",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_so_thue",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "kh_yn",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "nv_yn",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_9",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNCC_10",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 108,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1964
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMNhanVien",
+        "title": "Danh mục nhân viên - 3SERP",
+        "headings": [
+          "DANH MỤC NHÂN VIÊN(3759)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã nhân viên",
+          "Tên nhân viên",
+          "Điện thoại",
+          "Địa chỉ",
+          "Mã số thuế",
+          "Khách hàng",
+          "Nhân viên",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "3759 dòng",
+          "Trang 1 / 76"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 2333
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 18,
+      "colsItg2Count": 9,
+      "rows1002": 108,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/SO/List/DMThueGTGT",
+    "name": "Danh mục thuế GTGT",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMThueGTGT",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMThueGTGT",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMThueGTGT",
+        "title": "Danh mục thuế GTGT",
+        "headings": [
+          "DANH MỤC THUẾ GTGT (11)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã thuế",
+          "Tên thuế",
+          "Tên thuế 2",
+          "Thuế suất",
+          "TK thuế đầu ra",
+          "TK thuế đầu ra được giảm trừ",
+          "TK thuế đầu vào được giảm trừ",
+          "TK thuế đầu vào",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 34,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_thue",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_thue",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_thue2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "thue_suat",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "tk_thue_co",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "tk_thue_no",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "tk_thue_co3",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "tk_thue_no3",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThueGTGT_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 31,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 815
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMThueGTGT",
+        "title": "Danh mục thuế GTGT - 3SERP",
+        "headings": [
+          "DANH MỤC THUẾ GTGT(13)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã thuế",
+          "Tên thuế",
+          "Tên thuế 2",
+          "Thuế suất",
+          "TK thuế đầu ra",
+          "TK thuế đầu ra được giảm trừ",
+          "TK thuế đầu vào được giảm trừ",
+          "TK thuế đầu vào",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 24,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 13,
+        "pagerHints": [
+          "13 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 945
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 10,
+      "rows1002": 31,
+      "rowsItg2": 13,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/SO/List/DMThanhToan",
+    "name": "Danh mục thanh toán",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMThanhToan",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMThanhToan",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMThanhToan",
+        "title": "Danh mục thanh toán",
+        "headings": [
+          "DANH MỤC THANH TOÁN (76)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã thanh toán",
+          "Tên thanh toán",
+          "Tên thanh toán 2",
+          "Hạn TT",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_tt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_tt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_tt2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "han_tt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMThanhToan_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 109,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 6802
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMThanhToan",
+        "title": "Danh mục thanh toán - 3SERP",
+        "headings": [
+          "DANH MỤC THANH TOÁN(77)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã thanh toán",
+          "Tên thanh toán",
+          "Tên thanh toán 2",
+          "Hạn TT",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "77 dòng",
+          "Trang 1 / 2"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 6260
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 22,
+      "colsItg2Count": 12,
+      "rows1002": 109,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/SO/List/DMHTTT",
+    "name": "Danh mục hình thức thanh toán",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMHTTT",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMHTTT",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMHTTT",
+        "title": "Danh mục hình thức thanh toán",
+        "headings": [
+          "DANH MỤC HÌNH THỨC THANH TOÁN (20)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã hình thức TT",
+          "Tên hình thức TT",
+          "Tên hình thức TT 2",
+          "Ghi chú",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_httt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_httt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_httt2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ghi_chu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMHTTT_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 49,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1362
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMHTTT",
+        "title": "Danh mục hình thức thanh toán - 3SERP",
+        "headings": [
+          "DANH MỤC HÌNH THỨC THANH TOÁN(20)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã hình thức TT",
+          "Tên hình thức TT",
+          "Tên hình thức TT 2",
+          "Ghi chú",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 33,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 20,
+        "pagerHints": [
+          "20 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 1755
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 22,
+      "colsItg2Count": 12,
+      "rows1002": 49,
+      "rowsItg2": 20,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/SO/List/DMBangGia",
+    "name": "Danh mục bảng giá",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMBangGia",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/List/DMBangGia",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/List/DMBangGia",
+        "title": "Danh mục bảng giá",
+        "headings": [
+          "DANH MỤC BẢNG GIÁ (1)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã ĐVCS",
+          "Mã bảng giá",
+          "Tên bảng giá",
+          "Loại bán",
+          "Loại bảng giá",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 11,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_bang_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_bang_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_loai_ban",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_loai_bang_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMBangGia_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMBangGia_1",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 8,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 229
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/List/DMBangGia",
+        "title": "Danh mục bảng giá - 3SERP",
+        "headings": [
+          "DANH MỤC BẢNG GIÁ(11)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã ĐVCS",
+          "Mã bảng giá",
+          "Tên bảng giá",
+          "Loại bán",
+          "Loại bảng giá",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 19,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 11,
+        "pagerHints": [
+          "11 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 706
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 14,
+      "colsItg2Count": 7,
+      "rows1002": 8,
+      "rowsItg2": 11,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/PO/List/DMNhomNCC",
+    "name": "Danh mục nhóm nhà cung cấp",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/List/DMNhomNCC",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/List/DMNhomNCC",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/List/DMNhomNCC",
+        "title": "Danh mục nhóm nhà cung cấp",
+        "headings": [
+          "DANH MỤC NHÓM NHÀ CUNG CẤP (26)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Cấp nhóm",
+          "Mã nhóm",
+          "Tên nhóm",
+          "Tên nhóm 2",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "loai_nh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_nh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_nh2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMNhomNCC_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 61,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1820
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/List/DMNhomNCC",
+        "title": "Danh mục nhóm nhà cung cấp - 3SERP",
+        "headings": [
+          "DANH MỤC NHÓM NHÀ CUNG CẤP(41)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Cấp nhóm",
+          "Mã nhóm",
+          "Tên nhóm",
+          "Tên nhóm 2",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 41,
+        "pagerHints": [
+          "41 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 3034
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 22,
+      "colsItg2Count": 12,
+      "rows1002": 61,
+      "rowsItg2": 41,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/PO/List/DMNCC",
+    "name": "Danh mục nhà cung cấp",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/List/DMNCC",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/List/DMNCC",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/List/DMNCC",
+        "title": "Danh mục nhà cung cấp",
+        "headings": [
+          "DANH MỤC NHÀ CUNG CẤP (1 115)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã nhà cung cấp",
+          "Tên nhà cung cấp",
+          "Tên khách hàng 2",
+          "Tên viết tắt",
+          "Người liên hệ",
+          "Điện thoại",
+          "Email",
+          "Địa chỉ",
+          "Tỉnh",
+          "Huyện",
+          "Nhân viên phụ trách",
+          "Nhóm KH 1",
+          "Nhóm KH 2",
+          "Nhóm KH 3",
+          "Nhóm KH 4",
+          "Nhóm KH 5",
+          "ĐVCS áp dụng",
+          "Mã ngoại tệ",
+          "Tài khoản mặc định",
+          "Tài khoản ngân hàng",
+          "Chủ tài khoản",
+          "Ngân hàng - chi nhánh",
+          "Swift code",
+          "Mã thanh toán",
+          "Loại thanh toán",
+          "Mã ĐK thương mại",
+          "Nhân viên quản lý",
+          "Hình thức vận chuyển",
+          "Tên công ty",
+          "Địa chỉ",
+          "Mã số thuế",
+          "Người đại diện",
+          "Danh sách tài khoản công nợ",
+          "Hạn mức công nợ cho phép",
+          "dc_ngan_hang",
+          "fax",
+          "website",
+          "ghi_chu",
+          "Ngân hàng",
+          "ma_bp",
+          "ma_htmp",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_viet_tat",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "e_mail",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_tinh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_huyen",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nvpt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh1",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh3",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh4",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_kh5",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ds_ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 143,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 20644
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/List/DMNCC",
+        "title": "Danh mục nhà cung cấp - 3SERP",
+        "headings": [
+          "DANH MỤC NHÀ CUNG CẤP(3759)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã nhà cung cấp",
+          "Tên nhà cung cấp",
+          "Tên khách hàng 2",
+          "Tên viết tắt",
+          "Người liên hệ",
+          "Điện thoại",
+          "Email",
+          "Địa chỉ",
+          "Tỉnh",
+          "Huyện",
+          "Nhân viên phụ trách",
+          "Nhóm KH 1",
+          "Nhóm KH 2",
+          "Nhóm KH 3",
+          "Nhóm KH 4",
+          "Nhóm KH 5",
+          "ĐVCS áp dụng",
+          "Mã ngoại tệ",
+          "Tài khoản mặc định",
+          "Tài khoản ngân hàng",
+          "Chủ tài khoản",
+          "Ngân hàng - chi nhánh",
+          "Swift code",
+          "Mã thanh toán",
+          "Loại thanh toán",
+          "Mã ĐK thương mại",
+          "Nhân viên quản lý",
+          "Hình thức vận chuyển",
+          "Tên công ty",
+          "Địa chỉ",
+          "Mã số thuế",
+          "Người đại diện",
+          "Danh sách tài khoản công nợ",
+          "Hạn mức công nợ cho phép",
+          "dc_ngan_hang",
+          "fax",
+          "website",
+          "ghi_chu",
+          "Ngân hàng",
+          "ma_bp",
+          "ma_htmp",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "3759 dòng",
+          "Trang 1 / 76"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 2894
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 60,
+      "colsItg2Count": 43,
+      "rows1002": 143,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  },
+  {
+    "route": "/PO/List/DMCP",
+    "name": "Danh mục chi phí",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/PO/List/DMCP",
+    "urlItg2": "http://127.0.0.1:4173/#/PO/List/DMCP",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/PO/List/DMCP",
+        "title": "Danh mục chi phí",
+        "headings": [
+          "DANH MỤC CHI PHÍ (74)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã chi phí",
+          "Tên chi phí",
+          "Tên chi phí 2",
+          "Loại chi phí",
+          "Loại phân bổ",
+          "Nhóm chi phí 1",
+          "Nhóm chi phí 2",
+          "Nhóm chi phí 3",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_cp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_cp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_cp2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_loai_cp",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_loai_pb",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_cp1",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_cp2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "nh_cp3",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMCP_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 109,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 3362
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/PO/List/DMCP",
+        "title": "Danh mục chi phí - 3SERP",
+        "headings": [
+          "DANH MỤC CHI PHÍ(75)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã chi phí",
+          "Tên chi phí",
+          "Tên chi phí 2",
+          "Loại chi phí",
+          "Loại phân bổ",
+          "Nhóm chi phí 1",
+          "Nhóm chi phí 2",
+          "Nhóm chi phí 3",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "75 dòng",
+          "Trang 1 / 2"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 2670
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 10,
+      "rows1002": 109,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 18
+    }
+  }
+]

@@ -7,6 +7,8 @@ Usage:
   PYTHONPATH=/tmp/htmp-playwright-python python3 scripts/compareReports1002.py
   PYTHONPATH=/tmp/htmp-playwright-python python3 scripts/compareReports1002.py --itg2-only
 """
+from decimal import Decimal, InvalidOperation
+from datetime import datetime, timezone, timedelta
 import argparse
 import asyncio
 import json
@@ -22,9 +24,6 @@ ROOT = Path('/home/admin/itg2')
 CDP_URL = 'http://127.0.0.1:19344'
 BASE_1002 = 'http://10.0.6.2:1002'
 BASE_ITG2 = 'http://127.0.0.1:4173'
-OUT_MD = ROOT / 'DOI_CHIEU_SO_LIEU_20261225.md'
-OUT_XLSX = ROOT / 'docs/evidence/20261225/DOI_CHIEU_SO_LIEU_20261225.xlsx'
-
 DATE_FROM_VN = '01/12/2026'
 DATE_TO_VN = '20/12/2026'
 DATE_FROM_ISO = '2026-12-01'
@@ -44,13 +43,13 @@ REPORTS = [
     ('ERP', 'Bảng kê đơn hàng mua', '/PO/Report/POBKDonHang', 'so_luong'),
     ('ERP', 'Bảng kê phiếu nhập hàng', '/PO/Report/POBknhap', 'so_luong'),
     ('ERP', 'Bảng kê phiếu yêu cầu mua hàng', '/PO/Report/POBKYCMua', 'so_luong'),
-    ('ERP', 'Doanh số mua hàng theo NCC', '/PO/Report/POBCDSMuaHangNCC', 'so_luong'),
+    ('ERP', 'Doanh số mua hàng theo NCC', '/PO/Report/POBCDSMuaHangNCC', 'sl_nhap'),
     ('ERP', 'Bảng kê phiếu nhập kho', '/IN/Report/InBKNhap', 'so_luong'),
     ('ERP', 'Bảng kê phiếu xuất kho', '/IN/Report/InBKXuat', 'so_luong'),
     ('ERP', 'Báo cáo tồn kho (tại 20/12)', '/IN/Report/InBCTonKho', 'so_luong'),
     ('ERP', 'Tổng hợp nhập xuất tồn', '/IN/Report/InBCTHNXT', 'ton_cuoi'),
-    ('ERP', 'Tổng hợp hàng nhập kho', '/IN/Report/InTHNhap', 'so_luong'),
-    ('ERP', 'Tổng hợp hàng xuất kho', '/IN/Report/InTHXuat', 'so_luong'),
+    ('ERP', 'Tổng hợp hàng nhập kho', '/IN/Report/InTHNhap', 'sl_nhap'),
+    ('ERP', 'Tổng hợp hàng xuất kho', '/IN/Report/InTHXuat', 'sl_xuat'),
     ('ERP', 'Bảng kê nhập xuất điều chuyển', '/IN/Report/InBKNhapXuatDC', 'so_luong'),
     ('ERP', 'Bảng kê nhập xuất theo lô', '/IN/Report/INBKNhapXuatTheoLo', 'so_luong'),
     ('MES', 'Báo cáo OEE', '/MES/Report/MESBCOEE', 'so_luong'),
@@ -58,12 +57,6 @@ REPORTS = [
     ('MES', 'Báo cáo tiêu hao NVL', '/MES/Report/MfBCNVL', 'so_luong'),
     ('MES', 'Báo cáo số shot bất thường', '/MES/Report/MESBCSoShotBatThuong', 'diff_shot'),
 ]
-
-COMMON_PREFIXES = ('/ConfigAPI/', '/SysAPI/', '/signalr/', '/ExtenAPI/')
-QTY_FALLBACK_KEYS = (
-    'so_luong', 'ton_cuoi', 'ton13', 'sl_nhap', 'sl_xuat', 'so_luong_yc',
-    'so_luong_dh', 'so_luong_giao', 'tien2', 'tien', 'diff_shot',
-)
 
 
 def check_cdp_available():
@@ -81,7 +74,7 @@ def itg2_req(path, method='GET', body=None, token=None):
         headers['Authorization'] = f'Bearer {token}'
     req = urllib.request.Request(f'{BASE_ITG2}{path}', data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=150) as resp:
             return resp.status, json.loads(resp.read().decode('utf-8'))
     except urllib.error.HTTPError as e:
         try:
@@ -101,88 +94,41 @@ def get_local_admin_password():
     return m.group(1)
 
 
-def _pick_num(row, qty_key):
-    if not isinstance(row, dict):
-        return None
-    for k in (qty_key, *QTY_FALLBACK_KEYS):
-        if k in row and row[k] is not None and row[k] != '':
-            try:
-                return float(row[k])
-            except Exception:
-                continue
-    return None
-
-
 def extract_metrics(data, qty_key):
-    rows = []
-    total = None
-    summary_row = None
-
     if isinstance(data, list):
-        rows = data
-    elif isinstance(data, dict):
-        if isinstance(data.get('summaryRow'), dict):
-            summary_row = data['summaryRow']
-        for k in ('Result', 'result', 'rows', 'data', 'Data', 'list', 'items'):
-            v = data.get(k)
-            if isinstance(v, list):
-                rows = v
-                break
-        for tk in ('total', 'Total', 'totalCount', 'records', 'TotalRecords'):
-            if data.get(tk) is not None:
-                try:
-                    total = int(data[tk])
-                except Exception:
-                    pass
-                break
-
-    if total is None and rows and isinstance(rows[0], dict):
-        for tk in ('total', 'Total'):
-            if rows[0].get(tk) is not None:
-                try:
-                    total = int(rows[0][tk])
-                except Exception:
-                    pass
-                break
-    if total is None:
-        total = len(rows)
-
-    # 1) Prefer explicit summaryRow (ITG2 full-report total)
-    sum_qty = None
-    summary_found = False
-    if summary_row is not None:
-        v = _pick_num(summary_row, qty_key)
-        if v is not None:
-            sum_qty = v
-            summary_found = True
-
-    # 2) Otherwise check systotal == 1 / sysorder == 0 inside rows (1002 & raw PL/pgSQL)
-    if not summary_found:
-        for r in rows:
-            if not isinstance(r, dict):
-                continue
-            if r.get('systotal') == 1 or r.get('sysorder') == 0:
-                v = _pick_num(r, qty_key)
-                if v is not None:
-                    sum_qty = v
-                    summary_found = True
-                    break
-
-    # 3) Fallback: sum returned rows
-    if not summary_found:
-        acc = 0.0
-        for r in rows:
-            v = _pick_num(r, qty_key)
-            if v is not None:
-                acc += v
-        sum_qty = acc
-
-    return {
-        'total': total,
-        'pageRows': len(rows),
-        'sumQty': round(sum_qty or 0.0, 4),
-        'hasSummaryRow': summary_found,
-    }
+        data = {'rows': data}
+    if not isinstance(data, dict) or data.get('Success') is False:
+        return None
+    if isinstance(data.get('Result'), dict):
+        data = {**data, **data['Result']}
+    rows = next((data[k] for k in ('Result', 'result', 'rows', 'data', 'Data', 'list', 'items', 'Items')
+                 if isinstance(data.get(k), list)), None)
+    if rows is None:
+        return None
+    first = rows[0] if rows and isinstance(rows[0], dict) else {}
+    total = next((obj[k] for obj in (data, first)
+                  for k in ('total', 'Total', 'TotalItems', 'totalCount', 'records', 'TotalRecords')
+                  if obj.get(k) is not None), None)
+    # Missing pagination metadata cannot establish a full-report count.
+    if isinstance(total, float) and total.is_integer():
+        total = int(total)
+    if not str(total).isdigit():
+        return None
+    summary = data.get('summaryRow')
+    if not isinstance(summary, dict):
+        candidates = [r for r in rows if isinstance(r, dict)
+                      and (r.get('systotal') == 1 or r.get('sysorder') == 0)]
+        if len(candidates) > 1:
+            candidates = [r for r in candidates if r.get('sysorder') == 1 and r.get('systotal') == 1]
+        summary = candidates[0] if len(candidates) == 1 else {}
+    try:
+        qty = Decimal(str(summary.get(qty_key)))
+    except InvalidOperation:
+        qty = None
+    if qty is not None and not qty.is_finite():
+        qty = None
+    return {'total': int(total), 'pageRows': len(rows), 'sumQty': qty,
+            'hasSummaryRow': qty is not None}
 
 
 ANGULAR_SET_DATES_JS = """([dfromVn, dtoVn, dfromIso, dtoIso]) => {
@@ -272,8 +218,97 @@ ANGULAR_SET_DATES_JS = """([dfromVn, dtoVn, dfromIso, dtoIso]) => {
 }"""
 
 
+def outside_snapshot(filters, captured):
+    cutoff = captured.astimezone(timezone(timedelta(hours=7)))
+    for key in ('dto', 'dto_gh', 'ngay_kh_to'):
+        if key not in filters:
+            continue
+        end = filters.get('time_to', '23:59:59') if key == 'dto' else '23:59:59'
+        if datetime.fromisoformat(filters[key] + 'T' + end).replace(tzinfo=cutoff.tzinfo) > cutoff:
+            return True
+    return 'cnam' in filters and int(filters['cnam']) >= cutoff.year and 'dto' not in filters
+
+
+def expected_filters(route):
+    # sys_reportparams: annual purchases, closing inventory and screens
+    # without a cma_dvcs selector do not share the standard date-range form.
+    state = route.rsplit('/', 1)[-1]
+    if state == 'POBCDSMuaHangNCC':
+        return {'cnam': DATE_TO_ISO[:4], 'cma_dvcs': '001'}
+    if state == 'InBCTonKho':
+        return {'dto': DATE_TO_ISO, 'cma_dvcs': '001'}
+    expected = {'dfrom': DATE_FROM_ISO, 'dto': DATE_TO_ISO}
+    if state != 'SOBKLenhGiaoHang' and not route.startswith('/MES/'):
+        expected['cma_dvcs'] = '001'
+    return expected
+
+
+def report_filters(payload):
+    """Copy only validated report parameters. Never retain the request body."""
+    raw = payload.get('searchDynamic', payload) if isinstance(payload, dict) else {}
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except ValueError:
+            return {}
+    if not isinstance(raw, dict):
+        return {}
+    filters = {}
+    for key in ('dfrom', 'dto', 'dfrom_gh', 'dto_gh', 'ngay_kh_from', 'ngay_kh_to'):
+        for fmt in ('%Y-%m-%d', '%d/%m/%Y'):
+            try:
+                filters[key] = datetime.strptime(str(raw.get(key)), fmt).date().isoformat()
+                break
+            except ValueError:
+                continue
+    for key in ('time_from', 'time_to'):
+        for fmt in ('%H:%M:%S', '%H:%M'):
+            try:
+                filters[key] = datetime.strptime(str(raw.get(key)), fmt).strftime('%H:%M:%S')
+                break
+            except ValueError:
+                continue
+    for key in ('cgroup', 'cgroup_yn', 'cnam', 'cma_dvcs'):
+        if re.fullmatch(r'[0-9]{1,4}', str(raw.get(key))):
+            filters[key] = str(raw[key])
+    return filters
+
+
+# Extract only numeric aggregates in the temporary Edge tab. Large GetData
+# responses can exceed the CDP response buffer or saturate the SSH tunnel.
+COMPACT_XHR_JS = """qty => {
+    const send = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function(...args) {
+        this.addEventListener('load', () => {
+            const url = new URL(this.responseURL || location.href);
+            if (url.origin !== location.origin || !url.pathname.toLowerCase().endsWith('/getdata')) return;
+            const body = this.responseType === 'json' ? this.response : JSON.parse(this.responseText);
+            const value = body?.Result ?? body;
+            const rows = Array.isArray(value) ? value : value?.Items ?? value?.rows;
+            if (!Array.isArray(rows)) return;
+            const keys = ['total','Total','TotalItems','totalCount','records','TotalRecords'];
+            const pick = (obj, fields) => Object.fromEntries(fields.filter(k =>
+                obj?.[k] != null && ['number','string'].includes(typeof obj[k]) &&
+                Number.isFinite(Number(obj[k]))).map(k => [k, obj[k]]));
+            const summary = rows.filter(r => r?.systotal === 1 || r?.sysorder === 0);
+            const top = summary.filter(r => r.sysorder === 1 && r.systotal === 1);
+            const candidates = summary.length > 1 ? top : summary;
+            window.itgReport = {
+                path: url.pathname,
+                body: {...pick(rows[0], keys), ...pick(body, keys), ...pick(value, keys),
+                       Success: body?.Success, rows: candidates.slice(0, 2).map(r =>
+                           pick(r, ['sysorder','systotal',qty]))},
+                count: rows.length
+            };
+        }, {once:true});
+        return send.apply(this, args);
+    };
+}"""
+
+
 async def fetch_1002_report(ctx, app, route, qty_key):
     page = await ctx.new_page()
+    await page.add_init_script(f"({COMPACT_XHR_JS})({json.dumps(qty_key)})")
     page.set_default_timeout(25000)
     captured = []
     pending = []
@@ -285,15 +320,20 @@ async def fetch_1002_report(ctx, app, route, qty_key):
         if not res.url.startswith(BASE_1002):
             return
         p = urlparse(res.url).path
-        if p.startswith(COMMON_PREFIXES) or re.search(r'\.(html|js|css)$', p, re.I):
-            return
-        if res.request.method.upper() == 'GET' and ('Lookup' in p or 'GetList' in p or 'Combo' in p):
+        if not p.lower().endswith('/getdata') or res.request.method != 'POST':
             return
         try:
-            body = await res.json()
-            metrics = extract_metrics(body, qty_key)
-            captured.append((res.status, p, metrics))
-            if res.status == 200 and (metrics['total'] > 0 or res.request.method.upper() == 'POST'):
+            await page.wait_for_function('path => window.itgReport?.path === path', arg=p, timeout=120000)
+            result = await page.evaluate('window.itgReport')
+            metrics = extract_metrics(result['body'], qty_key)
+            if metrics:
+                metrics['pageRows'] = result['count']
+            try:
+                filters = report_filters(res.request.post_data_json)
+            except Exception:
+                filters = {}
+            captured.append((res.status, p, metrics, filters))
+            if res.status == 200:
                 got_report.set()
         except Exception:
             captured.append((res.status, p, None))
@@ -301,7 +341,7 @@ async def fetch_1002_report(ctx, app, route, qty_key):
     def on_res(res):
         pending.append(asyncio.create_task(on_res_async(res)))
 
-    page.on('response', on_res)
+
     base_app = 'ERP' if app == 'ERP' else 'MES'
     err = None
     try:
@@ -312,10 +352,12 @@ async def fetch_1002_report(ctx, app, route, qty_key):
         await page.evaluate(ANGULAR_SET_DATES_JS, [DATE_FROM_VN, DATE_TO_VN, DATE_FROM_ISO, DATE_TO_ISO])
         await page.wait_for_timeout(300)
         captured.clear()
+        await page.evaluate('delete window.itgReport')
+        page.on('response', on_res)
         got_report.clear()
         await btn.click(timeout=5000)
         try:
-            await asyncio.wait_for(got_report.wait(), timeout=45.0)
+            await asyncio.wait_for(got_report.wait(), timeout=120.0)
             await page.wait_for_timeout(600)
         except asyncio.TimeoutError:
             err = 'ReportResponseTimeout'
@@ -325,11 +367,11 @@ async def fetch_1002_report(ctx, app, route, qty_key):
     if pending:
         await asyncio.gather(*pending, return_exceptions=True)
     await page.close()
-    valid = [c for c in captured if c[2] is not None]
+    valid = [c for c in captured if c[0] == 200 and c[2] is not None]
     if valid:
-        st, p, metrics = valid[-1]
-        return {'status': st, 'path': p, 'metrics': metrics, 'error': err}
-    return {'status': 0, 'path': '', 'metrics': None, 'error': err or 'no-json-response'}
+        st, p, metrics, filters = valid[-1]
+        return {'status': st, 'path': p, 'metrics': metrics, 'filters': filters, 'error': err}
+    return {'status': 0, 'path': '', 'metrics': None, 'error': err or ('Thiếu cấu trúc tổng' if captured else 'no-json-response')}
 
 
 async def main():
@@ -337,10 +379,20 @@ async def main():
     parser.add_argument('--itg2-only', action='store_true', help='Skip 1002 CDP and verify ITG2 reports only')
     args = parser.parse_args()
 
+    status, health = itg2_req('/api/health')
+    if status != 200 or health.get('mode') != 'erp_full' or not health.get('syncedAt'):
+        raise RuntimeError('Thiếu mốc snapshot erp_full')
+    captured = datetime.fromisoformat(health['syncedAt'].replace('Z', '+00:00'))
+    if captured.tzinfo is None or outside_snapshot({'dto': DATE_TO_ISO}, captured):
+        raise RuntimeError('Kỳ báo cáo vượt mốc snapshot ITG2')
     use_1002 = (not args.itg2_only) and check_cdp_available()
     if not args.itg2_only and not use_1002:
         print(f'WARN: Edge CDP {CDP_URL} is unavailable — running ITG2 verification only.', flush=True)
 
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    out_dir = ROOT / 'docs/evidence' / stamp[:8] / stamp
+    OUT_MD = out_dir / 'comparison.md'
+    OUT_XLSX = out_dir / 'comparison.xlsx'
     pw_local = get_local_admin_password()
     st_login, login_res = itg2_req('/api/auth/login', 'POST', {'username': 'IT.ERP', 'password': pw_local, 'ma_dvcs': '001'})
     if st_login != 200 or not login_res.get('token'):
@@ -362,12 +414,16 @@ async def main():
             r1002 = await fetch_1002_report(ctx, app, route, qty_key) if use_1002 else {
                 'status': 0, 'path': '', 'metrics': None, 'error': 'CDP_UNAVAILABLE'
             }
+            filters = r1002.get('filters', {})
+            defaults = {'dfrom': DATE_FROM_ISO, 'dto': DATE_TO_ISO, 'cma_dvcs': '001'}
+            expected = expected_filters(route)
+            values = {**defaults, **{k: v for k, v in filters.items() if k not in defaults}}
             st_itg, data_itg = itg2_req(
                 '/api/reports/documents',
                 'POST',
                 {
                     'route': route,
-                    'values': {'dfrom': DATE_FROM_ISO, 'dto': DATE_TO_ISO, 'cma_dvcs': '001'},
+                    'values': values,
                     'requestedPage': 1,
                 },
                 token=token,
@@ -379,20 +435,33 @@ async def main():
             note = ''
             if st_itg != 200:
                 verdict = f'ITG2 LỖI {st_itg}'
-                note = str(data_itg.get('error', ''))[:80]
+                note = 'Không lấy được báo cáo'
+            elif not m_itg:
+                verdict = 'ITG2 THIẾU DỮ LIỆU ĐỐI CHIẾU'
             elif not use_1002:
-                verdict = 'ITG2 OK (CHỜ CDP 19344)'
-                note = 'summaryRow' if (m_itg and m_itg['hasSummaryRow']) else 'page-sum'
+                verdict = 'CHỈ ĐO ITG2'
+                note = 'summaryRow' if (m_itg and m_itg['hasSummaryRow']) else 'thiếu tổng ' + qty_key
             elif not m_1002:
                 verdict = '1002 CHƯA THU ĐƯỢC'
                 note = str(r1002['error'] or '')
-            elif m_1002['total'] == m_itg['total'] and abs(m_1002['sumQty'] - m_itg['sumQty']) < 0.01:
-                verdict = 'KHỚP 100%'
+            elif any(filters.get(k, v) != v for k, v in expected.items()):
+                verdict = 'KHÁC KỲ HOẶC ĐƠN VỊ'
+            elif not all(k in filters for k in expected):
+                verdict = 'CHƯA XÁC MINH BỘ LỌC'
+                note = 'Thiếu ' + ', '.join(k for k in expected if k not in filters)
+            elif outside_snapshot(filters, captured):
+                verdict = 'LOẠI KHỎI ĐỐI CHIẾU'
+                note = 'Phạm vi lọc vượt mốc snapshot'
+            elif m_1002['total'] == m_itg['total'] and None in (m_1002['sumQty'], m_itg['sumQty']):
+                verdict = 'KHỚP SỐ DÒNG (THIẾU TỔNG)'
+                note = qty_key
+            elif m_1002['total'] == m_itg['total'] and m_1002['sumQty'] == m_itg['sumQty']:
+                verdict = 'KHỚP SỐ DÒNG VÀ TỔNG'
             elif m_1002['total'] == m_itg['total']:
-                verdict = 'KHỚP SỐ DÒNG (KHÁC TỔNG SL)'
+                verdict = 'KHÁC TỔNG, CẦN KIỂM TRA THỜI ĐIỂM TẠO/SỬA'
                 note = f"1002 sum={m_1002['sumQty']} vs ITG2 sum={m_itg['sumQty']}"
             else:
-                verdict = 'CHÊNH LỆCH'
+                verdict = 'CẦN KIỂM TRA THỜI ĐIỂM TẠO/SỬA'
                 note = f"total 1002={m_1002['total']} vs ITG2={m_itg['total']}"
 
             fn_itg2 = ''
@@ -409,9 +478,10 @@ async def main():
                 'totalItg2': m_itg['total'] if m_itg else None,
                 'sumItg2': m_itg['sumQty'] if m_itg else None,
                 'verdict': verdict,
-                'note': note,
+                'note': note, 'filters': json.dumps(filters, sort_keys=True),
             }
             results.append(row)
+            print(route, filters, flush=True)
             print(
                 f"[{idx:02d}/{len(REPORTS)}] {route:36s} -> 1002(total={row['total1002']},sum={row['sum1002']}) "
                 f"vs ITG2(HTTP {st_itg}, total={row['totalItg2']}, sum={row['sumItg2']}) => {verdict}",
@@ -432,14 +502,14 @@ async def main():
         'Phân hệ', 'Tên báo cáo', 'Route', 'Trường SL đối chiếu',
         'HTTP 1002', 'Total 1002', 'Tổng SL 1002',
         'HTTP ITG2', 'Hàm/Nguồn ITG2', 'Total ITG2', 'Tổng SL ITG2',
-        'Kết luận', 'Ghi chú'
+        'Kết luận', 'Ghi chú', 'Bộ lọc đọc được từ 1002', 'Snapshot UTC'
     ])
     for r in results:
         ws.append([
             r['app'], r['name'], r['route'], r['qtyKey'],
             r['status1002'], r['total1002'], r['sum1002'],
             r['statusItg2'], r['fnItg2'], r['totalItg2'], r['sumItg2'],
-            r['verdict'], r['note']
+            r['verdict'], r['note'], r['filters'], captured.astimezone(timezone.utc).isoformat()
         ])
     for cell in ws[1]:
         cell.font = Font(bold=True, color='FFFFFF')
@@ -453,17 +523,18 @@ async def main():
     wb.save(OUT_XLSX)
 
     # Write Markdown
-    exact = sum(1 for r in results if r['verdict'] == 'KHỚP 100%')
+    exact = sum(1 for r in results if r['verdict'] == 'KHỚP SỐ DÒNG VÀ TỔNG')
     itg_ok = sum(1 for r in results if r['statusItg2'] == 200)
     mode_note = 'Đối chiếu song song `1002` ↔ `ITG2` qua Edge CDP `19344`.' if use_1002 else \
-        'Edge CDP `19344` hiện chưa kết nối — đã kiểm chứng trước toàn bộ 25 báo cáo trên ITG2 `4173`; khi mở lại SSH tunnel `19344` chỉ cần chạy lại `scripts/compareReports1002.py`.'
+        'Chỉ kiểm tra ITG2, chưa đối chiếu với 1002.'
     md = [
-        '# Đối chiếu số liệu Shadow Run `1002` ↔ `ITG2` · 25/12/2026',
+        f'# Đối chiếu số liệu `1002` ↔ `ITG2` · {stamp}',
         '',
-        f'- **Kỳ đối chiếu:** `{DATE_FROM_VN}` – `{DATE_TO_VN}` (trước thời điểm chụp snapshot `23/12/2026`), đơn vị `001`.',
+        f'- **Kỳ đối chiếu:** `{DATE_FROM_VN}` – `{DATE_TO_VN}` (snapshot `{captured.isoformat()}`), đơn vị `001`.',
+        'Chênh lệch tổng chưa xác định được thời điểm tạo/sửa không được tính là lỗi ITG2.',
         f'- **Chế độ chạy:** {mode_note}',
-        '- **Bản Excel có bộ lọc:** [DOI_CHIEU_SO_LIEU_20261225.xlsx](docs/evidence/20261225/DOI_CHIEU_SO_LIEU_20261225.xlsx)',
-        f'- **Kết quả nhanh:** ITG2 đạt HTTP 200 `{itg_ok}/{len(results)}` báo cáo; khớp 100% với 1002: `{exact}/{len(results)}`.',
+        '- **Bản Excel có bộ lọc:** [comparison.xlsx](comparison.xlsx)',
+        f'- **Kết quả nhanh:** ITG2 đạt HTTP 200 `{itg_ok}/{len(results)}` báo cáo; khớp số dòng và tổng với 1002: `{exact}/{len(results)}`.',
         '',
         '| Báo cáo | Route | Total 1002 | Total ITG2 | Tổng SL 1002 | Tổng SL ITG2 | Nguồn ITG2 | Kết luận | Ghi chú |',
         '| --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- |',

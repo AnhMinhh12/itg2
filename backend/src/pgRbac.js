@@ -1,12 +1,13 @@
 // Declarative RBAC policy mapping snapshot HTTP routes to permissions defined in pgAuth.js.
-// Production 4173 remains restricted until multi-user rollout is explicitly approved.
+// User administration is restricted to ADMIN, including case variations accepted by Express.
 
 export function requiredPermission(method, path) {
   const m = String(method || '').toUpperCase()
   const p = String(path || '')
 
+  if (p.toLowerCase().startsWith('/auth/users')) return 'admin'
   if (m === 'GET') {
-    if (p.startsWith('/auth/users') || p.startsWith('/audit-log') || p.startsWith('/schema/')) return 'admin'
+    if (p.startsWith('/audit-log') || p.startsWith('/schema/')) return 'admin'
     if (p.startsWith('/production') || p.startsWith('/mes/')) return 'production'
     if (p.startsWith('/quality')) return 'quality'
     if (p.startsWith('/reports/')) return 'reports'
@@ -14,6 +15,8 @@ export function requiredPermission(method, path) {
   }
 
   if (m === 'POST' && p === '/reports/documents') return 'reports'
+  if (m === 'POST' && (p === '/so/chithiloxuat/data' || p === '/so/chithiloxuat/tonlo')) return 'read'
+  if (m === 'POST' && p === '/so/chithiloxuat/save') return 'write'
   if (m === 'POST' && p === '/voucher/approve') return 'approve'
   if (m === 'POST' && (p === '/quality' || p === '/qc/evaluate')) return 'quality'
   if (m === 'POST' && ['/qr/generate', '/carton/split', '/carton/merge', '/pallet/pack'].includes(p)) return 'packaging'

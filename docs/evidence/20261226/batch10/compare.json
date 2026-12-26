@@ -1,0 +1,3229 @@
+[
+  {
+    "route": "/MES/QLT",
+    "name": "Quản lý trộn",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/MES/QLT",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QLT",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/MES/QLT",
+        "title": "Quản lý trộn",
+        "headings": [
+          "QUẢN LÝ TRỘN (799)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Ngày kế hoạch",
+          "Lệnh trộn",
+          "Số CT",
+          "Mã nhựa trộn",
+          "Tên nhựa trộn",
+          "Nhân viên thực hiện",
+          "Mã kho",
+          "Mã vị trí",
+          "Số lượng trộn",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct_pd2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kho",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vi_tri",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_sl_nvl",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QLTGrid_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 109,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 7493
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QLT",
+        "title": "Quản lý trộn - 3SMES",
+        "headings": [
+          "QUẢN LÝ TRỘN(799)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Ngày kế hoạch",
+          "Lệnh trộn",
+          "Số CT",
+          "Mã nhựa trộn",
+          "Tên nhựa trộn",
+          "Nhân viên thực hiện",
+          "Mã kho",
+          "Mã vị trí",
+          "Số lượng trộn"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "799 dòng",
+          "Trang 1 / 16"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 5925
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 10,
+      "rows1002": 109,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/ITG/DSTinhTrangMay",
+    "name": "Danh sách tình trạng vận hành máy",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/ITG/DSTinhTrangMay",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/ITG/DSTinhTrangMay",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/ITG/DSTinhTrangMay",
+        "title": "Danh sách tình trạng vận hành máy",
+        "headings": [
+          "Đang chạy: 124",
+          "Lỗi: 20",
+          "Không có tín hiệu: 73",
+          "Mã sản phẩm",
+          "WO"
+        ],
+        "buttons": [
+          "Xem tiến độ"
+        ],
+        "columns": [],
+        "labels": [
+          "Phân xưởng",
+          "Nhóm dây chuyền 3",
+          "Trạng thái máy"
+        ],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "ngModel",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 1303,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 30632
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/ITG/DSTinhTrangMay",
+        "title": "Danh sách tình trạng vận hành máy - 3SMES",
+        "headings": [],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Xem tiến độ"
+        ],
+        "columns": [],
+        "labels": [
+          "Phân xưởng 000 - Tất cả P-PC",
+          "Nhóm dây chuyền 3 000 - Tất cả DUC IN-HOT-LR LT",
+          "Trạng thái máy Tất cả Đang chạy Lỗi Không có tín hiệu"
+        ],
+        "inputsCount": 3,
+        "inputs": [
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "select-one",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 45800
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 0,
+      "colsItg2Count": 0,
+      "rows1002": 1303,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 1,
+      "buttonsItg2Count": 11
+    }
+  },
+  {
+    "route": "/MES/SO/List/QcDmDVDL",
+    "name": "Danh mục đơn vị đo lường",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/SO/List/QcDmDVDL",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/SO/List/QcDmDVDL",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/SO/List/QcDmDVDL",
+        "title": "Danh mục đơn vị đo lường",
+        "headings": [
+          "DANH MỤC ĐƠN VỊ ĐO LƯỜNG (19)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã ĐVĐL",
+          "Tên ĐVĐL",
+          "Tên ĐVĐL 2",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_dvdl",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_dvdl",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_dvdl2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_9",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmDVDL_10",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 46,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1642
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/SO/List/QcDmDVDL",
+        "title": "Danh mục đơn vị đo lường - 3SMES",
+        "headings": [
+          "DANH MỤC ĐƠN VỊ ĐO LƯỜNG(19)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã ĐVĐL",
+          "Tên ĐVĐL",
+          "Tên ĐVĐL 2",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 31,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 19,
+        "pagerHints": [
+          "19 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 1624
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 11,
+      "rows1002": 46,
+      "rowsItg2": 19,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/SO/List/QcDmChiTieu",
+    "name": "Danh mục chỉ tiêu kiểm tra",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/SO/List/QcDmChiTieu",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/SO/List/QcDmChiTieu",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/SO/List/QcDmChiTieu",
+        "title": "Danh mục chỉ tiêu kiểm tra",
+        "headings": [
+          "DANH MỤC CHỈ TIÊU KIỂM TRA (186)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã chỉ tiêu",
+          "Tên chỉ tiêu",
+          "Kiểu giá trị",
+          "Dụng cụ đo",
+          "Đơn vị đo lường",
+          "Giá trị mặc định",
+          "ĐVCS Áp dụng",
+          "Tần suất đo",
+          "Ký hiệu bản vẽ",
+          "Min",
+          "Max",
+          "Khoảng FA",
+          "Trạng thái",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_chi_tieu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_chi_tieu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "form_name",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_ccdc",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_dvdl",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "gia_tri_mac_dinh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ds_ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "tan_suat_do",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ky_hieu_ban_ve",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "min",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "max",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "khoang_fa",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmChiTieu_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmChiTieu_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmChiTieu_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmChiTieu_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmChiTieu_5",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 113,
+        "pagerHints": [
+          "14 Dòng"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 4208
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/SO/List/QcDmChiTieu",
+        "title": "Danh mục chỉ tiêu kiểm tra - 3SMES",
+        "headings": [
+          "DANH MỤC CHỈ TIÊU KIỂM TRA(310)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã chỉ tiêu",
+          "Tên chỉ tiêu",
+          "Kiểu giá trị",
+          "Dụng cụ đo",
+          "Đơn vị đo lường",
+          "Giá trị mặc định",
+          "ĐVCS Áp dụng",
+          "Tần suất đo",
+          "Ký hiệu bản vẽ",
+          "Min",
+          "Max",
+          "Khoảng FA",
+          "Trạng thái"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "310 dòng",
+          "Trang 1 / 7"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 3904
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 28,
+      "colsItg2Count": 14,
+      "rows1002": 113,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/QC/QcDmNhChiTieu",
+    "name": "Danh mục bài kiểm tra",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/QcDmNhChiTieu",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/QcDmNhChiTieu",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/QcDmNhChiTieu",
+        "title": "Danh mục bài kiểm tra",
+        "headings": [
+          "DANH MỤC BÀI KIỂM TRA (3 196)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã bài kiểm tra",
+          "Tên bài kiểm tra",
+          "Danh sách ĐVCS",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nh_chi_tieu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_nh_chi_tieu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ds_ma_dvcs",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_9",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhChiTieu_10",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 108,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 3802
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/QcDmNhChiTieu",
+        "title": "Danh mục bài kiểm tra - 3SMES",
+        "headings": [
+          "DANH MỤC BÀI KIỂM TRA(3239)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã bài kiểm tra",
+          "Tên bài kiểm tra",
+          "Danh sách ĐVCS",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "3239 dòng",
+          "Trang 1 / 65"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 4122
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 11,
+      "rows1002": 108,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/QC/List/QcDmVt",
+    "name": "Khai báo bài kiểm tra theo mã hàng",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/List/QcDmVt",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/List/QcDmVt",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document.",
+        "TypeError: Cannot read properties of undefined (reading 'unshift')\n    at kt (http://10.0.6.2:1002/bundles/appjs?v=Tz9lnRpBgOp7vkazQMsur-_dXlwymL14_UihoKXCnpI1:1459:6203)\n    at http://10.0.6.2:1002/b"
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/List/QcDmVt",
+        "title": "Khai báo bài kiểm tra theo mã hàng",
+        "headings": [
+          "KHAI BÁO BÀI KIỂM TRA THEO MÃ HÀNG (2 153)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã bài kiểm tra",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nh_chi_tieu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_9",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmVtPH_10",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 108,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 5483
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/List/QcDmVt",
+        "title": "Khai báo bài kiểm tra theo mã hàng - 3SMES",
+        "headings": [
+          "KHAI BÁO BÀI KIỂM TRA THEO MÃ HÀNG(2310)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã vật tư",
+          "Tên vật tư",
+          "Mã bài kiểm tra",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 50,
+        "pagerHints": [
+          "2310 dòng",
+          "Trang 1 / 47"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 4890
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 11,
+      "rows1002": 108,
+      "rowsItg2": 50,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/QC/DMTaiLieuAPQP",
+    "name": "Danh mục quản lý tài liệu APQP",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/DMTaiLieuAPQP",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/DMTaiLieuAPQP",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/DMTaiLieuAPQP",
+        "title": "Danh mục quản lý tài liệu APQP",
+        "headings": [
+          "DANH MỤC QUẢN LÝ TÀI LIỆU APQP (0)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã vật tư",
+          "Version",
+          "Ngày tạo",
+          "Số ECN",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 12,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_vt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "bom_version",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_tao",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ecn",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 9,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 220
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/DMTaiLieuAPQP",
+        "title": "Danh mục quản lý tài liệu APQP - 3SMES",
+        "headings": [
+          "DANH MỤC QUẢN LÝ TÀI LIỆU APQP(0)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã vật tư",
+          "Version",
+          "Ngày tạo",
+          "Số ECN",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 13,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 1,
+        "pagerHints": [
+          "0 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": true,
+        "bodyLen": 341
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 22,
+      "colsItg2Count": 12,
+      "rows1002": 9,
+      "rowsItg2": 1,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/QC/QcDmNhLoi",
+    "name": "Danh mục nhóm lỗi",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/QcDmNhLoi",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/QcDmNhLoi",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/QcDmNhLoi",
+        "title": "Danh mục nhóm lỗi",
+        "headings": [
+          "DANH MỤC NHÓM LỖI (11)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Cấp nhóm",
+          "Mã nhóm",
+          "Tên nhóm",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 33,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "loai_nh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nh_loi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_nh_loi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_9",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_QcDmNhLoi_10",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 30,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 1202
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/QcDmNhLoi",
+        "title": "Danh mục nhóm lỗi - 3SMES",
+        "headings": [
+          "DANH MỤC NHÓM LỖI(11)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Cấp nhóm",
+          "Mã nhóm",
+          "Tên nhóm",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 23,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 11,
+        "pagerHints": [
+          "11 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 1165
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 20,
+      "colsItg2Count": 11,
+      "rows1002": 30,
+      "rowsItg2": 11,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/MES/QC/DMDungCuDo",
+    "name": "Danh mục dụng cụ đo",
+    "app": "MES",
+    "url1002": "http://10.0.6.2:1002/Solution/MES/#/QC/DMDungCuDo",
+    "urlItg2": "http://127.0.0.1:4173/#/MES/QC/DMDungCuDo",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/MES/#/QC/DMDungCuDo",
+        "title": "Danh mục dụng cụ đo",
+        "headings": [
+          "DANH MỤC DỤNG CỤ ĐO (41)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Mã dụng cụ",
+          "Tên dụng cụ",
+          "Mô tả",
+          "Ghi chú",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_dung_cu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_dung_cu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "mo_ta",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ghi_chu",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date0",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "user_name2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "date2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_1",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_2",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_3",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_4",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_5",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_6",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_7",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_8",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "jqg_DMDungCuDo_9",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 91,
+        "pagerHints": [],
+        "hasEmptyHint": false,
+        "bodyLen": 3649
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/MES/QC/DMDungCuDo",
+        "title": "Danh mục dụng cụ đo - 3SMES",
+        "headings": [
+          "DANH MỤC DỤNG CỤ ĐO(41)"
+        ],
+        "buttons": [
+          "3SMES",
+          "Dashboards",
+          "Kỹ thuật",
+          "Điều hành SX",
+          "Trực quan hóa",
+          "Chất lượng",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "Thông báo từ công việc",
+          "Cảnh báo duyệt",
+          "IT.ERP",
+          "Làm mới",
+          "Thêm mới",
+          "Sửa",
+          "Sao chép dòng đang chọn",
+          "Nhập Excel",
+          "Xuất CSV để mở bằng Excel",
+          "Xóa",
+          "Tùy chỉnh cột",
+          "Xóa lọc"
+        ],
+        "columns": [
+          "#",
+          "Mã dụng cụ",
+          "Tên dụng cụ",
+          "Mô tả",
+          "Ghi chú",
+          "Trạng thái",
+          "Người tạo",
+          "Ngày tạo",
+          "Giờ tạo",
+          "Người sửa",
+          "Ngày sửa",
+          "Giờ sửa"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 41,
+        "pagerHints": [
+          "41 dòng",
+          "Trang 1 / 1"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 3441
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 22,
+      "colsItg2Count": 12,
+      "rows1002": 91,
+      "rowsItg2": 41,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 19
+    }
+  },
+  {
+    "route": "/SO/Report/SOBKImportGia",
+    "name": "Bảng kê import giá bán",
+    "app": "ERP",
+    "url1002": "http://10.0.6.2:1002/Solution/ERP/#/SO/Report/SOBKImportGia",
+    "urlItg2": "http://127.0.0.1:4173/#/SO/Report/SOBKImportGia",
+    "s1002": {
+      "error": null,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Manifest fetch from http://10.0.6.2:1002/manifest.json failed, code 404",
+        "Permissions policy violation: unload is not allowed in this document."
+      ],
+      "httpErrors": [
+        "404 GET http://10.0.6.2:1002/manifest.json"
+      ],
+      "snapshot": {
+        "url": "http://10.0.6.2:1002/Solution/ERP/#/SO/SO1",
+        "title": "Đơn hàng (Hợp đồng)",
+        "headings": [
+          "ĐƠN HÀNG (HỢP ĐỒNG) (646 368)"
+        ],
+        "buttons": [],
+        "columns": [
+          "#",
+          "Trạng thái",
+          "Ngày CT",
+          "Số CT",
+          "Mã giao dịch",
+          "Tên giao dịch",
+          "Số PO KH",
+          "Mã khách hàng",
+          "Tên khách hàng",
+          "Địa chỉ",
+          "Người liên lạc",
+          "Điện thoại",
+          "Nhân viên",
+          "Diễn giải",
+          "Mã NT",
+          "Tỷ giá",
+          "Tổng số lượng",
+          "Tổng tiền",
+          "Thuế",
+          "Chiết khấu",
+          "Thanh toán",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "×",
+          "#"
+        ],
+        "labels": [],
+        "inputsCount": 40,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Nhập từ khóa tìm kiếm",
+            "name": "search.key",
+            "aria": ""
+          },
+          {
+            "type": "checkbox",
+            "placeholder": "",
+            "name": "",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "statusname",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ngay_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_ct",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_gd",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "so_po",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ten_kh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dia_chi",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ong_ba",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_thoai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nvbh",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "dien_giai",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ma_nt",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "ty_gia",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_so_luong",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_tien2",
+            "aria": ""
+          },
+          {
+            "type": "text",
+            "placeholder": "",
+            "name": "t_thue",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 120,
+        "pagerHints": [
+          "Tổng số lượng Tổng tiền Thuế Chiết khấu Thanh t"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 14062
+      }
+    },
+    "sitg2": {
+      "error": null,
+      "consoleErrors": [],
+      "httpErrors": [],
+      "snapshot": {
+        "url": "http://127.0.0.1:4173/#/SO/Report/SOBKImportGia",
+        "title": "Bảng kê import giá bán - 3SERP",
+        "headings": [
+          "BẢNG KÊ IMPORT GIÁ BÁN (0)"
+        ],
+        "buttons": [
+          "3SERP",
+          "Dashboards",
+          "Bán hàng",
+          "Mua hàng",
+          "Kho vận",
+          "New model",
+          "Tài liệu",
+          "Tìm kiếm chức năng (Ctrl+K)",
+          "IT.ERP",
+          "Tải mẫu CSV",
+          "Nhập Excel / CSV",
+          "Xuất bảng kê",
+          "Làm mới"
+        ],
+        "columns": [
+          "Ngày nhập",
+          "Người nhập",
+          "Bảng giá",
+          "Mã vật tư",
+          "Khách hàng",
+          "ĐVT",
+          "Ngoại tệ",
+          "SL tối thiểu",
+          "Đơn giá",
+          "Hiệu lực từ",
+          "Đến ngày",
+          "Tỷ giá"
+        ],
+        "labels": [],
+        "inputsCount": 1,
+        "inputs": [
+          {
+            "type": "text",
+            "placeholder": "Tìm bảng giá, vật tư, khách hàng…",
+            "name": "",
+            "aria": ""
+          }
+        ],
+        "visibleRows": 0,
+        "pagerHints": [
+          "500 dòng"
+        ],
+        "hasEmptyHint": false,
+        "bodyLen": 494
+      }
+    },
+    "diffSummary": {
+      "cols1002Count": 42,
+      "colsItg2Count": 12,
+      "rows1002": 120,
+      "rowsItg2": 0,
+      "httpErr1002": 1,
+      "httpErrItg2": 0,
+      "buttons1002Count": 0,
+      "buttonsItg2Count": 13
+    }
+  }
+]

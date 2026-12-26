@@ -42,10 +42,12 @@ export async function postLabVoucher(client, table, row, status) {
   }
   if (!Object.hasOwn(targets, table)) return
   const [code, detail, qty] = targets[table]
+  const voucherCode = String(row.ma_ct || '').trim()
+  const allowedCodes = table === 'ph81' ? ['HDA', 'DX2'] : [code]
   const { rows: [guard] } = await client.query("SELECT current_setting('itg2.lab',true) AS lab")
-  if (guard.lab !== 'itg2_voucher_lab' || row.ma_ct !== code || !/^[A-Z0-9]+$/.test(row.stt_rec.trim()))
+  if (guard.lab !== 'itg2_voucher_lab' || !allowedCodes.includes(voucherCode) || !/^[A-Z0-9]+$/.test(row.stt_rec.trim()))
     throw Error('Sai môi trường thử hoặc loại chứng từ.')
-  const { rows: [flags] } = await client.query('SELECT post_inventory_yn,post_ledger_yn FROM sys_dmtt WHERE ma_ct=$1 AND status=$2', [code, status])
+  const { rows: [flags] } = await client.query('SELECT post_inventory_yn,post_ledger_yn FROM sys_dmtt WHERE ma_ct=$1 AND status=$2', [voucherCode, status])
   if (!flags) throw Object.assign(Error('Thiếu cấu hình trạng thái.'), { status: 409 })
   const approved = flags.post_inventory_yn
 
