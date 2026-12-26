@@ -438,6 +438,10 @@ try{
  const page001 = await api('page?route=/SO/SO1&app=ERP&page=1&limit=20', undefined, 200, 'GET')
  assert.ok(page001.localTotal >= 1, 'Unit 001 user must still see Unit 001 SO1 vouchers')
  console.log('Multi-branch data isolation (001 vs 002 on list & voucher detail) passed')
+ // ISS-017: xác minh tài khoản không phải ADMIN ở đơn vị 002 bị cách ly trên báo cáo không đọc cma_dvcs.
+ const rep002 = await callAs(unit002Tok, 'reports/documents', {route: '/SO/Report/SOBKLenhGiaoHang', values: {dfrom: '2026-12-01', dto: '2026-12-31'}, requestedPage: 1, requestedLimit: 20}, 200, 'POST')
+ assert.equal(rep002.rows.length, 0, 'Đơn vị 002 không được thấy TO2 của 001 trên SOBKLenhGiaoHang')
+ console.log('ISS-017 multi-branch report isolation (002 on SOBKLenhGiaoHang) passed')
  const directory = await api('auth/users')
  assert.equal(directory.users.find(u=>u.id===added.id).ma_dvcs,'002')
  assert.ok(!JSON.stringify(directory).includes('password_hash'))

@@ -174,7 +174,7 @@ async function getSingleTextArgFunctions() {
  * Attempts to execute a 3SERP / 3SMES report using its genuine exported PL/pgSQL function
  * in local PostgreSQL. Returns null if PostgreSQL is offline or no matching function exists.
  */
-export async function tryRunPgReport({ route = '', repMeta, values = {}, requestedPage = 1, requestedLimit = 100, exportAll = false, template = '' } = {}) {
+export async function tryRunPgReport({ route = '', repMeta, values = {}, requestedPage = 1, requestedLimit = 100, exportAll = false, template = '', user = null } = {}) {
   function unavailable(reason, error) {
     if (process.env.ITG_SNAPSHOT !== '1') return null
     const code = error?.code || reason
@@ -397,9 +397,37 @@ export async function tryRunPgReport({ route = '', repMeta, values = {}, request
     // Guard: some PL/pgSQL reports (e.g. mesbkdkep) set systotal=1 on every returned row; do not drop all rows.
     const nonTotalRows = res.rows.filter((r) => Number(r.systotal || 0) !== 1)
     const hasOnlyTotalFlag = res.rows.length > 1 && nonTotalRows.length === 0
-    const summaryRow = hasOnlyTotalFlag ? null : (res.rows.find((r) => Number(r.systotal || 0) === 1) || null)
-    const dataRows = hasOnlyTotalFlag ? res.rows : nonTotalRows
-    const reportedTotal = Number(dataRows[0]?.total || res.rows[0]?.total || dataRows.length)
+    let summaryRow = hasOnlyTotalFlag ? null : (res.rows.find((r) => Number(r.systotal || 0) === 1) || null)
+    let dataRows = hasOnlyTotalFlag ? res.rows : nonTotalRows
+    let reportedTotal = Number(dataRows[0]?.total || res.rows[0]?.total || dataRows.length)
+
+    // ISS-017: 3 hàm báo cáo không đọc cma_dvcs (chỉ gọi sys_getrolerecord).
+    // Ép cách ly đơn vị cơ sở cho tài khoản không phải ADMIN khi chưa có ánh xạ public.userinfo.
+    const userUnit = String(user?.ma_dvcs || '').trim()
+    const isNonAdmin = user && String(user.role || '').toUpperCase() !== 'ADMIN'
+    if (isNonAdmin && userUnit && ['sobklenhgiaohang', 'inbctonkhotheochithi', 'mfthncsx'].includes(matchedFn)) {
+      const pool = getLocalPgPool()
+      const beforeLen = dataRows.length
+      if (matchedFn === 'sobklenhgiaohang' && dataRows.length) {
+        const ids = [...new Set(dataRows.map((r) => String(r.stt_rec || '').trim()).filter(Boolean))]
+        const { rows: allowed } = ids.length
+          ? await pool.query('SELECT trim(stt_rec) AS id FROM public.ph96 WHERE trim(stt_rec) = ANY($1::text[]) AND trim(ma_dvcs) = $2', [ids, userUnit])
+          : { rows: [] }
+        const okSet = new Set(allowed.map((a) => a.id))
+        dataRows = dataRows.filter((r) => okSet.has(String(r.stt_rec || '').trim()))
+      } else if (matchedFn === 'inbctonkhotheochithi' && dataRows.length) {
+        const { rows: allowed } = await pool.query('SELECT trim(ma_kho) AS k FROM public.dmkho WHERE trim(ma_dvcs) = $1', [userUnit])
+        const okSet = new Set(allowed.map((a) => a.k))
+        dataRows = dataRows.filter((r) => okSet.has(String(r.ma_kho || '').trim()))
+      } else if (matchedFn === 'mfthncsx' && dataRows.length) {
+        const { rowCount } = await pool.query('SELECT 1 FROM public.mf_thncsx WHERE trim(ma_dvcs) = $1 LIMIT 1', [userUnit])
+        if (!rowCount) dataRows = []
+      }
+      if (dataRows.length !== beforeLen) {
+        summaryRow = null
+        reportedTotal = dataRows.length
+      }
+    }
     // If PL/pgSQL already paginated via plimit/poffset, keep dataRows; otherwise slice for current page
     const pagedRows = dataRows.length > limit ? dataRows.slice(offset, offset + limit) : dataRows
     const columns =

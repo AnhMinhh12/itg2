@@ -866,7 +866,7 @@ export async function snapshotRouter() {
       if (!knownReports.has(route) && !Object.hasOwn(localDocumentReports, route)) fail(422, 'Báo cáo chưa hỗ trợ trên bản sao.')
       const repMeta = resolvePageMetadata({ route, app: route.startsWith('/MES') ? 'MES' : 'ERP' })
       try {
-        const data = await tryRunPgReport({ ...body, values: rawValues, route, repMeta })
+        const data = await tryRunPgReport({ ...body, values: rawValues, route, repMeta, user })
         if (data) {
           await labels({ displayColumns: data.columns, state: repMeta.state }, data.rows)
           return data

@@ -1,6 +1,6 @@
 # Kiểm toán toàn bộ 200 màn hình ERP/MES ITG2 · 26/12/2026
 
-- **Cập nhật lần cuối:** `2026-12-27 01:56:35`
+- **Cập nhật lần cuối:** `2026-12-27 02:03:38`
 - **Mốc snapshot DB (`itg2_app.snapshot_meta`):** `2026-12-23T08:02:37.554Z` (15:02:37 ngày 23/12/2026 giờ VN)
 - **File ma trận chi tiết:** [MA_TRAN_200_MAN_HINH.xlsx](MA_TRAN_200_MAN_HINH.xlsx)
 - **Nguyên tắc:** Không tính `UNVERIFIED` hoặc `BLOCKED` là `PASS`. Không dùng số liệu cảm tính 85–90% trước đây.
@@ -223,4 +223,10 @@
 - **Phát hiện:** Chromium trực tiếp trên live 4173 (master_forms34.json): 55/55 màn danh mục mở sạch (pageErrors=0, consoleErrors=0, badReqs=0), 49/49 màn có quyền thêm mở được modal Thêm mới (6 màn còn lại cố tình read-only/hệ thống). Phát hiện lập mới trực tiếp qua /SO/DX2 trước đây chưa tự gắn ma_gd='4' nên dễ trôi ra ngoài danh sách DX2. Riêng lượt đối chiếu bổ sung 59 báo cáo phụ trên 1002 bị gián đoạn do cổng Edge CDP 127.0.0.1:19344 timeout không phản hồi.
 - **Đã sửa:** Sửa backend/src/pgWrite.js tự gắn ma_gd='4' (và chặn ma_gd khác 4) khi lập mới /SO/DX2; bổ sung test lập mới DX2 trong scripts/voucherTrial.mjs; khởi động lại itg2full-snapshot-1 (4173); dọn scripts/__pycache__/ và đóng gói commit Git cục bộ (không push).
 - **Kiểm thử lại:** PASS T311301162 (runVoucherLab.sh), master_forms34.json 55/55 sạch lỗi (49/49 modal), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt.
+
+### Đợt 35: Cách ly đơn vị cơ sở cho 3 báo cáo ISS-017 và chuẩn bị script DBA GRANT/ROLLBACK cho ISS-013 (2026-12-27)
+- **Phạm vi:** ISS-017 (sobklenhgiaohang, inbctonkhotheochithi, mfthncsx) và ISS-013 (scripts/dba_grants_iss013.sql)
+- **Phát hiện:** 3 hàm báo cáo không đọc cma_dvcs (chỉ gọi sys_getrolerecord) nay đã được ép cách ly đơn vị cơ sở theo user.ma_dvcs cho mọi tài khoản không phải ADMIN ngay trong pgLocal.js (kiểm tra ph96.ma_dvcs, dmkho.ma_dvcs, mf_thncsx.ma_dvcs và xóa summaryRow nếu có dòng bị lọc). Chuẩn bị sẵn scripts/dba_grants_iss013.sql gồm đúng 13 bảng chi tiết + phần REVOKE rollback để DBA duyệt chạy trước cutover (chưa áp dụng lên erp_full).
+- **Đã sửa:** backend/src/pgLocal.js, backend/src/snapshot.js, scripts/voucherTrial.mjs, scripts/dba_grants_iss013.sql; đồng bộ lên UAT 4173.
+- **Kiểm thử lại:** PASS T311794071 (runVoucherLab.sh: ISS-017 multi-branch report isolation 002 on SOBKLenhGiaoHang passed), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt.
 

@@ -257,6 +257,14 @@
       "findings": "Chromium trực tiếp trên live 4173 (master_forms34.json): 55/55 màn danh mục mở sạch (pageErrors=0, consoleErrors=0, badReqs=0), 49/49 màn có quyền thêm mở được modal Thêm mới (6 màn còn lại cố tình read-only/hệ thống). Phát hiện lập mới trực tiếp qua /SO/DX2 trước đây chưa tự gắn ma_gd='4' nên dễ trôi ra ngoài danh sách DX2. Riêng lượt đối chiếu bổ sung 59 báo cáo phụ trên 1002 bị gián đoạn do cổng Edge CDP 127.0.0.1:19344 timeout không phản hồi.",
       "fixes": "Sửa backend/src/pgWrite.js tự gắn ma_gd='4' (và chặn ma_gd khác 4) khi lập mới /SO/DX2; bổ sung test lập mới DX2 trong scripts/voucherTrial.mjs; khởi động lại itg2full-snapshot-1 (4173); dọn scripts/__pycache__/ và đóng gói commit Git cục bộ (không push).",
       "retest": "PASS T311301162 (runVoucherLab.sh), master_forms34.json 55/55 sạch lỗi (49/49 modal), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt."
+    },
+    {
+      "title": "Đợt 35: Cách ly đơn vị cơ sở cho 3 báo cáo ISS-017 và chuẩn bị script DBA GRANT/ROLLBACK cho ISS-013",
+      "date": "2026-12-27",
+      "scope": "ISS-017 (sobklenhgiaohang, inbctonkhotheochithi, mfthncsx) và ISS-013 (scripts/dba_grants_iss013.sql)",
+      "findings": "3 hàm báo cáo không đọc cma_dvcs (chỉ gọi sys_getrolerecord) nay đã được ép cách ly đơn vị cơ sở theo user.ma_dvcs cho mọi tài khoản không phải ADMIN ngay trong pgLocal.js (kiểm tra ph96.ma_dvcs, dmkho.ma_dvcs, mf_thncsx.ma_dvcs và xóa summaryRow nếu có dòng bị lọc). Chuẩn bị sẵn scripts/dba_grants_iss013.sql gồm đúng 13 bảng chi tiết + phần REVOKE rollback để DBA duyệt chạy trước cutover (chưa áp dụng lên erp_full).",
+      "fixes": "backend/src/pgLocal.js, backend/src/snapshot.js, scripts/voucherTrial.mjs, scripts/dba_grants_iss013.sql; đồng bộ lên UAT 4173.",
+      "retest": "PASS T311794071 (runVoucherLab.sh: ISS-017 multi-branch report isolation 002 on SOBKLenhGiaoHang passed), live 4173 /api/health ok, testPivotReports.mjs & unittest 8/8 đạt."
     }
   ],
   "issues": [
@@ -398,7 +406,7 @@
       "desc": "Xóa bản ghi cha bị rollback khi trigger không có quyền xóa chi tiết.",
       "cause": "13 bảng con thiếu DELETE cho itg2_app.",
       "files": "scripts/runVoucherLab.sh",
-      "status": "Chỉ cấp DELETE trong Lab. Cần duyệt phương án phân quyền trước cutover.",
+      "status": "Đã tạo script DBA chuẩn + rollback tại scripts/dba_grants_iss013.sql (chưa áp dụng lên erp_full; chờ duyệt trước cutover).",
       "evidence": "docs/evidence/20261226/master_crud27.json",
       "date": "2026-12-27",
       "severity": "High"
@@ -443,7 +451,7 @@
       "desc": "Payload báo cáo truyền cứng user_id='1' (is_super=1 trong public.userinfo), bỏ qua lọc đơn vị/kho của sys_getrolerecord. Tài khoản itg2_app không có quyền đọc public.userinfo và id của itg2_app.users không ánh xạ 1-1 với userinfo.user_id (id=3 trả AND FALSE). 3 hàm báo cáo không đọc cma_dvcs mà chỉ dựa vào sys_getrolerecord.",
       "cause": "Tách bảng xác thực itg2_app.users khỏi public.userinfo chưa có bảng ánh xạ hoặc lớp lọc đơn vị thay thế cho 3 hàm báo cáo không nhận cma_dvcs.",
       "files": "backend/src/pgLocal.js, backend/src/pgAuth.js, backend/src/snapshot.js",
-      "status": "Mở — điểm chặn nghiệm thu RBAC đa đơn vị/kho trước cutover.",
+      "status": "Đã xử lý cách ly đơn vị cho cả 3 báo cáo không đọc cma_dvcs (PASS Lab T311794071 + triển khai UAT 4173). Riêng phân quyền chi tiết theo từng kho (ds_stocks) qua public.userinfo vẫn cần duyệt nếu dùng phân quyền kho sâu.",
       "evidence": "docs/evidence/20261226/db_rules_inventory29.json",
       "date": "2026-12-27"
     },
